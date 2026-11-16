@@ -1,0 +1,193 @@
+import type { Metadata } from "next";
+import { FaqAccordion } from "@/components/FaqAccordion";
+import PricingClient from "./pricing-client-apple";
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import { buildMetadata, pickLocale, canonical, type PageCopy } from "@/lib/i18n-metadata";
+
+type Locale = "de" | "en" | "fr";
+
+const COPY: PageCopy = {
+  de: {
+    title: "Preise Gebäudereinigungssoftware | Ab 69€/Monat | Taskey",
+    description:
+      "Transparente Preise für Reinigungssoftware: Beginner ab 69€, Pro ab 179€, Business ab 249€/Monat. Unbegrenzte Mitarbeiter. Jahresvertrag oder monatlich kündbar.",
+  },
+  en: {
+    title: "Cleaning software pricing | From €69/month | Taskey",
+    description:
+      "Transparent pricing for cleaning software: Beginner from €69, Pro from €179, Business from €249/month. Unlimited employees. Annual contract or monthly rolling.",
+  },
+  fr: {
+    title: "Tarifs logiciel de nettoyage | À partir de 69 €/mois | Taskey",
+    description:
+      "Tarifs transparents pour logiciel de nettoyage : Beginner dès 69 €, Pro dès 179 €, Business dès 249 €/mois. Employés illimités. Contrat annuel ou résiliation mensuelle.",
+  },
+};
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return buildMetadata({
+    copyByLocale: COPY,
+    locale: pickLocale(locale),
+    path: "/pricing",
+  });
+}
+
+const PRICE_VALID_UNTIL = "2026-12-31";
+const BRAND = { "@type": "Brand", "name": "Taskey" };
+const SELLER = { "@id": "https://www.taskeyapp.com#organization" };
+
+const beginnerProduct = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://www.taskeyapp.com/pricing#beginner",
+  "name": "Taskey Beginner",
+  "description": "Reinigungssoftware für kleine Betriebe: NFC-Zeiterfassung, Foto-Nachweise, Finanztools, Server in Deutschland, bis 50 Objekte. Ab 69 € pro Monat.",
+  "brand": BRAND,
+  "category": "Cleaning Management Software",
+  "audience": { "@type": "Audience", "audienceType": "Small cleaning businesses (1–5 employees)" },
+  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "69", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
+};
+
+const professionalProduct = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://www.taskeyapp.com/pricing#professional",
+  "name": "Taskey Pro",
+  "description": "Reinigungssoftware mit Personalplanung, Einsatzplanung, Lohnabrechnung und Auftraggeber-Portal, bis zu 100 Objekte. Ab 179 € pro Monat.",
+  "brand": BRAND,
+  "category": "Cleaning Management Software",
+  "audience": { "@type": "Audience", "audienceType": "Growing cleaning businesses (5–20 employees)" },
+  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "179", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
+};
+
+const businessProduct = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://www.taskeyapp.com/pricing#business",
+  "name": "Taskey Business",
+  "description": "Reinigungssoftware ohne Limits: unbegrenzt Objekte und Standorte, DATEV-Export, erweiterte Rollen und priorisierter Support. Ab 249 € pro Monat.",
+  "brand": BRAND,
+  "category": "Cleaning Management Software",
+  "audience": { "@type": "Audience", "audienceType": "Mid-market cleaning businesses (20+ employees)" },
+  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "249", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
+};
+
+const enterpriseProduct = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": "https://www.taskeyapp.com/pricing#enterprise",
+  "name": "Taskey Enterprise",
+  "description": "Individueller Enterprise-Tarif für Konzerne und Verkehrsbetriebe: SSO, API, PMS-Integrationen, dediziertes SLA, individuelle Workflows.",
+  "brand": BRAND,
+  "category": "Cleaning Management Software",
+  "audience": { "@type": "Audience", "audienceType": "Enterprise (100+ employees, multi-site operators)" },
+  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/erstgespraech", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "seller": SELLER, "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "EUR", "description": "Individuelles Angebot" } },
+};
+
+const FAQ_BY_LOCALE: Record<Locale, { q: string; a: string }[]> = {
+  de: [
+    { q: "Kann ich das Paket wechseln?", a: "Ja, Sie können jederzeit zwischen Beginner, Pro und Business upgraden oder downgraden – wirksam zum nächsten Monat." },
+    { q: "Gibt es etwas Größeres als Business?", a: "Ja. Für größere Reinigungsunternehmen und Verkehrsbetriebe bieten wir Enterprise mit SSO, API- und PMS-Anbindungen, individueller SLA und priorisiertem Support. Sprechen Sie uns an, wir konfigurieren Enterprise passend zu Ihrer Objektstruktur." },
+    { q: "Gibt es bei euch Lohnabrechnung?", a: "Ja. Lohnabrechnung ist ab Pro in allen Paketen enthalten (nicht in Beginner). Zeiterfassung, Einsatzdaten und Lohnlauf laufen damit in einem System, ohne Umweg über eine externe Lohnsoftware." },
+    { q: "Sind Updates und neue Funktionen inklusive?", a: "Ja. Alle Updates, Sicherheitsfixes und neuen Funktionen sind in jedem Tarif kostenlos enthalten und werden automatisch eingespielt." },
+    { q: "Ist die Anzahl der Mitarbeitenden begrenzt?", a: "Nein. In jedem Tarif sind unbegrenzt viele Mitarbeitende enthalten." },
+  ],
+  en: [
+    { q: "Can I switch plans?", a: "Yes, you can upgrade or downgrade between Beginner, Pro and Business at any time – effective the next month." },
+    { q: "Is there anything bigger than Business?", a: "Yes. For larger cleaning companies and transit operators we offer Enterprise with SSO, API and PMS integrations, an individual SLA and priority support. Get in touch and we will configure Enterprise to fit your site structure." },
+    { q: "Do you handle payroll?", a: "Yes. Payroll is included from Pro upwards in every plan (not in Beginner). Time tracking, scheduling and payroll run in one system, with no detour via an external payroll tool." },
+    { q: "Are updates and new features included?", a: "Yes. All updates, security fixes and new features are included in every plan at no extra cost and are rolled out automatically." },
+    { q: "Is the number of employees limited?", a: "No. Every plan includes unlimited employees." },
+  ],
+  fr: [
+    { q: "Puis-je changer de forfait ?", a: "Oui, vous pouvez passer entre Beginner, Pro et Business à tout moment – avec effet le mois suivant." },
+    { q: "Existe-t-il une offre supérieure à Business ?", a: "Oui. Pour les grandes entreprises de nettoyage et les exploitants de transport, nous proposons Enterprise avec SSO, intégrations API et PMS, un SLA individuel et un support prioritaire. Contactez-nous, nous configurons Enterprise selon votre structure de sites." },
+    { q: "Gérez-vous la paie ?", a: "Oui. La gestion de la paie est incluse à partir de Pro dans toutes les offres (pas dans Beginner). Pointage, planification et paie sont ainsi gérés dans un seul système, sans détour par un logiciel de paie externe." },
+    { q: "Les mises à jour et nouvelles fonctionnalités sont-elles incluses ?", a: "Oui. Toutes les mises à jour, correctifs de sécurité et nouvelles fonctionnalités sont inclus gratuitement dans chaque forfait et déployés automatiquement." },
+    { q: "Le nombre d'employés est-il limité ?", a: "Non. Chaque forfait inclut un nombre illimité d'employés." },
+  ],
+};
+
+const FAQ_SECTION_LABELS: Record<Locale, { kicker: string; title: string }> = {
+  de: { kicker: "Häufige Fragen zu den Abonnements", title: "Was Sie zu den Abonnements wissen sollten" },
+  en: { kicker: "Frequently asked questions about pricing", title: "What you should know about the plans." },
+  fr: { kicker: "Questions fréquentes sur les tarifs", title: "Ce qu'il faut savoir sur les forfaits." },
+};
+
+const CRUMB_LABELS: Record<Locale, { home: string; pricing: string }> = {
+  de: { home: "Home", pricing: "Abonnements" },
+  en: { home: "Home", pricing: "Pricing" },
+  fr: { home: "Accueil", pricing: "Tarifs" },
+};
+
+export default async function PricingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  const loc = pickLocale(locale);
+  const faqItems = FAQ_BY_LOCALE[loc];
+  const labels = FAQ_SECTION_LABELS[loc];
+  const crumbs = CRUMB_LABELS[loc];
+
+  const pricingFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": loc === "de" ? "de-DE" : loc === "en" ? "en-US" : "fr-FR",
+    "speakable": {
+      "@type": "SpeakableSpecification",
+      "cssSelector": ["h1", "h2", ".faq-question", ".faq-answer"],
+    },
+    "mainEntity": faqItems.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": { "@type": "Answer", "text": item.a },
+    })),
+  };
+
+  return (
+    <>
+      <BreadcrumbSchema crumbs={[
+        { name: crumbs.home, url: canonical("/", loc) },
+        { name: crumbs.pricing, url: canonical("/pricing", loc) },
+      ]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(beginnerProduct) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalProduct) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessProduct) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(enterpriseProduct) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }} />
+      <PricingClient />
+      <PricingFaqSection items={faqItems} kicker={labels.kicker} title={labels.title} />
+    </>
+  );
+}
+
+function PricingFaqSection({
+  items,
+  kicker,
+  title,
+}: {
+  items: { q: string; a: string }[];
+  kicker: string;
+  title: string;
+}) {
+  return (
+    <section className="apl-surface-soft apl-section-sm apl-hairline-top">
+      <div className="apl-container">
+        <p className="apl-eyebrow mb-2">{kicker}</p>
+        <h2 className="apl-display apl-display-lg max-w-[22ch]">{title}</h2>
+        <div className="mt-8 flex flex-col divide-y divide-[color:var(--apl-hairline-soft)]">
+          <FaqAccordion
+            items={items.map((faq) => ({ q: faq.q, a: faq.a }))}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
