@@ -36,7 +36,7 @@ const content: Record<"de" | "en" | "fr", Content> = {
         badge: "NFC-Aufkleber",
         headline: "Ankommen. Scannen. Nachweis fertig.",
         intro:
-          "Ein kleiner Aufkleber am Objekt — und jeder Einsatz ist automatisch dokumentiert. Wetterfest, manipulationssicher, jahrelang haltbar.",
+          "Ein kleiner Aufkleber am Objekt, und jeder Einsatz ist automatisch dokumentiert. Jeder Scan wird zusätzlich per GPS bestätigt, der Standort ist immer mitgespeichert. Wetterfest, manipulationssicher, jahrelang haltbar.",
         features: [
           {
             title: "Digitale Objektakte",
@@ -204,7 +204,7 @@ const content: Record<"de" | "en" | "fr", Content> = {
         badge: "NFC stickers",
         headline: "Arrive. Scan. Proof done.",
         intro:
-          "A small sticker on the property — and every visit is automatically documented. Weatherproof, tamper-proof, lasts for years.",
+          "A small sticker on the property, and every visit is automatically documented. Every scan is also confirmed by GPS, so the location is logged alongside the tag. Weatherproof, tamper-proof, lasts for years.",
         features: [
           {
             title: "Digital property file",
@@ -377,7 +377,7 @@ const content: Record<"de" | "en" | "fr", Content> = {
         badge: "Étiquettes NFC",
         headline: "Arriver. Scanner. Preuve faite.",
         intro:
-          "Une petite étiquette sur le site — et chaque intervention est automatiquement documentée. Étanche, infalsifiable, durable des années.",
+          "Une petite étiquette sur le site, et chaque intervention est automatiquement documentée. Chaque scan est en plus confirmé par GPS, la position est enregistrée en parallèle du tag. Étanche, infalsifiable, durable des années.",
         features: [
           {
             title: "Dossier numérique du site",
