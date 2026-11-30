@@ -216,7 +216,7 @@ export function SoftwareApplicationJsonLd() {
       "Live-Margen pro Objekt",
       "Bereich für Subunternehmer",
       "DATEV- und LexOffice-Export",
-      "Taskey Share für Auftraggeber mit Grundriss",
+      "Taskey Share (Add-on): Kundendashboard mit Grundriss und Ticketsystem",
       "Web-App und mobile App",
       "Unbegrenzt viele Mitarbeitende",
       "Server in Deutschland, DSGVO-konform",

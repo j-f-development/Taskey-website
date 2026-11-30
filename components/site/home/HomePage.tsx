@@ -211,11 +211,19 @@ function Start({ c }: { c: HomeCopy["start"] }) {
       <ol className={s.steps}>
         {c.steps.map((st, i) => (
           <li key={st.title}>
-            <span className={s.stepNo} aria-hidden="true">
-              {i + 1}
-            </span>
-            <h3>{st.title}</h3>
-            <p>{st.text}</p>
+            {/* Ganze Karte klickbar: führt zur Erstgespräch-Seite */}
+            <LocaleLink href="/erstgespraech" className={s.stepCard}>
+              <span className={s.stepTop}>
+                <span className={s.stepNo} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className={s.stepGo} aria-hidden="true">
+                  <Arrow />
+                </span>
+              </span>
+              <h3>{st.title}</h3>
+              <p>{st.text}</p>
+            </LocaleLink>
           </li>
         ))}
       </ol>

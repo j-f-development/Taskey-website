@@ -87,15 +87,15 @@ const de = {
     integrations: "DATEV und LexOffice anbinden",
   },
   share: {
-    eyebrow: "Taskey Share",
+    eyebrow: "Taskey Share · Add-on",
     title: "Ihr Auftraggeber sieht, was im Objekt passiert.",
-    text: "Mit Taskey Share bekommt Ihr Auftraggeber einen eigenen Zugang zu seinem Objekt. Auf dem Grundriss sieht er live, welche Räume gereinigt sind, wo gerade gearbeitet wird und wo eine Meldung offen ist. Ihr Team zeigt, was es leistet, und Rückfragen klären sich, bevor daraus Streit wird.",
+    text: "Mit Taskey Share, dem Kundendashboard mit Ticketsystem, bekommt Ihr Auftraggeber einen eigenen Zugang zu seinem Objekt. Auf dem Grundriss sieht er live, welche Räume gereinigt sind, wo gerade gearbeitet wird und wo eine Meldung offen ist. Ihr Team zeigt, was es leistet, und Rückfragen klären sich, bevor daraus Streit wird.",
     points: [
       "Grundriss mit Raumstatus in Echtzeit",
       "Meldungen und Tickets direkt am Raum",
       "Foto-Nachweis zu jeder erledigten Leistung",
     ],
-    plan: "Enthalten ab dem Tarif Pro.",
+    plan: "Add-on: in jedem Tarif zubuchbar, Preis auf Anfrage.",
     more: "Mehr zu Taskey Share",
   },
   hosted: {
@@ -282,11 +282,11 @@ const en: HomeCopy = {
     integrations: "Connect DATEV and LexOffice",
   },
   share: {
-    eyebrow: "Taskey Share",
+    eyebrow: "Taskey Share · Add-on",
     title: "Your client sees what is happening on site.",
-    text: "With Taskey Share your client gets their own access to their site. On the floor plan they see live which rooms are clean, where work is in progress and where a report is still open. Your team shows what it delivers, and questions get answered before they turn into disputes.",
+    text: "With Taskey Share, the client dashboard with ticket system, your client gets their own access to their site. On the floor plan they see live which rooms are clean, where work is in progress and where a report is still open. Your team shows what it delivers, and questions get answered before they turn into disputes.",
     points: ["Floor plan with live room status", "Reports and tickets right at the room", "Photo proof for every completed task"],
-    plan: "Included from the Pro plan.",
+    plan: "Add-on: available in every plan, price on request.",
     more: "More about Taskey Share",
   },
   hosted: {
@@ -422,11 +422,11 @@ const fr: HomeCopy = {
     integrations: "Connecter DATEV et LexOffice",
   },
   share: {
-    eyebrow: "Taskey Share",
+    eyebrow: "Taskey Share · Option",
     title: "Votre client voit ce qui se passe sur son site.",
-    text: "Avec Taskey Share, votre client dispose de son propre accès à son site. Sur le plan, il voit en direct quelles pièces sont nettoyées, où l’on travaille en ce moment et où un signalement est encore ouvert. Votre équipe montre ce qu’elle accomplit, et les questions trouvent une réponse avant de tourner au conflit.",
+    text: "Avec Taskey Share, le tableau de bord client avec système de tickets, votre client dispose de son propre accès à son site. Sur le plan, il voit en direct quelles pièces sont nettoyées, où l’on travaille en ce moment et où un signalement est encore ouvert. Votre équipe montre ce qu’elle accomplit, et les questions trouvent une réponse avant de tourner au conflit.",
     points: ["Plan avec statut des pièces en temps réel", "Signalements et tickets directement sur la pièce", "Preuve photo pour chaque prestation terminée"],
-    plan: "Inclus à partir de la formule Pro.",
+    plan: "Option : disponible dans chaque formule, prix sur demande.",
     more: "En savoir plus sur Taskey Share",
   },
   hosted: {

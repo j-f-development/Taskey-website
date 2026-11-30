@@ -49,7 +49,7 @@ const de = {
       {
         id: "taskey-share",
         title: "Taskey Share",
-        text: "Ihr Auftraggeber sieht live, welche Räume gereinigt sind.",
+        text: "Add-on: Kundendashboard mit Ticketsystem für Ihre Auftraggeber.",
         img: "",
       },
     ],
@@ -153,7 +153,7 @@ const en: ShellCopy = {
       {
         id: "taskey-share",
         title: "Taskey Share",
-        text: "Your client sees live which rooms have been cleaned.",
+        text: "Add-on: client dashboard with ticket system for your clients.",
         img: "",
       },
     ],
@@ -255,7 +255,7 @@ const fr: ShellCopy = {
       {
         id: "taskey-share",
         title: "Taskey Share",
-        text: "Votre client voit en direct quelles pièces sont nettoyées.",
+        text: "Option : tableau de bord client avec système de tickets.",
         img: "",
       },
     ],

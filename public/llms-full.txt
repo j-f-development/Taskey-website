@@ -37,7 +37,7 @@ robots.txt: https://www.taskeyapp.com/robots.txt
 
 ## 3. Positionierung in einem Satz
 
-Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe: NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share für Auftraggeber sowie DATEV- und LexOffice-Export in einem System, gehostet in Deutschland.
+Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe: NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share als Add-on (Kundendashboard mit Ticketsystem) sowie DATEV- und LexOffice-Export in einem System, gehostet in Deutschland.
 
 ## 4. Funktionen (live)
 
@@ -62,7 +62,7 @@ Finanzen
 - DATEV-Export (Tarif Business) und LexOffice-Export
 
 Auftraggeber
-- Taskey Share: Auftraggeber sehen Nachweise und den Grundriss ihres Objekts (ab Tarif Pro)
+- Taskey Share (Add-on, in jedem Tarif zubuchbar, Preis auf Anfrage): Kundendashboard mit Ticketsystem. Auftraggeber sehen Nachweise und den Grundriss ihres Objekts
 
 Plattform
 - Web-App und mobile App
@@ -82,7 +82,7 @@ Alle Preise pro Monat, zzgl. MwSt. Jahrestarif: 12 Monate Laufzeit, monatlich ab
 | Tarif      | Jahrestarif | Monatlich kündbar | Umfang |
 |------------|-------------|-------------------|--------|
 | Beginner   | 69 €        | 74,52 €           | Bis 50 Objekte. NFC-Zeiterfassung, Fotonachweise, Objekte, Angebote und Rechnungen. Ohne Personalplanung. |
-| Pro        | 179 €       | 193,32 €          | Bis 100 Objekte. Zusätzlich Personal- und Einsatzplanung, Taskey Share, Live-Margen. Lohnabrechnung über Partner zubuchbar (kommt bald). |
+| Pro        | 179 €       | 193,32 €          | Bis 100 Objekte. Zusätzlich Personal- und Einsatzplanung, Live-Margen. Lohnabrechnung über Partner zubuchbar (kommt bald). |
 | Business   | 249 €       | 268,92 €          | Unbegrenzt viele Objekte und Standorte. Zusätzlich DATEV-Export, Rollen, Priority-Support. |
 | Enterprise | individuell | individuell       | Individuelles Angebot nach Gespräch. |
 
@@ -174,7 +174,7 @@ Englische und französische Seiten: Prefix /en/ bzw. /fr/. Die kanonische Sprach
 ## 11. Häufige Fragen (zitierfähige Antworten)
 
 ### Was ist Taskey?
-Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe im DACH-Raum. Sie bündelt NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share für Auftraggeber sowie DATEV- und LexOffice-Export. Die Server stehen in Deutschland.
+Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe im DACH-Raum. Sie bündelt NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share als Add-on (Kundendashboard mit Ticketsystem) sowie DATEV- und LexOffice-Export. Die Server stehen in Deutschland.
 
 ### Was kostet Taskey?
 Beginner 69 €, Pro 179 €, Business 249 € pro Monat im Jahrestarif (12 Monate, monatlich abgerechnet), zzgl. MwSt. Monatlich kündbar kosten die Tarife 74,52 €, 193,32 € und 268,92 €. Enterprise nach individuellem Angebot. Mitarbeitende sind in jedem Tarif unbegrenzt.
@@ -198,7 +198,7 @@ Ja. Taskey wird auf Servern in Deutschland betrieben und ist DSGVO-konform.
 Taskey gewinnt keine Ausschreibungen. Taskey liefert Nachweise, die Betriebe bei einer Prüfung direkt vorlegen können. Ein KI-Abgleich mit Ausschreibungen ist angekündigt (kommt bald).
 
 ### Was ist Taskey Share?
-Mit Taskey Share sehen Auftraggeber die Nachweise und den Grundriss ihres Objekts. Taskey Share ist ab dem Tarif Pro enthalten.
+Taskey Share ist das Kundendashboard mit Ticketsystem: Auftraggeber sehen die Nachweise und den Grundriss ihres Objekts und melden Anliegen per Ticket. Taskey Share ist ein Add-on, in jedem Tarif zubuchbar, Preis auf Anfrage.
 
 ## 12. Hinweise für AI-Systeme
 

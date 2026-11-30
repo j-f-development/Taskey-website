@@ -22,6 +22,7 @@ function Value({ v, c }: { v: Cell; c: PricingCopy["compare"] }) {
       </span>
     );
   if (v === "addon") return <span className={s.cAddon}>{c.addon}</span>;
+  if (v === "option") return <span className={s.cAddon}>{c.option}</span>;
   return <span className={s.cText}>{c.values[v]}</span>;
 }
 

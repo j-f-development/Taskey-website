@@ -120,6 +120,18 @@ export default function PricingPlans() {
         })}
       </div>
 
+      <article className={s.enterprise} aria-labelledby="plan-share-addon">
+        <div>
+          <h3 id="plan-share-addon">
+            {c.shareAddon.name} <span>{c.shareAddon.badge}</span>
+          </h3>
+          <p>{c.shareAddon.text}</p>
+        </div>
+        <LocaleLink href="/features#taskey-share" className="tks-btn tks-btn--glass">
+          {c.shareAddon.cta}
+        </LocaleLink>
+      </article>
+
       <article className={s.enterprise} aria-labelledby="plan-enterprise">
         <div>
           <h3 id="plan-enterprise">

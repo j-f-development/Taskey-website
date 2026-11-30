@@ -8,7 +8,7 @@ import { ANNUAL_SAVING_PCT, formatEuro, priceFor, recommend, type Billing, type 
 import s from "./pricing.module.css";
 
 type Need = Exclude<keyof FinderNeeds, "objects">;
-const NEEDS: Need[] = ["planning", "share", "margins", "datev", "locations"];
+const NEEDS: Need[] = ["planning", "margins", "datev", "locations"];
 
 /** Tarifrechner: Objekte und Funktionen rein, Empfehlung mit Listenpreis raus. */
 export default function PlanFinder() {
@@ -19,7 +19,6 @@ export default function PlanFinder() {
   const [objects, setObjects] = useState(30);
   const [needs, setNeeds] = useState<Record<Need, boolean>>({
     planning: true,
-    share: false,
     margins: false,
     datev: false,
     locations: false,

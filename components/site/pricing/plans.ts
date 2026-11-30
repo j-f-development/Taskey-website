@@ -73,10 +73,10 @@ export const schemaPrice = (n: number) => n.toFixed(2).replace(/\.00$/, "");
 
 /* ------------------------------------------------------------------
    Leistungen je Tarif. Beschriftungen stehen in i18n/pricing.ts.
-   true = enthalten, false = nicht enthalten, "addon" = zubuchbar (kommt bald),
+   true = enthalten, false = nicht enthalten, "addon" = zubuchbar (kommt bald), "option" = als Add-on zubuchbar,
    string-Werte werden über i18n übersetzt (z. B. "upTo50").
    ------------------------------------------------------------------ */
-export type Cell = boolean | "addon" | "upTo50" | "upTo100" | "unlimited";
+export type Cell = boolean | "addon" | "option" | "upTo50" | "upTo100" | "unlimited";
 
 export type FeatureRow = { id: string; values: Record<PlanId, Cell> };
 export type FeatureGroup = { id: string; rows: FeatureRow[] };
@@ -107,7 +107,8 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     id: "clients",
-    rows: [{ id: "share", values: { beginner: false, pro: true, business: true } }],
+    // Taskey Share ist ein Add-on, in jedem Tarif zubuchbar (Preis auf Anfrage)
+    rows: [{ id: "share", values: { beginner: "option", pro: "option", business: "option" } }],
   },
   {
     id: "scope",
@@ -134,13 +135,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
 export type FinderNeeds = {
   objects: number;
   planning: boolean;
-  share: boolean;
   margins: boolean;
   datev: boolean;
   locations: boolean;
 };
 
-export type FinderReason = "over100" | "over50" | "datev" | "locations" | "planning" | "share" | "margins";
+export type FinderReason = "over100" | "over50" | "datev" | "locations" | "planning" | "margins";
 
 export function recommend(needs: FinderNeeds): { plan: Plan; reasons: FinderReason[] } {
   const n = Math.max(1, Math.floor(needs.objects || 1));
@@ -151,9 +151,8 @@ export function recommend(needs: FinderNeeds): { plan: Plan; reasons: FinderReas
   if (needs.datev) reasons.push("datev");
   if (needs.locations) reasons.push("locations");
   if (needs.planning) reasons.push("planning");
-  if (needs.share) reasons.push("share");
   if (needs.margins) reasons.push("margins");
-  if (n > 50 || needs.planning || needs.share || needs.margins) id = "pro";
+  if (n > 50 || needs.planning || needs.margins) id = "pro";
   if (n > 100 || needs.datev || needs.locations) id = "business";
   return { plan: planById(id), reasons };
 }

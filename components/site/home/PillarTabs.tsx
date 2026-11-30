@@ -9,6 +9,10 @@ import s from "./sections.module.css";
    Vier Säulen als ARIA-Tabs (Pfeiltasten, Pos1/Ende, automatische
    Aktivierung). Das Panel wechselt mit Reveal (700 ms, Fade + kleiner
    Versatz Richtung gewählter Tab). Die Karte kommt als Server-Slot.
+   Wechselt alle 3 Sekunden automatisch zum nächsten Punkt, solange der
+   Bereich sichtbar ist. Pause bei Maus darüber oder Tastaturfokus; nach
+   einem Klick auf einen Punkt bleibt die Auswahl stehen. Bei reduzierter
+   Bewegung kein automatischer Wechsel.
    ================================================================== */
 
 type Pillars = HomeCopy["pillars"];
@@ -119,6 +123,28 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const items = copy.items;
   const cur = items[active];
+  const reduced = useReducedMotion();
+  const root = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (reduced || stopped || paused || !visible) return;
+    const id = window.setTimeout(() => {
+      setDir(1);
+      setActive((a) => (a + 1) % items.length);
+    }, 3000);
+    return () => window.clearTimeout(id);
+  }, [active, reduced, stopped, paused, visible, items.length]);
 
   const select = (i: number, focus = false) => {
     const next = (i + items.length) % items.length;
@@ -134,11 +160,21 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
     else if (k === "Home") select(0, true);
     else if (k === "End") select(items.length - 1, true);
     else return;
+    setStopped(true);
     e.preventDefault();
   };
 
   return (
-    <div className={s.pGrid}>
+    <div
+      ref={root}
+      className={s.pGrid}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
+      }}
+    >
       <div className={s.pTabs} role="tablist" aria-label={copy.title} aria-orientation="vertical">
         {items.map((p, i) => (
           <button
@@ -153,7 +189,10 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
             aria-controls={`pillar-panel-${p.id}`}
             tabIndex={active === i ? 0 : -1}
             className={active === i ? s.pTabOn : undefined}
-            onClick={() => select(i)}
+            onClick={() => {
+              setStopped(true);
+              select(i);
+            }}
             onKeyDown={onKey}
           >
             {p.word}

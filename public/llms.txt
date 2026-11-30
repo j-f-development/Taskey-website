@@ -1,6 +1,6 @@
 # Taskey: Software für Gebäudereinigung
 
-> Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe im DACH-Raum. Sie bündelt NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share für Auftraggeber sowie DATEV- und LexOffice-Export in einem System. Server in Deutschland, DSGVO-konform. Tarife ab 69 € pro Monat (Jahrestarif, monatlich abgerechnet, zzgl. MwSt.), 14 Tage kostenlos testen.
+> Taskey ist eine All-in-One-Software für Gebäudereinigungsbetriebe im DACH-Raum. Sie bündelt NFC-Zeiterfassung mit Fotonachweis, Personal- und Einsatzplanung, Objektverwaltung, Kalkulation, Angebote, Rechnungen mit E-Rechnung, Live-Margen, Taskey Share als Add-on (Kundendashboard mit Ticketsystem) sowie DATEV- und LexOffice-Export in einem System. Server in Deutschland, DSGVO-konform. Tarife ab 69 € pro Monat (Jahrestarif, monatlich abgerechnet, zzgl. MwSt.), 14 Tage kostenlos testen.
 
 Ausführliche Fassung: https://www.taskeyapp.com/llms-full.txt
 
@@ -17,7 +17,7 @@ Ausführliche Fassung: https://www.taskeyapp.com/llms-full.txt
 ## Tarife (Preis pro Monat, zzgl. MwSt.)
 
 - Beginner: 69 € im Jahrestarif (12 Monate, monatlich abgerechnet) oder 74,52 € monatlich kündbar. Bis 50 Objekte, ohne Personalplanung.
-- Pro: 179 € im Jahrestarif oder 193,32 € monatlich kündbar. Bis 100 Objekte, Personal- und Einsatzplanung, Taskey Share, Live-Margen.
+- Pro: 179 € im Jahrestarif oder 193,32 € monatlich kündbar. Bis 100 Objekte, Personal- und Einsatzplanung, Live-Margen.
 - Business: 249 € im Jahrestarif oder 268,92 € monatlich kündbar. Unbegrenzt viele Objekte und Standorte, DATEV-Export, Rollen, Priority-Support.
 - Enterprise: individuelles Angebot nach Gespräch.
 - Lohnabrechnung: kommt bald als optionale Erweiterung über einen Partner, ab Pro zubuchbar, gegen Aufpreis. Nicht im Grundpreis enthalten.
@@ -36,7 +36,7 @@ Ausführliche Fassung: https://www.taskeyapp.com/llms-full.txt
 - Live-Margen
 - Bereich für Subunternehmer
 - DATEV- und LexOffice-Export
-- Taskey Share: Auftraggeber sehen Nachweise und den Grundriss ihres Objekts
+- Taskey Share (Add-on, in jedem Tarif zubuchbar, Preis auf Anfrage): Kundendashboard mit Ticketsystem. Auftraggeber sehen Nachweise und den Grundriss ihres Objekts
 
 ## Kommt bald
 
