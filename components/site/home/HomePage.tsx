@@ -151,20 +151,19 @@ function Proofs({ c }: { c: HomeCopy["proofs"] }) {
           <li key={p.img}>
             <figure className={s.prCard}>
               <div className={s.prPhoto}>
-                <Image src={p.img} alt={p.alt} fill sizes="(max-width: 767px) 80vw, (max-width: 1023px) 45vw, 380px" />
+                <Image src={p.img} alt={p.alt} fill sizes="(max-width: 639px) 80vw, (max-width: 1023px) 45vw, 400px" />
                 <span className={s.prTag}>{c.tag}</span>
                 <span className={s.prStamp}>
-                  {p.place}
-                  <br />
-                  {p.time}
+                  <span className={s.prPlace}>{p.place}</span>
+                  <span className={s.prTime}>{p.time}</span>
+                </span>
+                <span className={s.prAv} aria-hidden="true">
+                  {p.by}
                 </span>
               </div>
-              <figcaption>
-                <span className={s.prAv}>{p.by}</span>
-                <span className={s.prWho}>
-                  <b>{c.serviceLabel}</b>
-                  <span>{p.service}</span>
-                </span>
+              <figcaption className={s.prWho}>
+                <span>{c.serviceLabel}</span>
+                <b>{p.service}</b>
               </figcaption>
             </figure>
           </li>
