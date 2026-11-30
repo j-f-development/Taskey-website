@@ -80,7 +80,14 @@ function Proof({ p }: { p: Pillars["items"][2] }) {
       <div className={s.proofCard}>
         <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="19" fill="#e3f2e9" stroke="#1f7a4d" strokeWidth="2" />
-          <path d="M12 20.5l5.5 5.5L28.5 15" fill="none" stroke="#1f7a4d" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path
+            d="M12 20.5l5.5 5.5L28.5 15"
+            fill="none"
+            stroke="#1f7a4d"
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
         <span>{p.proof}</span>
       </div>
@@ -100,7 +107,13 @@ function Fair({ p }: { p: Pillars["items"][3] }) {
       <svg viewBox="0 0 400 240" role="img" aria-label={`${p.perHead}, ${p.flat}. ${p.note}`}>
         <line x1="40" y1="210" x2="390" y2="210" stroke="#c9d1dc" strokeWidth="2" />
         <line x1="40" y1="20" x2="40" y2="210" stroke="#c9d1dc" strokeWidth="2" />
-        <path d="M40 200 L90 200 L90 178 L140 178 L140 156 L190 156 L190 134 L240 134 L240 112 L290 112 L290 90 L340 90 L340 68 L390 68" fill="none" stroke="#8a95a5" strokeWidth="4" strokeLinejoin="round" />
+        <path
+          d="M40 200 L90 200 L90 178 L140 178 L140 156 L190 156 L190 134 L240 134 L240 112 L290 112 L290 90 L340 90 L340 68 L390 68"
+          fill="none"
+          stroke="#8a95a5"
+          strokeWidth="4"
+          strokeLinejoin="round"
+        />
         <path d="M40 150 H390" fill="none" stroke="#2f5b94" strokeWidth="5" strokeLinecap="round" />
         <text x="390" y="56" textAnchor="end" className={s.fairLabelMuted}>
           {p.perHead}
@@ -132,7 +145,9 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.4 });
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), {
+      threshold: 0.4,
+    });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -175,29 +190,44 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
       }}
     >
-      <div className={s.pTabs} role="tablist" aria-label={copy.title} aria-orientation="vertical">
+      <div className={s.pTabsWrap} style={{ ["--i" as string]: active }}>
+        {/* Zeitleiste links: Linie mit Knoten je Wort, blauer Punkt gleitet zum aktiven Thema */}
+        <span className={s.pRail} aria-hidden="true">
+          <span className={s.pRailFill} />
+        </span>
         {items.map((p, i) => (
-          <button
+          <span
             key={p.id}
-            ref={(el) => {
-              tabs.current[i] = el;
-            }}
-            type="button"
-            role="tab"
-            id={`pillar-tab-${p.id}`}
-            aria-selected={active === i}
-            aria-controls={`pillar-panel-${p.id}`}
-            tabIndex={active === i ? 0 : -1}
-            className={active === i ? s.pTabOn : undefined}
-            onClick={() => {
-              setStopped(true);
-              select(i);
-            }}
-            onKeyDown={onKey}
-          >
-            {p.word}
-          </button>
+            className={`${s.pNode} ${i <= active ? s.pNodeOn : ""}`}
+            style={{ ["--n" as string]: i }}
+            aria-hidden="true"
+          />
         ))}
+        <span className={s.pDot} aria-hidden="true" />
+        <div className={s.pTabs} role="tablist" aria-label={copy.title} aria-orientation="vertical">
+          {items.map((p, i) => (
+            <button
+              key={p.id}
+              ref={(el) => {
+                tabs.current[i] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`pillar-tab-${p.id}`}
+              aria-selected={active === i}
+              aria-controls={`pillar-panel-${p.id}`}
+              tabIndex={active === i ? 0 : -1}
+              className={active === i ? s.pTabOn : undefined}
+              onClick={() => {
+                setStopped(true);
+                select(i);
+              }}
+              onKeyDown={onKey}
+            >
+              {p.word}
+            </button>
+          ))}
+        </div>
       </div>
       <div
         key={cur.id}

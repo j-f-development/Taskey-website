@@ -150,6 +150,69 @@
   display: flex;
   flex-direction: column;
 }
+/* Zeitleiste: Schriftgröße wie die Tabs, damit 1em = Wortgröße.
+   Jeder Tab ist 1.12em hoch (line-height), die Mitte liegt bei 0.56em. */
+.pTabsWrap {
+  --row: 1.12em;
+  position: relative;
+  padding-left: 52px;
+  font-size: clamp(56px, 6.4vw, 96px);
+}
+.pRail {
+  position: absolute;
+  left: 11px;
+  top: calc(var(--row) / 2);
+  width: 2px;
+  height: calc(var(--row) * 3);
+  border-radius: 2px;
+  background: #d9dee5;
+  overflow: hidden;
+}
+.pRailFill {
+  display: block;
+  width: 100%;
+  height: calc(var(--row) * var(--i));
+  background: var(--tks-sky-1);
+  transition: height var(--motion-reveal) var(--ease-out);
+}
+.pNode {
+  position: absolute;
+  left: 6px;
+  top: calc(var(--row) * var(--n) + var(--row) / 2 - 6px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #c3cbd6;
+  box-sizing: border-box;
+  transition: border-color var(--motion-reveal) var(--ease-out);
+}
+.pNodeOn {
+  border-color: var(--tks-sky-1);
+}
+.pDot {
+  position: absolute;
+  left: 3px;
+  top: calc(var(--row) / 2 - 9px);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tks-sky-1);
+  box-shadow: 0 0 0 6px rgba(47, 91, 148, 0.16);
+  transform: translateY(calc(var(--row) * var(--i)));
+  transition: transform var(--motion-reveal) var(--ease-out);
+}
+@media (max-width: 1023px) {
+  .pTabsWrap {
+    padding-left: 0;
+    font-size: inherit;
+  }
+  .pRail,
+  .pNode,
+  .pDot {
+    display: none;
+  }
+}
 .pTabs button {
   all: unset;
   cursor: pointer;
