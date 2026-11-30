@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { CLOSE_FACTOR, EASE_IN_OUT, EASE_OUT, durations } from "@/lib/motion";
-import { Geist } from "next/font/google";
 import Link from "@/components/LocaleLink";
 import { TaskeyMark } from "./TaskeyMark";
 import {
   DEMO_URL,
   FEATURES,
-  LIVE_FEED,
+  FEATURES_BY_LOCALE,
+  FW_UI,
+  LIVE_FEED_BY_LOCALE,
   LIVE_HOLD_SECONDS,
   OPEN_FEATURE_EVENT,
   OVERVIEW_SECONDS,
@@ -20,9 +21,11 @@ import {
   type LiveCard,
 } from "./features";
 
+import { useCopy, useLocale } from "@/components/site/useCopy";
+import { SHELL } from "@/components/site/i18n/shell";
+import { track } from "@/lib/track";
 import s from "./FeatureWindow.module.css";
 
-const geist = Geist({ subsets: ["latin"], variable: "--tk-geist", display: "swap" });
 
 /* ---------- Icons (Lucide, Strichstärke 2) ---------- */
 const ICON_PATHS: Record<FeatureIcon, ReactNode> = {
@@ -149,11 +152,13 @@ function DotTitle({ text }: { text: string }) {
 function SceneVideo({
   video,
   name,
+  label,
   ready,
   onStart,
 }: {
   video: FeatureVideo;
   name: string;
+  label: string;
   ready: boolean;
   onStart: () => void;
 }) {
@@ -194,14 +199,14 @@ function SceneVideo({
       loop
       playsInline
       preload="auto"
-      aria-label={`Animation: ${name}`}
+      aria-label={`${label}: ${name}`}
       onLoadedData={() => setLoaded(true)}
     />
   ) : (
     <iframe
       ref={iframeRef}
       src={`${video.src}${video.src.includes("?") ? "&" : "?"}delay=${START_HOLD_MS}`}
-      title={`Animation: ${name}`}
+      title={`${label}: ${name}`}
       allow="autoplay"
       tabIndex={-1}
       onLoad={() => setLoaded(true)}
@@ -222,6 +227,11 @@ type ExitKind = "fade" | "instant";
 
 /** framed: Rahmung im neuen Stil (Fenster auf grauer Fläche, ohne Lichtschein und Schatten, Radius 22 px). */
 export default function FeatureWindow({ framed = false }: { framed?: boolean } = {}) {
+  const loc = useLocale();
+  const TX = FEATURES_BY_LOCALE[loc];
+  const UI = FW_UI[loc];
+  const feedMap = LIVE_FEED_BY_LOCALE[loc];
+  const cta = useCopy(SHELL).cta;
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   /** Live-Karten erscheinen erst, wenn der Abschnitt ins Bild kommt (einmalig, nacheinander). */
@@ -537,8 +547,8 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
 
   /* ---------- Detailansicht ---------- */
   const renderScene = (sc: Scene, end: Box) => {
-    const f = FEATURES.find((x) => x.id === sc.id)!;
-    const next = FEATURES[(FEATURES.indexOf(f) + 1) % FEATURES.length];
+    const f = TX.find((x) => x.id === sc.id)!;
+    const next = TX[(TX.indexOf(f) + 1) % TX.length];
     const box = sc.phase === "open" ? end : sc.src;
     const closing = sc.phase === "closing";
     const move = closing
@@ -591,12 +601,13 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
               <Ic>
                 <path d="m15 18-6-6 6-6" />
               </Ic>
-              Zurück
+              {UI.back}
             </button>
             <div className={s.crumb}>
-              Funktionen <Chevron />
+              {UI.features} <Chevron />
               <b>{f.name}</b>
             </div>
+            <span className={s.sample}>{UI.sample}</span>
           </div>
 
           <div className={s.ovbody}>
@@ -608,6 +619,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
               <SceneVideo
                 video={f.video}
                 name={f.name}
+                label={UI.animation}
                 ready={readyKey === sc.key}
                 onStart={() => onVideoStart(sc.key)}
               />
@@ -652,15 +664,19 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
                   <DotTitle text={f.title} />
                 </h4>
                 <div className={s.cta}>
-                  <Link className={`${s.btn} ${s.btnPr}`} href={DEMO_URL}>
+                  <Link
+                    className={`${s.btn} ${s.btnPr}`}
+                    href={DEMO_URL}
+                    onClick={() => track("cta_erstgespraech_click", { position: "dashboard_preview" })}
+                  >
                     <Ic>
                       <rect x="3" y="4" width="18" height="18" rx="2" />
                       <path d="M16 2v4M8 2v4M3 10h18" />
                     </Ic>
-                    Demo buchen
+                    {cta.demo}
                   </Link>
                   <button type="button" className={`${s.btn} ${s.btnOl}`} onClick={() => pick(next.id, "folder")}>
-                    Weiter: {next.name} <Arrow />
+                    {UI.next}: {next.name} <Arrow />
                   </button>
                 </div>
               </div>
@@ -685,7 +701,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
     );
   };
 
-  const feed = current ? LIVE_FEED[current] ?? [] : [];
+  const feed = current ? feedMap[current] ?? [] : [];
   const liveIdx = liveState.feat === current ? liveState.idx : 0;
   const liveCard = stageSeen && feed.length ? feed[liveIdx % feed.length] : null;
   // Pop-up erst, wenn das Video der offenen Funktion läuft (nicht schon während der Pause).
@@ -699,7 +715,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
   }, [current, liveIdx, liveHasCard, liveDwellMs, feed.length]);
 
   return (
-    <div ref={stageRef} className={`${s.stage} ${framed ? s.framed : ""} ${geist.variable}`}>
+    <div ref={stageRef} className={`${s.stage} ${framed ? s.framed : ""}`}>
       <div className={s.glow} aria-hidden="true" />
     <div ref={rootRef} className={s.fx}>
       {/* ---------- Seitenleiste ---------- */}
@@ -708,8 +724,8 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
           <TaskeyMark />
           <b>taskey.</b>
         </div>
-        <div className={s.sh}>Funktionen</div>
-        <nav className={s.nav} aria-label="Funktionen">
+        <div className={s.sh}>{UI.features}</div>
+        <nav className={s.nav} aria-label={UI.features}>
           <button
             type="button"
             className={s.ni}
@@ -717,7 +733,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
             onClick={pickOverview}
           >
             <GridIc />
-            Überblick
+            {UI.overview}
             <Ic className={s.chev}>
               <path d="m9 18 6-6-6-6" />
             </Ic>
@@ -730,7 +746,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
               />
             </span>
           </button>
-          {FEATURES.map((ft, i) => (
+          {TX.map((ft, i) => (
             <button
               key={ft.id}
               ref={(el) => {
@@ -763,8 +779,8 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
       <div className={s.main} ref={mainRef}>
         <div className={s.top} inert={ovOpen}>
           <div className={s.crumb}>
-            Funktionen <Chevron />
-            <b>Überblick</b>
+            {UI.features} <Chevron />
+            <b>{UI.overview}</b>
           </div>
           <div className={s.topRight}>
             <div className={s.srch} aria-hidden="true">
@@ -772,23 +788,21 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </Ic>
-              Suchen …<span className={s.kbd}>⌘K</span>
+              {UI.search}
+              <span className={s.kbd}>⌘K</span>
             </div>
+            <span className={s.sample}>{UI.sample}</span>
           </div>
         </div>
 
         <div className={s.page} inert={ovOpen}>
-          <div className={s.eyebrow}>Überblick</div>
+          <div className={s.eyebrow}>{UI.overview}</div>
           <h3 className={s.h3}>
-            <DotTitle text="Unsere zentralen Funktionen" />
+            <DotTitle text={UI.title} />
           </h3>
-          <p className={s.lead}>
-            Zeiterfassung, Personalplanung, Finanzplanung und Taskey Share: vier Funktionen, ein Dashboard. Wählen
-            Sie links einen Ordner oder klicken Sie auf eine Karte, um die Funktion in Aktion zu sehen. Das ist nur ein grober
-            Überblick: Taskey kann noch deutlich mehr.
-          </p>
+          <p className={s.lead}>{UI.lead}</p>
           <div className={s.cards}>
-            {FEATURES.map((ft) => (
+            {TX.map((ft) => (
               <button
                 key={ft.id}
                 ref={(el) => {
@@ -806,7 +820,7 @@ export default function FeatureWindow({ framed = false }: { framed?: boolean } =
                 </div>
                 <p>{ft.teaser}</p>
                 <span className={s.more}>
-                  Ansehen <Arrow />
+                  {UI.view} <Arrow />
                 </span>
               </button>
             ))}

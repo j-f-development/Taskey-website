@@ -1,136 +1,322 @@
-import FeatureWindow from "@/components/home/feature-window/FeatureWindow";
-import Dotted from "@/components/site/Dotted";
-import Faq, { type FaqEntry } from "@/components/site/Faq";
-import PageClosing from "@/components/site/PageClosing";
-import Pill, { DEMO_PATH, SIGNUP_URL } from "@/components/site/Pill";
+import Image from "next/image";
+import LocaleLink from "@/components/LocaleLink";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
+import Faq from "@/components/site/Faq";
+import { HOME, type HomeCopy } from "@/components/site/i18n/home";
+import { formatEuro, planById, TRIAL_DAYS } from "@/components/site/pricing/plans";
+import type { Locale } from "@/lib/i18n-metadata";
+import GermanyMap from "./GermanyMap";
 import HomeHero from "./HomeHero";
-import HomeProblem from "./HomeProblem";
-import HomeWords from "./HomeWords";
-import s from "./home.module.css";
+import { LazyFeatureWindow, LazyFloorPlan } from "./LazyDemos";
+import PillarTabs from "./PillarTabs";
+import s from "./sections.module.css";
 
 /** Kundenstimmen erst einblenden, wenn echte Zitate vorliegen. Keine Zitate erfinden. */
 export const SHOW_TESTIMONIALS = false;
 
-/** FAQ der Startseite. Antworten aus vorhandenen Texten der Website; „[ANTWORT]“ = noch offen. */
-export const HOME_FAQ: FaqEntry[] = [
-  {
-    q: "Wie schnell bin ich mit Taskey startklar?",
-    // Quelle: Vergleichsseite fortytools, FAQ „Wie schnell kann ich starten?“
-    a: "Registrierung sofort, Live-Betrieb mit dem Done-for-you Setup in 48 Stunden.",
-  },
-  {
-    q: "Brauche ich eigene NFC-Tags?",
-    a: "[ANTWORT]",
-  },
-  {
-    q: "Funktioniert Taskey mit DATEV und LexOffice?",
-    // Quelle: bisherige Startseite, Prinzip „Integration“
-    a: "Ja. DATEV, LexOffice und Ihr Lohnbüro sind eingebaut. Zeiten, Belege und Zahlen laufen ohne Umweg weiter.",
-  },
-  {
-    q: "Wo liegen meine Daten?",
-    // Quelle: Ratgeber/Branchenseiten, FAQ „Wo werden Daten gespeichert?“
-    a: "Ausschließlich auf Servern in Deutschland. Übertragung verschlüsselt. Konform mit DSGVO.",
-  },
-  {
-    q: "Was kostet Taskey und wie kündige ich?",
-    // Quelle: Beschreibung der Abo-Seite
-    a: "Beginner ab 69 €, Pro ab 179 €, Business ab 249 € pro Monat. Unbegrenzt viele Mitarbeitende. Jahresvertrag oder monatlich kündbar.",
-  },
-];
+/** Sichtbare FAQ mit Preisen aus plans.ts. Einträge ohne bestätigte Antwort (hidden) fallen weg. */
+export function homeFaq(locale: Locale) {
+  const v: Record<string, string> = {
+    beginner: formatEuro(planById("beginner").annual, locale),
+    pro: formatEuro(planById("pro").annual, locale),
+    business: formatEuro(planById("business").annual, locale),
+    beginnerMonthly: formatEuro(planById("beginner").monthly, locale),
+    trial: String(TRIAL_DAYS),
+  };
+  return HOME[locale].faq.items
+    .filter((f) => !f.hidden && f.a)
+    .map((f) => ({ q: f.q, a: f.a.replace(/\{(\w+)\}/g, (_, k: string) => v[k] ?? "") }));
+}
 
-function HomeFeatures() {
+function Arrow() {
   return (
-    <div className="tks-page">
-      <section className={s.features} aria-labelledby="tks-features-title">
-        <div className={s.featuresHead}>
-          <div>
-            <h2 id="tks-features-title" className={`tks-display ${s.featuresTitle}`}>
-              <Dotted>Ein Dashboard für Ihren ganzen Betrieb</Dotted>
-            </h2>
-            <p className="tks-lede">
-              Klicken Sie sich durch die vier zentralen Funktionen von Taskey, genau so, wie Sie sie später selbst nutzen.
-            </p>
-          </div>
-          <Pill href="/features" variant="primary" size="sm">
-            Alle Funktionen ansehen
-          </Pill>
-        </div>
-        <div id="funktionen" className={`tks-dots-navy ${s.frame}`}>
-          <FeatureWindow framed />
-        </div>
-      </section>
-    </div>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M5 12h14M13 5l7 7-7 7" />
+    </svg>
   );
 }
 
-function HomeTestimonials() {
-  if (!SHOW_TESTIMONIALS) return null;
+function Why({ c }: { c: HomeCopy["why"] }) {
   return (
-    <div className="tks-page">
-      <section className="tks-section">
-        <h2 className="tks-display tks-h2-lg" style={{ marginBottom: 40 }}>
-          <Dotted>Was Kunden sagen</Dotted>
-        </h2>
-        <div className={s.quotes}>
-          <figure className={s.quoteMain} style={{ margin: 0 }}>
-            <svg width="36" height="28" viewBox="0 0 36 28" fill="#7FB2F0" aria-hidden="true">
-              <path d="M0 28V16C0 7 5 1 14 0v6c-4 1-6 4-6 8h6v14H0zm20 0V16c0-9 5-15 14-16v6c-4 1-6 4-6 8h6v14H20z" />
-            </svg>
-            <blockquote style={{ margin: 0, fontSize: "clamp(22px, 2.4vw, 30px)", lineHeight: 1.35, fontWeight: 500 }}>
-              [ECHTES KUNDENZITAT]
-            </blockquote>
-            <figcaption style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <span style={{ width: 44, height: 44, borderRadius: "50%", background: "var(--tks-blue)" }} />
-              <span>
-                <b style={{ display: "block", fontWeight: 600 }}>[NAME]</b>
-                <span style={{ fontSize: 14, color: "#B8C4D6" }}>[ROLLE, FIRMA]</span>
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-why">
+      <h2 id="home-why" className="tks-h-section">
+        {c.title}
+      </h2>
+      <div className={s.whyGrid}>
+        {[c.problem, c.solution].map((card, i) => (
+          <article key={card.eyebrow} className={`${s.wCard} ${i ? s.wDark : s.wLight}`}>
+            <span className={s.wLabel}>{card.eyebrow}</span>
+            <h3 className="tks-balance">{card.title}</h3>
+            <ul>
+              {card.items.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Dashboard({ c }: { c: HomeCopy["dashboard"] }) {
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-dashboard">
+      <div className={s.dHead}>
+        <div>
+          <h2 id="home-dashboard" className="tks-h-section tks-balance">
+            {c.title}
+          </h2>
+          <p className={s.lede}>{c.text}</p>
+        </div>
+        <div className={s.dLinks}>
+          <LocaleLink href="/features" className="tks-link-arrow">
+            {c.all} <Arrow />
+          </LocaleLink>
+          <LocaleLink href="/integrationen" className="tks-link-arrow">
+            {c.integrations} <Arrow />
+          </LocaleLink>
+        </div>
+      </div>
+      <div id="funktionen" className={s.fwFrame}>
+        <LazyFeatureWindow />
+      </div>
+    </section>
+  );
+}
+
+function Share({ c }: { c: HomeCopy["share"] }) {
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-share">
+      <div className={s.shareCard}>
+        <div className={s.shareText}>
+          <span className={s.eyebrow}>{c.eyebrow}</span>
+          <h2 id="home-share" className="tks-h-section tks-balance">
+            {c.title}
+          </h2>
+          <p className={s.lede}>{c.text}</p>
+          <ul className={s.checks}>
+            {c.points.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+          <p className={s.small}>{c.plan}</p>
+          <LocaleLink href="/features#taskey-share" className="tks-link-arrow">
+            {c.more} <Arrow />
+          </LocaleLink>
+        </div>
+        <LazyFloorPlan />
+      </div>
+    </section>
+  );
+}
+
+function Hosted({ c }: { c: HomeCopy["hosted"] }) {
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-hosted">
+      <div className={s.eCard}>
+        <GermanyMap className={s.eMap} color="#2f5b94" opacity={0.85} ring="rgba(47,91,148,0.35)" label={c.mapLabel} />
+        <div>
+          <h2 id="home-hosted" className="tks-h-section">
+            {c.title}
+          </h2>
+          <p className={s.lede}>{c.text}</p>
+          <LocaleLink href="/datenschutz" className="tks-btn tks-btn--primary" style={{ marginTop: 24 }}>
+            {c.privacy}
+          </LocaleLink>
+          <div className={s.eBack}>
+            <span>{c.builtIn}</span>
+            <ul>
+              {c.builtInItems.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Proofs({ c }: { c: HomeCopy["proofs"] }) {
+  const [big, ...rest] = c.items;
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-proofs">
+      <h2 id="home-proofs" className="tks-h-section">
+        {c.title}
+      </h2>
+      <div className={s.prGrid}>
+        <figure className={`${s.prCard} ${s.prBig}`}>
+          <span className={s.prTag}>{c.tag}</span>
+          <div className={s.prPhoto}>
+            <Image src={big.img} alt={big.alt} fill sizes="(max-width: 1023px) 92vw, 680px" />
+            <span className={s.prStamp}>
+              {big.place}
+              <br />
+              {big.time}
+            </span>
+          </div>
+          <p className={s.prLead}>{c.lead}</p>
+          <figcaption>
+            <span className={s.prAv}>{big.by}</span>
+            <span className={s.prWho}>
+              <b>{c.serviceLabel}</b>
+              <span>{big.service}</span>
+            </span>
+          </figcaption>
+        </figure>
+        {rest.map((p) => (
+          <figure key={p.img} className={s.prCard}>
+            <div className={s.prThumb}>
+              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1023px) 92vw, 520px" />
+            </div>
+            <p className={s.prPlace}>{p.place}</p>
+            <p className={s.prTime}>{p.time}</p>
+            <figcaption>
+              <span className={s.prAv}>{p.by}</span>
+              <span className={s.prWho}>
+                <b>{c.serviceLabel}</b>
+                <span>{p.service}</span>
               </span>
             </figcaption>
           </figure>
-          <div className={s.quoteSide}>
-            {["[KUNDENZITAT 2]", "[KUNDENZITAT 3]"].map((q) => (
-              <figure key={q} className={s.quoteSmall} style={{ margin: 0 }}>
-                <blockquote style={{ margin: 0, fontSize: 18, lineHeight: 1.5 }}>{q}</blockquote>
-                <figcaption style={{ fontSize: 14 }}>
-                  <b>[NAME]</b> · <span style={{ color: "var(--tks-muted)" }}>[FIRMA]</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
+        ))}
+      </div>
+      <p className={s.note}>{c.note}</p>
+    </section>
   );
 }
 
-export default function HomePage() {
+/**
+ * Kundenstimmen: Aufbau steht, Inhalte fehlen bewusst.
+ * [PRÜFEN: echte, freigegebene Zitate mit Name, Rolle und Firma einsetzen, dann SHOW_TESTIMONIALS = true]
+ */
+const TESTIMONIALS: { quote: string; name: string; role: string }[] = [];
+
+function Testimonials({ c }: { c: HomeCopy["testimonials"] }) {
+  if (!SHOW_TESTIMONIALS || TESTIMONIALS.length === 0) return null;
   return (
-    <div className="tks">
-      <HomeHero />
-      <HomeProblem />
-      <HomeFeatures />
-      <HomeWords />
-      <HomeTestimonials />
-      <div className="tks-page">
-        <section className={s.faq} aria-labelledby="tks-faq-title">
-          <h2 id="tks-faq-title" className={`tks-display ${s.faqTitle}`}>
-            FAQ
-          </h2>
-          <Faq items={HOME_FAQ} />
-        </section>
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-voices">
+      <h2 id="home-voices" className="tks-h-section">
+        {c.title}
+      </h2>
+      <div className={s.voices}>
+        {TESTIMONIALS.map((t) => (
+          <figure key={t.name} className={s.voice}>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>
+              <b>{t.name}</b> · {t.role}
+            </figcaption>
+          </figure>
+        ))}
       </div>
-      <PageClosing
-        title="Bereit für eine Spur?"
-        text="Kostenlos starten oder im Erstgespräch Ihre Objekte direkt im Dashboard sehen."
-      >
-        <Pill href={SIGNUP_URL} variant="white">
-          Kostenlos starten
-        </Pill>
-        <Pill href={DEMO_PATH} variant="primary">
-          Erstgespräch buchen
-        </Pill>
-      </PageClosing>
+    </section>
+  );
+}
+
+function Start({ c }: { c: HomeCopy["start"] }) {
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-start">
+      <h2 id="home-start" className="tks-h-section">
+        {c.title}
+      </h2>
+      {/* [PRÜFEN: Dauer je Schritt (z. B. „30 Minuten“, „wenige Tage“) bestätigen, dann ergänzen] */}
+      <ol className={s.steps}>
+        {c.steps.map((st, i) => (
+          <li key={st.title}>
+            <span className={s.stepNo} aria-hidden="true">
+              {i + 1}
+            </span>
+            <h3>{st.title}</h3>
+            <p>{st.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div className={s.stepCtas}>
+        <CtaDemo position="start_steps" />
+        <CtaSignup position="start_steps" />
+      </div>
+    </section>
+  );
+}
+
+function Resources({ c }: { c: HomeCopy["resources"] }) {
+  return (
+    <section className={`tks-wrap ${s.block}`} aria-labelledby="home-resources">
+      <div className={s.dHead}>
+        <h2 id="home-resources" className="tks-h-section">
+          {c.title}
+        </h2>
+        <LocaleLink href="/rechner" className="tks-link-arrow">
+          {c.more} <Arrow />
+        </LocaleLink>
+      </div>
+      <ul className={s.resGrid}>
+        {c.items.map((r) => (
+          <li key={r.href}>
+            <LocaleLink href={r.href} className={s.resCard}>
+              <span className={s.eyebrow}>{r.kicker}</span>
+              <b>{r.title}</b>
+              <span>{r.text}</span>
+              <span className={s.resGo}>
+                <Arrow />
+              </span>
+            </LocaleLink>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function HomePage({ locale }: { locale: Locale }) {
+  const c = HOME[locale];
+  const faq = homeFaq(locale);
+  return (
+    <div className={s.home} data-flush-end>
+      <HomeHero c={c.hero} />
+
+      <section className={`tks-wrap ${s.pillars}`} aria-labelledby="home-pillars">
+        <h2 id="home-pillars" className="tks-sr-only">
+          {c.pillars.title}
+        </h2>
+        <PillarTabs
+          copy={c.pillars}
+          map={<GermanyMap color="#fff" opacity={0.92} label={c.pillars.items[0].mapLabel} />}
+        />
+      </section>
+
+      <Why c={c.why} />
+      <Dashboard c={c.dashboard} />
+      <Share c={c.share} />
+      <Hosted c={c.hosted} />
+      <Proofs c={c.proofs} />
+      <Testimonials c={c.testimonials} />
+      <Start c={c.start} />
+
+      <section className={s.faqSec} aria-labelledby="home-faq">
+        <div className={s.faqIn}>
+          <h2 id="home-faq" className="tks-h-section">
+            {c.faq.title}
+          </h2>
+          <Faq items={faq} />
+        </div>
+      </section>
+
+      <Resources c={c.resources} />
+
+      <section className={`tks-wrap ${s.block}`} aria-labelledby="home-closing">
+        <div className={s.rCard}>
+          <h2 id="home-closing" className="tks-h-section">
+            {c.closing.title}
+          </h2>
+          <p>{c.closing.text}</p>
+          <div className={s.rBtns}>
+            <CtaDemo position="closing" variant="white" />
+            <CtaSignup position="closing" variant="glass" />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

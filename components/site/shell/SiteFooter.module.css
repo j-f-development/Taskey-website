@@ -1,7 +1,6 @@
 .footer {
   position: relative;
   overflow: hidden;
-  margin-top: var(--tks-section-y);
   padding: clamp(40px, 6vw, 72px) var(--tks-wrap-x) 0;
   background: var(--tks-sky);
   font-family: var(--tks-font-text);

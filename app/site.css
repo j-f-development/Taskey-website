@@ -623,3 +623,15 @@ body:has(.tks-closing) .tks-foot {
 .tks-main:focus {
   outline: none;
 }
+
+/* Abstand vor dem Footer. Neue Seiten (data-flush-end) bringen den Abstand
+   in ihrer eigenen Hintergrundfarbe selbst mit. */
+.tks-main::after {
+  content: "";
+  display: block;
+  height: var(--tks-section-y);
+}
+.tks-main:has(> [data-flush-end])::after,
+.tks-main:has(> * > [data-flush-end])::after {
+  display: none;
+}

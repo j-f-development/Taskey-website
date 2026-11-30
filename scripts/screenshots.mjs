@@ -99,11 +99,14 @@ for (const t of targets) {
     await sleep(1000);
   }
   const { result } = await send("Page.getLayoutMetrics");
+  const scrollY = viewportOnly
+    ? (await send("Runtime.evaluate", { expression: "window.scrollY", returnByValue: true })).result.result.value
+    : 0;
   const height = viewportOnly ? (mobile ? 844 : 900) : Math.ceil(result.cssContentSize.height);
   const shot = await send("Page.captureScreenshot", {
     format: "png",
-    captureBeyondViewport: !viewportOnly,
-    clip: { x: 0, y: 0, width, height, scale: 1 },
+    captureBeyondViewport: true,
+    clip: { x: 0, y: scrollY, width, height, scale: 1 },
   });
   const name = `${(p.replace(/^\//, "").replace(/\//g, "_") || "home")}-${width}${action ? "-" + action.replace(/[^a-z0-9]+/gi, "_").slice(0, 40) : ""}.png`;
   await writeFile(path.join(outDir, name), Buffer.from(shot.result.data, "base64"));

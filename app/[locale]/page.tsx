@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import HomePage from "@/components/site/home/HomePage";
+import { FaqJsonLd } from "@/components/StructuredData";
+import HomePage, { homeFaq } from "@/components/site/home/HomePage";
 import { buildMetadata, pickLocale, type PageCopy } from "@/lib/i18n-metadata";
 
 const HOME_COPY: PageCopy = {
@@ -33,6 +34,12 @@ export async function generateMetadata({
   });
 }
 
-export default async function Home() {
-  return <HomePage />;
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+  const locale = pickLocale((await params).locale);
+  return (
+    <>
+      <FaqJsonLd items={homeFaq(locale)} id="ld-home-faq" speakable={false} />
+      <HomePage locale={locale} />
+    </>
+  );
 }
