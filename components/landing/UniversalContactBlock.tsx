@@ -20,43 +20,44 @@ const COPY: Record<
     channelsHead: string;
   }
 > = {
+  // Entfernt, weil nicht bestätigt: „keine Kreditkarte“, „Antwort am selben Tag“, Uhrzeiten. [PRÜFEN]
   de: {
     eyebrow: "Direkter Einstieg",
     headline: "Account anlegen oder direkt mit uns sprechen.",
     lead:
-      "Der schnellste Weg: Account erstellen und sofort im Workspace arbeiten. Fragen zuerst? Schreiben Sie uns oder rufen Sie an.",
-    signupLabel: "Kostenlosen Account erstellen",
-    signupHelp: "Login, Workspace, Mobile App. Unverbindlich, keine Kreditkarte.",
+      "Der schnellste Weg: Account erstellen und Taskey 14 Tage kostenlos testen. Fragen zuerst? Schreiben Sie uns oder rufen Sie an.",
+    signupLabel: "14 Tage kostenlos testen",
+    signupHelp: "Web-App und mobile App, 14 Tage kostenlos.",
     emailLabel: "Nachricht senden",
-    emailHelp: "info@taskeyapp.com · Antwort typisch am selben Tag.",
+    emailHelp: "info@taskeyapp.com",
     phoneLabel: "Direkt anrufen",
-    phoneHelp: "+49 151 68488999 · Werktags von 8 bis 18 Uhr.",
+    phoneHelp: "+49 151 68488999",
     channelsHead: "Alle Wege im Überblick",
   },
   en: {
     eyebrow: "Direct entry",
     headline: "Create your account or talk to us directly.",
     lead:
-      "Fastest path: create an account and start working in the workspace. Questions first? Write or call us.",
-    signupLabel: "Create free account",
-    signupHelp: "Login, workspace, mobile app. No commitment, no credit card.",
+      "Fastest path: create an account and try Taskey free for 14 days. Questions first? Write or call us.",
+    signupLabel: "Try free for 14 days",
+    signupHelp: "Web app and mobile app, free for 14 days.",
     emailLabel: "Send a message",
-    emailHelp: "info@taskeyapp.com · Reply typically same day.",
+    emailHelp: "info@taskeyapp.com",
     phoneLabel: "Call us",
-    phoneHelp: "+49 151 68488999 · Weekdays 8am to 6pm.",
+    phoneHelp: "+49 151 68488999",
     channelsHead: "All channels at a glance",
   },
   fr: {
     eyebrow: "Accès direct",
     headline: "Créez un compte ou parlez-nous directement.",
     lead:
-      "Plus rapide : créez un compte et travaillez directement dans le workspace. Questions d'abord ? Écrivez ou appelez.",
-    signupLabel: "Créer un compte gratuit",
-    signupHelp: "Login, workspace, app mobile. Sans engagement, sans carte.",
+      "Plus rapide : créez un compte et testez Taskey gratuitement pendant 14 jours. Questions d'abord ? Écrivez ou appelez.",
+    signupLabel: "Essai gratuit de 14 jours",
+    signupHelp: "Web app et app mobile, gratuit pendant 14 jours.",
     emailLabel: "Envoyer un message",
-    emailHelp: "info@taskeyapp.com · Réponse souvent le jour même.",
+    emailHelp: "info@taskeyapp.com",
     phoneLabel: "Nous appeler",
-    phoneHelp: "+49 151 68488999 · En semaine 8h à 18h.",
+    phoneHelp: "+49 151 68488999",
     channelsHead: "Tous les canaux",
   },
 };

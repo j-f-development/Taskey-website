@@ -254,10 +254,10 @@ export default async function ReinigungssoftwareCityPage({
             </h2>
             <p className="apl-lede mt-4 mx-auto" style={{ maxWidth: "52ch", color: "#d2d2d7" }}>
               {locale === "de"
-                ? "14 Tage kostenlos, ohne Kreditkarte. Alle Funktionen im Beginner-Umfang."
+                ? "14 Tage kostenlos testen. Alle Funktionen im Beginner-Umfang."
                 : locale === "en"
-                ? "14 days free, no credit card. Full Beginner scope."
-                : "14 jours gratuits, sans carte. Périmètre Beginner complet."}
+                ? "14 days free. Full Beginner scope."
+                : "14 jours gratuits. Périmètre Beginner complet."}
             </p>
             <div className="mt-7 flex justify-center">
               <Button href="https://signup.taskeyapp.com" variant="primary">

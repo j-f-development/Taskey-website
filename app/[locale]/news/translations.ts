@@ -164,7 +164,7 @@ Thanks for testing it with us, for the honest feedback, and for the many calls o
 
 If you already use Taskey: Taskey Share is in your account from today. Activate it in the customer record the next time you're about to give a client an update — and send them the link instead.
 
-If you don't use Taskey yet: you can try Taskey including Share free for 30 days. Set it up, log a job, send the portal link to an existing client. We're curious to hear what they think.`,
+If you don't use Taskey yet: you can try Taskey including Share free for 14 days. Set it up, log a job, send the portal link to an existing client. We're curious to hear what they think.`,
       date: "June 2, 2026",
     },
     fr: {
@@ -238,7 +238,7 @@ Merci d'avoir testé avec nous, pour les retours honnêtes et pour les nombreux 
 
 Si vous utilisez déjà Taskey : Taskey Share est dans votre compte dès aujourd'hui. Activez-le dans la fiche du prochain donneur d'ordre à qui vous alliez justement donner des nouvelles — et envoyez-lui le lien à la place.
 
-Si vous n'utilisez pas encore Taskey : vous pouvez essayer Taskey, Share inclus, gratuitement pendant 30 jours. Configurez-le, créez une mission, envoyez le lien du portail à un client existant. Curieux de savoir ce qu'il en dira.`,
+Si vous n'utilisez pas encore Taskey : vous pouvez essayer Taskey, Share inclus, gratuitement pendant 14 jours. Configurez-le, créez une mission, envoyez le lien du portail à un client existant. Curieux de savoir ce qu'il en dira.`,
       date: "2 juin 2026",
     },
   },

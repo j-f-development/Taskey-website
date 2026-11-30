@@ -63,7 +63,7 @@ const UI: Record<Locale, {
     next: "Nächster Beitrag →",
     translationNote: "",
     ctaHeadline: "Selbst ausprobieren.",
-    ctaBody: "Kostenloser Account — kein Risiko, keine Kreditkarte.",
+    ctaBody: "14 Tage kostenlos testen.",
     ctaButton: "Jetzt starten",
   },
   en: {
@@ -74,7 +74,7 @@ const UI: Record<Locale, {
     translationNote:
       "The English version of the full article is in progress. The German version below carries the complete piece.",
     ctaHeadline: "See it for yourself.",
-    ctaBody: "Free account — no risk, no credit card.",
+    ctaBody: "Try it free for 14 days.",
     ctaButton: "Get started",
   },
   fr: {
@@ -85,7 +85,7 @@ const UI: Record<Locale, {
     translationNote:
       "La version française complète est en cours de traduction. L'article intégral est disponible ci-dessous en allemand.",
     ctaHeadline: "Essayez par vous-même.",
-    ctaBody: "Compte gratuit — sans risque, sans carte de crédit.",
+    ctaBody: "Essai gratuit de 14 jours.",
     ctaButton: "Commencer",
   },
 };

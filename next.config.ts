@@ -145,6 +145,16 @@ const nextConfig: NextConfig = {
 
       // Reinigungsarten/Betriebsgrößen/Ratgeber-Landings
       ...rootRedirects,
+
+      // Relaunch 2026: Pfade aus dem Entwurf auf die bestehenden URLs (301)
+      ...[
+        ['/funktionen', '/features'],
+        ['/preise', '/pricing'],
+        ['/demo', '/erstgespraech'],
+      ].flatMap(([from, to]) => [
+        { source: from, destination: to, statusCode: 301 as const },
+        { source: `/:locale(en|fr)${from}`, destination: `/:locale${to}`, statusCode: 301 as const },
+      ]),
     ];
   },
 };

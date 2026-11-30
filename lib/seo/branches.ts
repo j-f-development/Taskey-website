@@ -120,7 +120,7 @@ export const branches: Branch[] = [
           },
           {
             q: "Wie steige ich von Papier oder Excel auf Taskey um?",
-            a: "Objekte, Kunden und Personal werden einmal importiert. Für den Umstieg gibt es Self-Service in unter zehn Minuten oder einen Done-for-You-Setup in 48 Stunden. Bestehende Verträge laufen unverändert weiter.",
+            a: "Objekte, Kunden und Personal werden einmal angelegt. Im Erstgespräch zeigen wir Ihnen, wie der Umstieg in Ihrem Betrieb abläuft. Bestehende Verträge laufen unverändert weiter.",
           },
         ],
         ctaH2: "Unterhaltsreinigung ohne Wochenchaos",
@@ -155,7 +155,7 @@ export const branches: Branch[] = [
         faqs: [
           { q: "How many sites can I manage in Taskey?", a: "From a single site to several hundred. The model scales without add-on modules. Enterprise customers run multiple regions in one instance." },
           { q: "Does Taskey work offline?", a: "The employee app is offline capable. Time tracking, photos and protocols store locally and sync when a connection returns. Relevant for basements, garages and industrial sites." },
-          { q: "How do I migrate from paper or Excel?", a: "Import sites, clients and staff once. Self-service onboarding in under ten minutes or done-for-you setup in 48 hours. Existing contracts remain untouched." },
+          { q: "How do I migrate from paper or Excel?", a: "Set up sites, clients and staff once. In an intro call we show you how the switch works in your business. Existing contracts remain untouched." },
         ],
         ctaH2: "Recurring cleaning without weekly chaos",
         ctaBody: "Try Taskey free for 14 days. You will see the effect in the first weekly plan.",
@@ -189,7 +189,7 @@ export const branches: Branch[] = [
         faqs: [
           { q: "Combien de sites puis-je gérer dans Taskey ?", a: "D’un site unique à plusieurs centaines. Le modèle passe l’échelle sans modules additionnels. Les clients Enterprise pilotent plusieurs régions dans une seule instance." },
           { q: "Taskey fonctionne-t-il hors ligne ?", a: "L’application collaborateur fonctionne hors ligne. Pointages, photos et protocoles sont stockés localement et synchronisent au retour du réseau. Utile pour caves, garages et sites industriels." },
-          { q: "Comment migrer depuis le papier ou Excel ?", a: "Import unique des sites, clients et personnels. Onboarding self-service en moins de dix minutes ou setup accompagné en 48 heures. Les contrats existants restent inchangés." },
+          { q: "Comment migrer depuis le papier ou Excel ?", a: "Sites, clients et personnel sont saisis une seule fois. Lors d’un premier échange, nous vous montrons comment se passe la transition dans votre entreprise. Les contrats existants restent inchangés." },
         ],
         ctaH2: "Le nettoyage récurrent, sans chaos hebdomadaire",
         ctaBody: "Essayez Taskey gratuitement pendant 14 jours. L’effet se voit dès le premier plan hebdomadaire.",

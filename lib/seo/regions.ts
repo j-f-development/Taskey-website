@@ -41,21 +41,21 @@ const emptyExtendedCopy = (city: string): Record<Locale, RegionCopy> => ({
     intro: `Taskey unterstützt Reinigungs- und Facility-Management-Betriebe in ${city}. Von der Tourenplanung bis zum digitalen Objektnachweis. Made in Germany, DSGVO konform.`,
     paragraphs: [
       `Wenn Sie in ${city} einen Reinigungs- oder FM-Betrieb führen, kennen Sie den Alltag: Personalengpässe, Papiernachweise, verstreute Excel-Dateien. Taskey bündelt Einsatzplanung, NFC-Zeiterfassung, Leistungsnachweis und Kalkulation in einer App.`,
-      `Für die Umstellung reichen die Objekte, Kunden und Mitarbeitenden aus Ihrer bestehenden Struktur. Self-Service in unter zehn Minuten, alternativ Done-for-You-Setup in 48 Stunden.`,
+      `Für die Umstellung reichen die Objekte, Kunden und Mitarbeitenden aus Ihrer bestehenden Struktur. Im Erstgespräch zeigen wir Ihnen, wie die Umstellung in Ihrem Betrieb abläuft.`,
     ],
   },
   en: {
     intro: `Taskey supports cleaning and facility management operators in ${city}. From route planning to digital proof of service. Made in Germany, GDPR compliant.`,
     paragraphs: [
       `Running a cleaning or FM business in ${city} means the same day-to-day: staff gaps, paper proofs, spreadsheets. Taskey consolidates route planning, NFC time tracking, proof of service and pricing into one app.`,
-      `Migrating takes the sites, clients and staff from your current setup. Self-service in under ten minutes, or done-for-you setup in 48 hours.`,
+      `Migrating takes the sites, clients and staff from your current setup. In an intro call we show you how the switch works in your business.`,
     ],
   },
   fr: {
     intro: `Taskey accompagne les entreprises de nettoyage et de facility management à ${city}. De la planification à la preuve numérique. Conçu en Allemagne, conforme RGPD.`,
     paragraphs: [
       `Piloter une entreprise de nettoyage ou de FM à ${city}, c’est le même quotidien : effectifs tendus, preuves papier, Excel éparpillé. Taskey réunit planification, pointage NFC, preuve de service et chiffrage.`,
-      `La migration part de vos sites, clients et collaborateurs actuels. Self-service en moins de dix minutes, ou setup accompagné en 48 heures.`,
+      `La migration part de vos sites, clients et collaborateurs actuels. Lors d’un premier échange, nous vous montrons comment se passe la transition dans votre entreprise.`,
     ],
   },
 });

@@ -1,4 +1,7 @@
 import React from "react";
+import { CURRENCY, FROM_PRICE, PLANS, schemaPrice, type PlanId } from "@/components/site/pricing/plans";
+
+const PLAN_NAME: Record<PlanId, string> = { beginner: "Beginner", pro: "Pro", business: "Business" };
 
 // Shared JSON-LD building blocks for GEO / AI-search visibility.
 // Rendered server-side so answer-engine crawlers (which don't run JS) see them.
@@ -110,53 +113,29 @@ export function OrganizationJsonLd() {
       "https://twitter.com/taskey",
       "https://apps.apple.com/de/app/taskey/id6748812720",
     ],
+    // Preise aus components/site/pricing/plans.ts (eine Quelle), Jahrespreis pro Monat, zzgl. MwSt.
     makesOffer: [
-      {
+      ...PLANS.map((plan) => ({
         "@type": "Offer",
-        name: "Taskey Beginner",
+        name: `Taskey ${PLAN_NAME[plan.id]}`,
         url: `${SITE_URL}/pricing`,
-        price: "69",
-        priceCurrency: "EUR",
+        price: schemaPrice(plan.annual),
+        priceCurrency: CURRENCY,
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: "69",
-          priceCurrency: "EUR",
+          price: schemaPrice(plan.annual),
+          priceCurrency: CURRENCY,
           unitText: "MONTH",
+          valueAddedTaxIncluded: false,
         },
-      },
-      {
-        "@type": "Offer",
-        name: "Taskey Professional",
-        url: `${SITE_URL}/pricing`,
-        price: "179",
-        priceCurrency: "EUR",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "179",
-          priceCurrency: "EUR",
-          unitText: "MONTH",
-        },
-      },
-      {
-        "@type": "Offer",
-        name: "Taskey Business",
-        url: `${SITE_URL}/pricing`,
-        price: "249",
-        priceCurrency: "EUR",
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: "249",
-          priceCurrency: "EUR",
-          unitText: "MONTH",
-        },
-      },
+      })),
       {
         "@type": "Offer",
         name: "Taskey Enterprise",
-        url: `${SITE_URL}/enterprise`,
+        url: `${SITE_URL}/erstgespraech`,
         priceSpecification: {
           "@type": "PriceSpecification",
-          priceCurrency: "EUR",
+          priceCurrency: CURRENCY,
           description: "Individuelles Angebot",
         },
       },
@@ -166,28 +145,16 @@ export function OrganizationJsonLd() {
       name: "Taskey Tarife",
       url: `${SITE_URL}/pricing`,
       itemListElement: [
-        {
+        ...PLANS.map((plan) => ({
           "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "Taskey Beginner" },
-          price: "69",
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "Taskey Professional" },
-          price: "179",
-          priceCurrency: "EUR",
-        },
-        {
-          "@type": "Offer",
-          itemOffered: { "@type": "Service", name: "Taskey Business" },
-          price: "249",
-          priceCurrency: "EUR",
-        },
+          itemOffered: { "@type": "Service", name: `Taskey ${PLAN_NAME[plan.id]}` },
+          price: schemaPrice(plan.annual),
+          priceCurrency: CURRENCY,
+        })),
         {
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: "Taskey Enterprise" },
-          priceCurrency: "EUR",
+          priceCurrency: CURRENCY,
         },
       ],
     },
@@ -229,30 +196,37 @@ export function SoftwareApplicationJsonLd() {
     installUrl: "https://signup.taskeyapp.com",
     releaseNotes: `${SITE_URL}/news`,
     softwareHelp: `${SITE_URL}/support`,
-    inLanguage: ["de-DE", "en-US", "fr-FR", "tr", "ru", "pl"],
+    inLanguage: ["de-DE", "en-US", "fr-FR"],
     availableOnDevice: ["iPhone", "iPad", "Android", "Web Browser"],
     countriesSupported: ["DE", "AT", "CH"],
     description:
-      "All-in-One-Branchensoftware für Gebäudereinigung und Facility Management im DACH-Raum mit NFC-Objektnachweis, Mindestlohn-konformer Zeiterfassung, Einsatzplanung, Kalkulation, Angeboten, Rechnungen, DATEV-Export und Live-Margen pro Objekt.",
+      "All-in-One-Branchensoftware für Gebäudereinigung und Facility Management im DACH-Raum mit NFC-Objektnachweis, Zeiterfassung mit Fotonachweis, Einsatzplanung, Kalkulation, Angeboten, Rechnungen, DATEV-Export und Live-Margen pro Objekt.",
+    /* Entfernt, weil nicht bestätigt: Offline-App, App auf Türkisch/Russisch/Polnisch,
+       Ticket- und Mängelfunktion, „Mindestlohn-konform (§17 MiLoG)“.
+       [PRÜFEN: bestätigen, dann wieder aufnehmen] */
     featureList: [
-      "NFC-basierter Leistungsnachweis pro Objekt",
-      "Automatische Zeiterfassung, Mindestlohn-konform (§17 MiLoG)",
-      "Drag-and-drop Einsatzplanung für Kolonnen und Touren",
-      "Live-Margen pro Objekt in Echtzeit",
-      "DATEV-Export für die Lohnabrechnung",
-      "Offline-fähige Mitarbeiter-App für Kellerräume und Tiefgaragen",
-      "Mehrsprachige Mitarbeiter-App (Deutsch, Türkisch, Russisch, Polnisch)",
-      "Auftraggeber-Portal (Taskey Share) mit Leserechten",
-      "Hosting in Deutschland, DSGVO-konform",
-      "Kalkulation, Angebote und Rechnungen",
-      "Ticket- und Mängelfunktion zwischen Objekt und Büro",
+      "NFC-Zeiterfassung mit fälschungssicheren Tags und Fotonachweis",
+      "Personal- und Einsatzplanung per Drag and Drop",
+      "Objektverwaltung",
+      "Kalkulation nach Leistungswerten und Raumbuch",
+      "Angebote, Rechnungen und Mahnwesen",
+      "E-Rechnung (XRechnung, ZUGFeRD)",
+      "GoBD-konforme Archivierung",
+      "Materialverwaltung",
+      "Live-Margen pro Objekt",
+      "Bereich für Subunternehmer",
+      "DATEV- und LexOffice-Export",
+      "Taskey Share für Auftraggeber mit Grundriss",
+      "Web-App und mobile App",
+      "Unbegrenzt viele Mitarbeitende",
+      "Server in Deutschland, DSGVO-konform",
     ],
     offers: {
       "@type": "AggregateOffer",
-      lowPrice: "59",
-      highPrice: "249",
-      priceCurrency: "EUR",
-      offerCount: "4",
+      lowPrice: schemaPrice(FROM_PRICE),
+      highPrice: schemaPrice(Math.max(...PLANS.map((p) => p.annual))),
+      priceCurrency: CURRENCY,
+      offerCount: String(PLANS.length),
       url: `${SITE_URL}/pricing`,
     },
     publisher: { "@id": `${SITE_URL}#organization` },

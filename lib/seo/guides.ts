@@ -85,7 +85,7 @@ export const guides: Guide[] = [
         faqs: [
           { q: "Gibt es Software für kleine Reinigungsbetriebe?", a: "Ja. Der Beginner-Tarif von Taskey ist für Betriebe unter 15 Mitarbeitenden ausgelegt. Er startet bei 69 Euro pro Monat und deckt Zeiterfassung, Einsatzplanung und Leistungsnachweis ab." },
           { q: "Was kostet die Enterprise-Variante?", a: "Enterprise-Setups sind individuell und richten sich nach Standorten, Rollen und Integrationen. Sie werden im Gespräch aufgesetzt." },
-          { q: "Fallen Setup-Kosten an?", a: "Der Self-Service-Setup ist im Tarif enthalten. Optional gibt es einen Done-for-You-Setup in 48 Stunden mit fixem Preis." },
+          { q: "Fallen Setup-Kosten an?", a: "Den Account legen Sie selbst an und testen Taskey 14 Tage kostenlos. Im Erstgespräch klären wir, wie Sie Taskey in Ihrem Betrieb einführen." },
         ],
         ctaH2: "Ihre Kalkulation direkt starten",
         ctaBody: "Testen Sie Taskey 14 Tage kostenlos und rechnen Sie parallel mit Ihrer eigenen Objektstruktur.",
@@ -117,7 +117,7 @@ export const guides: Guide[] = [
         faqs: [
           { q: "Is there software for small cleaning operators?", a: "Yes. Taskey Beginner is built for under 15 employees. It starts at 69 euros per month and covers time tracking, planning and proof of service." },
           { q: "What does the Enterprise plan cost?", a: "Enterprise setups are individual and priced by sites, roles and integrations. They are scoped in conversation." },
-          { q: "Are there setup fees?", a: "Self-service setup is included in the tariff. Optional done-for-you setup in 48 hours is fixed price." },
+          { q: "Are there setup fees?", a: "You create the account yourself and try Taskey free for 14 days. In an intro call we work out how to roll out Taskey in your business." },
         ],
         ctaH2: "Start your calculation",
         ctaBody: "Try Taskey free for 14 days and calculate in parallel with your own sites.",
@@ -149,7 +149,7 @@ export const guides: Guide[] = [
         faqs: [
           { q: "Existe-t-il un logiciel pour petites entreprises de nettoyage ?", a: "Oui. Taskey Beginner est conçu pour moins de 15 collaborateurs. Il démarre à 69 euros par mois et couvre pointage, planification et preuve." },
           { q: "Combien coûte l’offre Enterprise ?", a: "Enterprise est chiffré individuellement selon sites, rôles et intégrations. Cadré lors du premier échange." },
-          { q: "Y a-t-il des frais de setup ?", a: "Le self-service est inclus. Le setup accompagné en 48 heures est à prix fixe optionnel." },
+          { q: "Y a-t-il des frais de setup ?", a: "Vous créez le compte vous-même et testez Taskey gratuitement pendant 14 jours. Lors d’un premier échange, nous voyons comment déployer Taskey dans votre entreprise." },
         ],
         ctaH2: "Lancer votre chiffrage",
         ctaBody: "Essayez Taskey gratuitement 14 jours et chiffrez en parallèle sur vos propres sites.",

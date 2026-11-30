@@ -64,7 +64,7 @@ const UI: Record<Locale, {
     read: "Lesen",
     plannedHeading: "Demnächst",
     ctaHeadline: "Selbst ausprobieren.",
-    ctaBody: "Kostenloser Account — kein Risiko, keine Kreditkarte.",
+    ctaBody: "14 Tage kostenlos testen.",
     ctaButton: "Jetzt starten",
   },
   en: {
@@ -75,7 +75,7 @@ const UI: Record<Locale, {
     read: "Read",
     plannedHeading: "Coming soon",
     ctaHeadline: "See it for yourself.",
-    ctaBody: "Free account — no risk, no credit card.",
+    ctaBody: "Try it free for 14 days.",
     ctaButton: "Get started",
   },
   fr: {
@@ -86,7 +86,7 @@ const UI: Record<Locale, {
     read: "Lire",
     plannedHeading: "Prochainement",
     ctaHeadline: "Essayez par vous-même.",
-    ctaBody: "Compte gratuit — sans risque, sans carte de crédit.",
+    ctaBody: "Essai gratuit de 14 jours.",
     ctaButton: "Commencer",
   },
 };
