@@ -1089,36 +1089,20 @@
   }
 }
 
-/* Sicher: Pixel sammeln sich ringweise Richtung Berlin (äußere Ringe zuerst),
-   danach läuft alle 3 s eine leise Welle von außen auf Berlin zu.
-   --r = Abstand-Rang (0 = äußerster Ring), --ox/--oy = Berlin in SVG-Einheiten. */
+/* Sicher: Pixel bleiben an ihrem Platz und werden nur heller und dunkler.
+   Die Helligkeit läuft als Welle von außen auf Berlin zu (äußere Ringe zuerst).
+   --r = Abstand-Rang (0 = äußerster Ring). */
 .mapBand {
-  transform-box: view-box;
-  transform-origin: var(--ox) var(--oy);
-  animation:
-    mapGather var(--motion-scene) var(--ease-out) calc(var(--r) * 45ms) both,
-    mapWave 3000ms var(--ease-in-out) calc(var(--motion-scene) + var(--r) * 60ms) infinite;
-}
-@keyframes mapGather {
-  from {
-    opacity: 0;
-    transform: scale(1.14);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  animation: mapWave 3000ms var(--ease-in-out) calc(var(--r) * 70ms) infinite;
 }
 @keyframes mapWave {
   0%,
-  40%,
+  45%,
   100% {
     opacity: 1;
-    transform: scale(1);
   }
-  15% {
-    opacity: 0.45;
-    transform: scale(0.985);
+  20% {
+    opacity: 0.35;
   }
 }
 

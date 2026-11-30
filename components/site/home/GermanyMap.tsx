@@ -90,7 +90,7 @@ export default function GermanyMap({
   /** Text der Markierung, z. B. „Server in Deutschland“; ohne Text keine Beschriftung */
   label?: string;
   className?: string;
-  /** Bewegung: Pixel sammeln sich in einer Welle Richtung Berlin, Markierung pulsiert, Beschriftung schwebt */
+  /** Bewegung: Pixel werden als Welle Richtung Berlin heller und dunkler, Markierung pulsiert, Beschriftung schwebt */
   animate?: boolean;
 }) {
   return (
@@ -100,7 +100,6 @@ export default function GermanyMap({
           <g
             fill={color}
             fillOpacity={opacity}
-            style={{ ["--ox" as string]: `${MX.toFixed(3)}px`, ["--oy" as string]: `${MY.toFixed(3)}px` }}
           >
             {DOT_BANDS.map((d, b) =>
               d ? (
@@ -108,7 +107,7 @@ export default function GermanyMap({
                   key={b}
                   d={d}
                   className={s.mapBand}
-                  style={{ ["--b" as string]: b, ["--r" as string]: BANDS - 1 - b }}
+                  style={{ ["--r" as string]: BANDS - 1 - b }}
                 />
               ) : null,
             )}
