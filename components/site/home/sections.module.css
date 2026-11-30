@@ -611,14 +611,32 @@
   line-height: 1.38;
   letter-spacing: -0.01em;
 }
+.prSmall {
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(20px, 2.4vw, 32px);
+}
 .prThumb {
   position: relative;
-  height: 140px;
+  flex: none;
+  width: clamp(120px, 11vw, 150px);
+  aspect-ratio: 4 / 5;
+  align-self: center;
   border-radius: 16px;
   overflow: hidden;
 }
+.prText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  flex: 1;
+}
+.prSmall figcaption {
+  margin-top: 0;
+}
 .prPlace {
-  margin: 20px 0 0;
+  margin: 0;
   font-size: 20px;
   font-weight: 600;
   line-height: 1.4;
@@ -850,6 +868,9 @@
   }
   .prBig {
     grid-row: auto;
+  }
+  .prThumb {
+    width: 112px;
   }
   .steps,
   .resGrid {

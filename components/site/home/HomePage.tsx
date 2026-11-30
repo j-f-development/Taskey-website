@@ -166,19 +166,22 @@ function Proofs({ c }: { c: HomeCopy["proofs"] }) {
           </figcaption>
         </figure>
         {rest.map((p) => (
-          <figure key={p.img} className={s.prCard}>
+          <figure key={p.img} className={`${s.prCard} ${s.prSmall}`}>
+            {/* Fotos sind Hochformat (4:5): ganz zeigen statt als Streifen anschneiden */}
             <div className={s.prThumb}>
-              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1023px) 92vw, 520px" />
+              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1023px) 40vw, 200px" />
             </div>
-            <p className={s.prPlace}>{p.place}</p>
-            <p className={s.prTime}>{p.time}</p>
-            <figcaption>
-              <span className={s.prAv}>{p.by}</span>
-              <span className={s.prWho}>
-                <b>{c.serviceLabel}</b>
-                <span>{p.service}</span>
-              </span>
-            </figcaption>
+            <div className={s.prText}>
+              <p className={s.prPlace}>{p.place}</p>
+              <p className={s.prTime}>{p.time}</p>
+              <figcaption>
+                <span className={s.prAv}>{p.by}</span>
+                <span className={s.prWho}>
+                  <b>{c.serviceLabel}</b>
+                  <span>{p.service}</span>
+                </span>
+              </figcaption>
+            </div>
           </figure>
         ))}
       </div>
