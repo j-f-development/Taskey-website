@@ -196,11 +196,36 @@
   top: calc(var(--row) / 2 - 9px);
   width: 18px;
   height: 18px;
+  transform: translateY(calc(var(--row) * var(--i)));
+  transition: transform var(--motion-reveal) var(--ease-out);
+}
+.pDot > span {
+  display: block;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   background: var(--tks-sky-1);
   box-shadow: 0 0 0 6px rgba(47, 91, 148, 0.16);
-  transform: translateY(calc(var(--row) * var(--i)));
-  transition: transform var(--motion-reveal) var(--ease-out);
+  transition: transform var(--motion-press) var(--ease-out);
+}
+/* Läuft synchron zum automatischen Wechsel: wächst langsam, Ring wird kräftiger */
+.pDotGrow {
+  animation: pDotGrow var(--cycle, 3000ms) linear both;
+}
+@keyframes pDotGrow {
+  from {
+    transform: scale(1);
+    box-shadow: 0 0 0 6px rgba(47, 91, 148, 0.16);
+  }
+  to {
+    transform: scale(1.4);
+    box-shadow: 0 0 0 7px rgba(47, 91, 148, 0.28);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pDotGrow {
+    animation: none;
+  }
 }
 @media (max-width: 1023px) {
   .pTabsWrap {

@@ -17,6 +17,9 @@ import s from "./sections.module.css";
 
 type Pillars = HomeCopy["pillars"];
 
+/** Takt des automatischen Wechsels; die Wachs-Animation des Punkts läuft genau so lang. */
+const CYCLE_MS = 3000;
+
 /** Tipp-Animation „NFC gegen Papier“. Läuft nur, solange sie sichtbar ist. */
 function Race({ p }: { p: Pillars["items"][1] }) {
   const fast = p.fast ?? "";
@@ -152,14 +155,16 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
     return () => io.disconnect();
   }, []);
 
+  const running = !reduced && !stopped && !paused && visible;
+
   useEffect(() => {
-    if (reduced || stopped || paused || !visible) return;
+    if (!running) return;
     const id = window.setTimeout(() => {
       setDir(1);
       setActive((a) => (a + 1) % items.length);
-    }, 3000);
+    }, CYCLE_MS);
     return () => window.clearTimeout(id);
-  }, [active, reduced, stopped, paused, visible, items.length]);
+  }, [active, running, items.length]);
 
   const select = (i: number, focus = false) => {
     const next = (i + items.length) % items.length;
@@ -190,7 +195,7 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
       }}
     >
-      <div className={s.pTabsWrap} style={{ ["--i" as string]: active }}>
+      <div className={s.pTabsWrap} style={{ ["--i" as string]: active, ["--cycle" as string]: `${CYCLE_MS}ms` }}>
         {/* Zeitleiste links: Linie mit Knoten je Wort, blauer Punkt gleitet zum aktiven Thema */}
         <span className={s.pRail} aria-hidden="true">
           <span className={s.pRailFill} />
@@ -203,7 +208,10 @@ export default function PillarTabs({ copy, map }: { copy: Pillars; map: ReactNod
             aria-hidden="true"
           />
         ))}
-        <span className={s.pDot} aria-hidden="true" />
+        <span className={s.pDot} aria-hidden="true">
+          {/* Wächst während der 3 Sekunden bis zum nächsten Wechsel; neu gestartet bei jedem Wechsel */}
+          <span key={`${active}-${running}`} className={running ? s.pDotGrow : undefined} />
+        </span>
         <div className={s.pTabs} role="tablist" aria-label={copy.title} aria-orientation="vertical">
           {items.map((p, i) => (
             <button
