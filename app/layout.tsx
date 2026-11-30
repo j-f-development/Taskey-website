@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import "./globals.css";
 import "./site.css";
 import { WebVitals } from "./web-vitals";
 import { GlobalStructuredData } from "@/components/StructuredData";
 import AnalyticsScript from "@/components/AnalyticsScript";
 
-/** Fließtext und UI im neuen Stil (Redesign): Inter 400/500/600. */
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
+/** Fließtext und UI: Inter (variabel). Große Überschriften: Archivo (variabel). Beide selbst gehostet über next/font. */
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.taskeyapp.com"),
@@ -95,14 +96,8 @@ export default async function RootLayout({
   const locale = h.get("x-locale") ?? "de";
 
   return (
-    <html lang={locale} className={inter.variable}>
+    <html lang={locale} className={`${inter.variable} ${archivo.variable}`}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Manrope:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <link rel="preconnect" href="https://mission-control.vars-development.com" />
         <link rel="preconnect" href="https://signup.taskeyapp.com" />
         <link rel="preconnect" href="https://taskey.vars-development.com" />

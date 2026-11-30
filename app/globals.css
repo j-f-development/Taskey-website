@@ -259,22 +259,21 @@ html {
   .tk-cta-signup__arrow { animation: none; }
 }
 
-/* ---------- Button-System (FIXES-2, Punkt 1): components/ui/Button.tsx ----------
-   Primär = exakt der Button „Kostenlosen Account erstellen“ oben rechts in der Navigation
-   (Signal Blue, 36 px hoch, Radius 4 px, Manrope 600 / 0.85rem, Innenabstand 0.5rem 0.9rem).
-   Sekundär = gleiche Maße, aber Outline. Bewegung nach MOTION.md (Press). */
+/* ---------- Button-System: components/ui/Button.tsx ----------
+   Relaunch 2026: gleiche Pill-Form wie .tks-btn (app/site.css), damit SEO-Seiten
+   und Hauptseiten einheitlich wirken. Primär Navy, Sekundär Outline. Bewegung: Press. */
 .tk-btn {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 36px;
-  padding: 0.5rem 0.9rem;
-  border-radius: 4px;
+  min-height: 44px;
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--ts-font-sans);
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   line-height: 1;
   letter-spacing: normal;
@@ -289,23 +288,22 @@ html {
 }
 .tk-btn:hover { text-decoration: none; }
 .tk-btn:active { transform: scale(0.97); }
-.tk-btn:focus-visible { outline: 2px solid var(--brand-signal-blue); outline-offset: 2px; }
+.tk-btn:focus-visible { outline: 2px solid var(--brand-signal-blue); outline-offset: 3px; }
 .tk-btn--primary,
 .tk-btn--primary:visited {
-  background: var(--brand-signal-blue);
-  border-color: var(--brand-signal-blue);
-  color: var(--brand-white);
-  box-shadow: 0 1px 2px rgba(47, 91, 148, 0.28);
+  background: var(--brand-navy);
+  border-color: var(--brand-navy);
+  color: #ffffff;
 }
 .tk-btn--primary:hover {
-  background: #1f3f6b;
-  border-color: #1f3f6b;
-  color: var(--brand-white);
+  background: #1b3556;
+  border-color: #1b3556;
+  color: #ffffff;
 }
 .tk-btn--secondary,
 .tk-btn--secondary:visited {
   background: #ffffff;
-  border-color: var(--brand-navy);
+  border-color: var(--tks-line-strong, #d9dee5);
   color: var(--brand-navy);
 }
 .tk-btn--secondary:hover {
@@ -1092,8 +1090,8 @@ textarea.tkc-field-input {
   --apl-accent-soft:   rgba(47, 91, 148, 0.08);
 
   /* Type stack — Share: Archivo display, Manrope body */
-  --apl-font-display: "Archivo", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-  --apl-font-text:    "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --apl-font-display: var(--font-archivo), "Archivo", -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --apl-font-text:    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
 
   /* Section rhythm */
   --apl-section-py-sm: clamp(3.5rem, 6vw, 5rem);
@@ -1523,8 +1521,8 @@ textarea.tkc-field-input {
   --ts-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ts-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-  --ts-font-sans:    "Manrope", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  --ts-font-display: "Archivo", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --ts-font-sans:    var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --ts-font-display: var(--font-archivo), "Archivo", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
 }
 
 .ts-display {
