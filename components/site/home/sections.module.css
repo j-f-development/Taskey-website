@@ -545,125 +545,85 @@
 }
 
 /* ---------- Foto-Nachweise ---------- */
+.prLead {
+  max-width: 640px;
+  margin: 16px 0 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--tks-sub);
+}
 .prGrid {
-  margin-top: 40px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
-  grid-template-rows: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
 .prCard {
   margin: 0;
-  background: var(--tks-soft);
+  height: 100%;
+  padding: 12px 12px 20px;
   border-radius: var(--tks-r-card);
-  padding: clamp(24px, 3vw, 40px);
+  background: var(--tks-soft);
   display: flex;
   flex-direction: column;
-  min-width: 0;
 }
-.prBig {
-  grid-row: 1 / span 2;
-  background: var(--tks-dark);
-  color: #fff;
+.prPhoto {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #dfe4ea;
+}
+.prPhoto img {
+  object-fit: cover;
 }
 .prTag {
-  align-self: flex-start;
-  height: 29px;
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  height: 26px;
   display: inline-flex;
   align-items: center;
-  padding: 0 12px;
+  padding: 0 10px;
   border-radius: 999px;
-  background: rgba(159, 197, 232, 0.16);
-  color: var(--tks-light-blue);
-  font-size: 12px;
+  background: rgba(16, 35, 60, 0.78);
+  color: #fff;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.prPhoto {
-  position: relative;
-  margin-top: 24px;
-  flex: 1;
-  min-height: 280px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-.prPhoto img,
-.prThumb img {
-  object-fit: cover;
-}
 .prStamp {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   padding: 8px 12px;
   border-radius: 12px;
   background: rgba(16, 35, 60, 0.78);
   color: #fff;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
+  font-size: 12.5px;
   line-height: 19px;
 }
-.prLead {
-  margin: 24px 0 0;
-  font-size: clamp(20px, 1.9vw, 26px);
-  font-weight: 500;
-  line-height: 1.38;
-  letter-spacing: -0.01em;
-}
-.prSmall {
-  flex-direction: row;
-  align-items: stretch;
-  gap: clamp(20px, 2.4vw, 32px);
-}
-.prThumb {
-  position: relative;
-  flex: none;
-  width: clamp(120px, 11vw, 150px);
-  aspect-ratio: 4 / 5;
-  align-self: center;
-  border-radius: 16px;
-  overflow: hidden;
-}
-.prText {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  flex: 1;
-}
-.prSmall figcaption {
-  margin-top: 0;
-}
-.prPlace {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.prTime {
-  margin: 4px 0 0;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 14px;
-  color: var(--tks-sub);
-}
 .prCard figcaption {
-  margin-top: auto;
-  padding-top: 22px;
+  padding: 18px 8px 0;
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 .prAv {
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   flex: none;
   display: grid;
   place-items: center;
   background: var(--tks-sky-1);
   color: #fff;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 .prWho {
@@ -672,14 +632,11 @@
   min-width: 0;
 }
 .prWho b {
-  font-size: 16px;
+  font-size: 15px;
 }
 .prWho span {
   font-size: 14px;
   color: var(--tks-sub);
-}
-.prBig .prWho span {
-  color: rgba(255, 255, 255, 0.65);
 }
 
 /* ---------- Kundenstimmen (ausgeblendet) ---------- */
@@ -860,17 +817,23 @@
   .whyGrid,
   .shareCard,
   .eCard,
+  /* Handy: Karten wischbar nebeneinander statt drei hohe Fotos untereinander */
   .prGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 44%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(-1 * var(--tks-wrap-x));
+    padding-inline: var(--tks-wrap-x);
+    scroll-padding-inline: var(--tks-wrap-x);
   }
-  .prGrid {
-    grid-template-rows: none;
+  .prGrid::-webkit-scrollbar {
+    display: none;
   }
-  .prBig {
-    grid-row: auto;
-  }
-  .prThumb {
-    width: 112px;
+  .prGrid > li {
+    scroll-snap-align: start;
   }
   .steps,
   .resGrid {
@@ -883,6 +846,9 @@
 
 /* ---------- Telefon ---------- */
 @media (max-width: 639px) {
+  .prGrid {
+    grid-auto-columns: 80%;
+  }
   .heroCard {
     border-radius: 32px;
     justify-content: flex-start;

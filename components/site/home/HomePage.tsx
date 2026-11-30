@@ -139,41 +139,26 @@ function Hosted({ c }: { c: HomeCopy["hosted"] }) {
 }
 
 function Proofs({ c }: { c: HomeCopy["proofs"] }) {
-  const [big, ...rest] = c.items;
+  // Drei gleich große Karten, jedes Foto ganz im Hochformat (4:5), Stempel wie in der App
   return (
     <section className={`tks-wrap ${s.block}`} aria-labelledby="home-proofs">
       <h2 id="home-proofs" className="tks-h-section">
         {c.title}
       </h2>
-      <div className={s.prGrid}>
-        <figure className={`${s.prCard} ${s.prBig}`}>
-          <span className={s.prTag}>{c.tag}</span>
-          <div className={s.prPhoto}>
-            <Image src={big.img} alt={big.alt} fill sizes="(max-width: 1023px) 92vw, 680px" />
-            <span className={s.prStamp}>
-              {big.place}
-              <br />
-              {big.time}
-            </span>
-          </div>
-          <p className={s.prLead}>{c.lead}</p>
-          <figcaption>
-            <span className={s.prAv}>{big.by}</span>
-            <span className={s.prWho}>
-              <b>{c.serviceLabel}</b>
-              <span>{big.service}</span>
-            </span>
-          </figcaption>
-        </figure>
-        {rest.map((p) => (
-          <figure key={p.img} className={`${s.prCard} ${s.prSmall}`}>
-            {/* Fotos sind Hochformat (4:5): ganz zeigen statt als Streifen anschneiden */}
-            <div className={s.prThumb}>
-              <Image src={p.img} alt={p.alt} fill sizes="(max-width: 1023px) 40vw, 200px" />
-            </div>
-            <div className={s.prText}>
-              <p className={s.prPlace}>{p.place}</p>
-              <p className={s.prTime}>{p.time}</p>
+      <p className={s.prLead}>{c.lead}</p>
+      <ul className={s.prGrid}>
+        {c.items.map((p) => (
+          <li key={p.img}>
+            <figure className={s.prCard}>
+              <div className={s.prPhoto}>
+                <Image src={p.img} alt={p.alt} fill sizes="(max-width: 767px) 80vw, (max-width: 1023px) 45vw, 380px" />
+                <span className={s.prTag}>{c.tag}</span>
+                <span className={s.prStamp}>
+                  {p.place}
+                  <br />
+                  {p.time}
+                </span>
+              </div>
               <figcaption>
                 <span className={s.prAv}>{p.by}</span>
                 <span className={s.prWho}>
@@ -181,10 +166,10 @@ function Proofs({ c }: { c: HomeCopy["proofs"] }) {
                   <span>{p.service}</span>
                 </span>
               </figcaption>
-            </div>
-          </figure>
+            </figure>
+          </li>
         ))}
-      </div>
+      </ul>
       <p className={s.note}>{c.note}</p>
     </section>
   );
