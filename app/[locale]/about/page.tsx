@@ -96,7 +96,7 @@ export default async function AboutPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderFynn) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJulian) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderYukio) }} />
-      <AboutContent />
+      <AboutContent locale={loc} />
     </>
   );
 }

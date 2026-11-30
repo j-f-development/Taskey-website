@@ -12,7 +12,8 @@ import {
   webPageSchema,
 } from "@/lib/landing/schema";
 import { CONTACT } from "@/lib/contact";
-import PageHero from "@/components/site/PageHero";
+import SkyHero from "@/components/site/SkyHero";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
 import PageClosing from "@/components/site/PageClosing";
 import Pill, { DEMO_PATH } from "@/components/site/Pill";
 import Dotted from "@/components/site/Dotted";
@@ -49,6 +50,24 @@ const COPY: PageCopy = {
     ogDescription: "Connexions dans les systèmes existants.",
     twitterTitle: "Intégrations Taskey",
     twitterDescription: "Statut clair par système.",
+  },
+};
+
+const HERO: Record<Locale, { eyebrow: string; title: string; text: string }> = {
+  de: {
+    eyebrow: "Integrationen",
+    title: "Taskey in Ihrer Systemlandschaft.",
+    text: "Klarer Statusausweis je System, keine impliziten Versprechen. Native, API, Export oder auf der Roadmap.",
+  },
+  en: {
+    eyebrow: "Integrations",
+    title: "Taskey in your system landscape.",
+    text: "A clear status for every system, no implied promises. Native, API, export or on the roadmap.",
+  },
+  fr: {
+    eyebrow: "Intégrations",
+    title: "Taskey dans votre environnement.",
+    text: "Un statut clair pour chaque système, sans promesses implicites. Natif, API, export ou sur la feuille de route.",
   },
 };
 
@@ -93,19 +112,15 @@ export default async function IntegrationenIndex({
         ]}
       />
 
-      <PageHero
-        eyebrow="Integrationen"
-        title="Taskey in Ihrer Systemlandschaft"
+      <SkyHero
+        eyebrow={HERO[lang].eyebrow}
+        title={HERO[lang].title}
         titleId="integrationen-hero"
-        text="Klarer Statusausweis je System, keine impliziten Versprechen. Native, API, Export oder auf der Roadmap."
+        text={HERO[lang].text}
       >
-        <Pill href={DEMO_PATH} variant="white">
-          Anbindung besprechen
-        </Pill>
-        <Pill href="/integrationen/datev" variant="primary">
-          DATEV-Integration ansehen
-        </Pill>
-      </PageHero>
+        <CtaDemo position="hero" variant="white" />
+        <CtaSignup position="hero" variant="glass" />
+      </SkyHero>
 
       <div className="tks-page">
         <section className="tks-section" aria-labelledby="integrationen-register">

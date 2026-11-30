@@ -1,5 +1,7 @@
 import Image from "next/image";
-import PageHero from "@/components/site/PageHero";
+import SkyHero from "@/components/site/SkyHero";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
+import type { Locale } from "@/lib/i18n-metadata";
 import PageClosing from "@/components/site/PageClosing";
 import Pill, { DEMO_PATH } from "@/components/site/Pill";
 import Dotted from "@/components/site/Dotted";
@@ -54,15 +56,36 @@ const FOUNDERS: Founder[] = [
   },
 ];
 
-export default function AboutContent() {
+const HERO: Record<Locale, { eyebrow: string; title: string; text: string }> = {
+  de: {
+    eyebrow: "Über Taskey",
+    title: "Gebaut von Leuten, die in den Objekten standen.",
+    text: "Taskey entsteht im Saarland, mit Menschen, die Reinigung aus dem Alltag kennen.",
+  },
+  en: {
+    eyebrow: "About Taskey",
+    title: "Built by people who have worked on site.",
+    text: "Taskey is made in Saarland, Germany, by people who know cleaning from everyday work.",
+  },
+  fr: {
+    eyebrow: "À propos de Taskey",
+    title: "Conçu par des gens qui ont travaillé sur site.",
+    text: "Taskey est développé en Sarre, en Allemagne, par des personnes qui connaissent la propreté au quotidien.",
+  },
+};
+
+export default function AboutContent({ locale = "de" }: { locale?: Locale }) {
   return (
     <div className={`tks ${s.root}`}>
-      <PageHero
+      <SkyHero
         titleId="about-hero"
-        eyebrow="Über Taskey"
-        title="Gebaut von Leuten, die in den Objekten standen"
-        text="Taskey entsteht im Saarland, mit Menschen, die Reinigung aus dem Alltag kennen."
-      />
+        eyebrow={HERO[locale].eyebrow}
+        title={HERO[locale].title}
+        text={HERO[locale].text}
+      >
+        <CtaDemo position="hero" variant="white" />
+        <CtaSignup position="hero" variant="glass" />
+      </SkyHero>
 
       {/* Mission als große Wortliste */}
       <div className="tks-page">
