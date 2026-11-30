@@ -1,0 +1,126 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  font-family: var(--tks-font-text);
+  color: var(--tks-navy);
+}
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 76px;
+  padding: 8px 16px 0 26px;
+  flex: none;
+}
+.top a:focus-visible,
+.close:focus-visible,
+.row:focus-visible,
+.sub a:focus-visible,
+.login:focus-visible {
+  outline: 2px solid var(--tks-blue);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tks-pill);
+  color: var(--tks-navy);
+  cursor: pointer;
+}
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.list > li {
+  border-bottom: 1px solid var(--tks-line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 18px 2px;
+  border: 0;
+  background: none;
+  color: var(--tks-navy);
+  font-family: var(--tks-font-display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.row[aria-current="page"] {
+  color: var(--tks-blue);
+}
+.chev {
+  transition: transform var(--motion-press) var(--ease-out);
+}
+.chevOpen {
+  transform: rotate(180deg);
+  transition: transform var(--motion-press) var(--ease-out);
+}
+.sub {
+  margin: 0;
+  padding: 0 0 14px;
+  list-style: none;
+}
+.sub a {
+  display: block;
+  padding: 10px 2px;
+  text-decoration: none;
+}
+.sub b {
+  display: block;
+  color: var(--tks-navy);
+  font-size: 16px;
+  font-weight: 600;
+}
+.sub span {
+  display: block;
+  margin-top: 2px;
+  color: var(--tks-sub);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+.login {
+  color: var(--tks-navy);
+  font-weight: 600;
+  text-decoration: none;
+  padding: 10px 4px;
+}
+.ctas {
+  display: grid;
+  gap: 10px;
+  flex: none;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--tks-line);
+  background: #fff;
+}
+.cta {
+  width: 100%;
+}

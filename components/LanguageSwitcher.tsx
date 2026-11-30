@@ -11,7 +11,7 @@ const languages: { code: Language; label: string; flag: string }[] = [
   { code: "fr", label: "Français", flag: "🇫🇷" },
 ];
 
-export default function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }) {
+export default function LanguageSwitcher({ tone = "light", label = "Sprache wechseln" }: { tone?: "light" | "dark"; label?: string }) {
   const { language, setLanguage } = useLanguage();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -47,10 +47,10 @@ export default function LanguageSwitcher({ tone = "light" }: { tone?: "light" | 
       <button
         onClick={() => setOpen(!open)}
         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg transition-all text-sm font-medium ${buttonTone}`}
-        aria-label="Sprache wechseln"
+        aria-label={`${label}: ${current.label}`}
         aria-expanded={open}
       >
-        <span className="text-base leading-none">{current.flag}</span>
+        <span className="text-base leading-none" aria-hidden="true">{current.flag}</span>
         <span>{current.code.toUpperCase()}</span>
         <svg
           className={`w-3 h-3 transition-transform duration-[var(--motion-reveal)] ${open ? "rotate-180" : ""}`}
@@ -79,6 +79,8 @@ export default function LanguageSwitcher({ tone = "light" }: { tone?: "light" | 
           {languages.map((lang) => (
             <button
               key={lang.code}
+              lang={lang.code}
+              aria-current={language === lang.code ? "true" : undefined}
               onClick={() => {
                 setLanguage(lang.code);
                 setOpen(false);
@@ -89,7 +91,7 @@ export default function LanguageSwitcher({ tone = "light" }: { tone?: "light" | 
                   : "text-slate-700 hover:bg-slate-50"
               }`}
             >
-              <span className="text-base">{lang.flag}</span>
+              <span className="text-base" aria-hidden="true">{lang.flag}</span>
               <span>{lang.label}</span>
               {language === lang.code && (
                 <svg className="w-3.5 h-3.5 ml-auto text-blue-900" fill="currentColor" viewBox="0 0 20 20">

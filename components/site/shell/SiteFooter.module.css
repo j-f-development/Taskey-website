@@ -1,0 +1,122 @@
+.footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: var(--tks-section-y);
+  padding: clamp(40px, 6vw, 72px) var(--tks-wrap-x) 0;
+  background: var(--tks-sky);
+  font-family: var(--tks-font-text);
+  color: var(--tks-navy);
+}
+.card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 3fr);
+  gap: 40px 56px;
+  max-width: calc(var(--tks-wrap) - 2 * var(--tks-wrap-x));
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--tks-r-card);
+  background: #fff;
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.logo {
+  border-radius: 8px;
+}
+.claim {
+  margin: 0;
+  max-width: 300px;
+  color: var(--tks-sub);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.badges {
+  margin: 0 0 6px;
+  color: var(--tks-navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.35fr);
+  gap: 28px 24px;
+}
+.cols h2 {
+  margin: 0 0 14px;
+  color: var(--tks-navy);
+  font-size: 14px;
+  font-weight: 700;
+}
+.cols ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cols a,
+.cols button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tks-sub);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+.cols a:hover,
+.cols button:hover {
+  color: var(--tks-navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer a:focus-visible,
+.footer button:focus-visible {
+  outline: 2px solid var(--tks-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.address {
+  color: var(--tks-sub);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.bottom {
+  grid-column: 1 / -1;
+  padding-top: 22px;
+  border-top: 1px solid var(--tks-line);
+  color: var(--tks-sub);
+  font-size: 13px;
+}
+
+/* Großer Schriftzug aus der echten Wortmarke, nach unten ausgeblendet */
+.word {
+  max-width: calc(var(--tks-wrap) - 2 * var(--tks-wrap-x));
+  aspect-ratio: 846 / 232;
+  margin: clamp(24px, 4vw, 48px) auto calc(-1 * clamp(40px, 8vw, 110px));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 75%);
+  -webkit-mask: url("/brand/wordmark/taskey-wortmarke-navy.svg") center top / 100% auto no-repeat;
+  mask: url("/brand/wordmark/taskey-wortmarke-navy.svg") center top / 100% auto no-repeat;
+}
+
+@media (max-width: 1023px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

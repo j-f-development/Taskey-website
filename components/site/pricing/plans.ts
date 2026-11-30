@@ -2,7 +2,7 @@
  * Preis-Konfiguration der Abonnements (übernommen aus pricing-client-apple.tsx).
  * Einzige Quelle für Preise, Rabatt und Leistungen; alle angezeigten Zahlen werden daraus berechnet.
  */
-import { SIGNUP_URL, DEMO_PATH } from "@/components/site/Pill";
+import { SIGNUP_URL, DEMO_PATH } from "@/components/site/links";
 
 export type PlanId = "beginner" | "professional" | "business";
 export type Cadence = "monthly" | "annual";

@@ -1,5 +1,7 @@
-import SiteHeader from "@/components/site/SiteHeader";
-import SiteFooter from "@/components/site/SiteFooter";
+import SiteHeader from "@/components/site/shell/SiteHeader";
+import SiteFooter from "@/components/site/shell/SiteFooter";
+import MobileCtaBar from "@/components/site/shell/MobileCtaBar";
+import ContactTracker from "@/components/site/shell/ContactTracker";
 import CookieConsent from "@/components/CookieConsent";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { notFound } from "next/navigation";
@@ -27,9 +29,13 @@ export default async function LocaleLayout({
   return (
     <LanguageProvider initialLanguage={locale as SupportedLocale}>
       <SiteHeader />
-      <main>{children}</main>
+      <main id="main" tabIndex={-1} className="tks-main">
+        {children}
+      </main>
       <SiteFooter />
+      <MobileCtaBar />
       <CookieConsent />
+      <ContactTracker />
     </LanguageProvider>
   );
 }

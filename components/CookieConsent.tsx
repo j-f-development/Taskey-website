@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from '@/context/LanguageContext';
 
 type CookiePreferences = {
@@ -209,16 +210,16 @@ export default function CookieBanner() {
     <>
       {/* Main Banner */}
       {!showSettings && (
-        <div className="fixed bottom-0 left-0 right-0 z-50 p-4">
+        <div className="fixed bottom-0 right-0 left-0 sm:left-auto z-[70] p-3 sm:p-5" role="dialog" aria-modal="false" aria-labelledby="tks-cookie-title">
           {/* Banner Content */}
-          <div className="bg-white rounded-lg shadow-xl max-w-5xl mx-auto border-2 border-slate-200">
-            <div className="p-6">
+          <div className="bg-white rounded-[24px] shadow-[0_24px_60px_-20px_rgba(16,35,60,0.35)] sm:w-[420px] border border-[#e4e8ee]">
+            <div className="p-5 sm:p-6">
               <div className="mb-4">
-                <h2 className="text-xl font-bold text-slate-900 mb-3">
+                <h2 id="tks-cookie-title" className="text-lg font-bold text-[#10233c] mb-2">
                   {c.bannerTitle}
                 </h2>
 
-                <div className="text-slate-700 space-y-3 text-sm leading-relaxed">
+                <div className="text-[#4a5669] space-y-2 text-[13px] leading-relaxed">
                   <p>
                     {c.bannerP1}
                   </p>
@@ -229,9 +230,9 @@ export default function CookieBanner() {
 
                   <p>
                     {c.bannerP3Prefix}{' '}
-                    <a href="/datenschutz" className="text-blue-600 hover:underline font-semibold">
+                    <LocaleLink href="/datenschutz" className="text-[#2f5b94] underline underline-offset-2 font-semibold">
                       {c.bannerP3LinkText}
-                    </a>.
+                    </LocaleLink>.
                   </p>
                 </div>
               </div>
@@ -239,25 +240,25 @@ export default function CookieBanner() {
               {/* Buttons */}
               {/* Gleich hoch, gleicher Radius und gleiche Schrift wie der Navigations-Button (.tk-btn).
                   „Alle akzeptieren“ und „Nur notwendige“ gleich groß (DSGVO). */}
-              <div className="flex flex-col sm:flex-row gap-3 mt-4">
+              <div className="grid grid-cols-2 gap-2 mt-4">
                 <button
                   type="button"
                   onClick={acceptAll}
-                  className="tk-btn tk-btn--primary w-full sm:w-auto sm:flex-1"
+                  className="tk-btn tk-btn--primary w-full"
                 >
                   {c.btnAcceptAll}
                 </button>
                 <button
                   type="button"
                   onClick={acceptNecessary}
-                  className="tk-btn tk-btn--cookie-necessary w-full sm:w-auto sm:flex-1"
+                  className="tk-btn tk-btn--cookie-necessary w-full"
                 >
                   {c.btnNecessaryOnly}
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowSettings(true)}
-                  className="tk-btn tk-btn--cookie-settings w-full sm:w-auto sm:flex-1"
+                  className="tk-btn tk-btn--cookie-settings w-full col-span-2"
                 >
                   {c.btnSettings}
                 </button>
@@ -269,25 +270,25 @@ export default function CookieBanner() {
 
       {/* Settings Modal */}
       {showSettings && (
-        <div className="fixed inset-0 z-50 overflow-y-auto">
+        <div className="fixed inset-0 z-[70] overflow-y-auto bg-[rgba(16,35,60,0.35)]" role="dialog" aria-modal="true" aria-labelledby="tks-cookie-settings-title">
           <div className="flex items-center justify-center min-h-screen p-4">
             {/* Settings Content */}
-            <div className="bg-white rounded-lg shadow-2xl max-w-4xl w-full border-2 border-slate-200 max-h-[90vh] overflow-y-auto">
+            <div className="bg-white rounded-[28px] shadow-2xl max-w-3xl w-full border border-[#e4e8ee] max-h-[90vh] overflow-y-auto">
               <div className="p-6 sm:p-8">
-                <h2 className="text-xl font-bold text-slate-900 mb-4">
+                <h2 id="tks-cookie-settings-title" className="text-xl font-bold text-[#10233c] mb-4">
                   {c.settingsTitle}
                 </h2>
 
-                <p className="text-slate-700 mb-5 text-sm">
+                <p className="text-[#4a5669] mb-5 text-sm">
                   {c.settingsIntro}
                 </p>
 
                 <div className="space-y-6">
                 {/* Necessary Cookies */}
-                <div className="border-2 border-slate-200 rounded-lg p-5 bg-slate-50">
+                <div className="border border-[#e4e8ee] rounded-[18px] p-5 bg-slate-50">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-[#10233c] text-lg mb-2">
                         {c.necessaryTitle}
                       </h3>
                       <span className="inline-block px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded">
@@ -301,22 +302,22 @@ export default function CookieBanner() {
                       className="mt-1 w-5 h-5"
                     />
                   </div>
-                  <p className="text-sm text-slate-700 mb-3">
+                  <p className="text-sm text-[#4a5669] mb-3">
                     {c.necessaryDesc}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.necessaryUseLabel}</strong>{c.necessaryUseText}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4a5669]">
                     <strong>{c.legalLabel}</strong>{c.necessaryLegalText}
                   </p>
                 </div>
 
                 {/* Functional Cookies */}
-                <div className="border-2 border-slate-200 rounded-lg p-5">
+                <div className="border border-[#e4e8ee] rounded-[18px] p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-[#10233c] text-lg mb-2">
                         {c.functionalTitle}
                       </h3>
                     </div>
@@ -324,28 +325,28 @@ export default function CookieBanner() {
                       type="checkbox"
                       checked={preferences.functional}
                       onChange={(e) => setPreferences({ ...preferences, functional: e.target.checked })}
-                      className="mt-1 w-5 h-5 accent-blue-600"
+                      className="mt-1 w-5 h-5 accent-[#2f5b94]"
                     />
                   </div>
-                  <p className="text-sm text-slate-700 mb-3">
+                  <p className="text-sm text-[#4a5669] mb-3">
                     {c.functionalDesc}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.necessaryUseLabel}</strong>{c.functionalUseText}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.legalLabel}</strong>{c.functionalLegalText}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4a5669]">
                     <strong>{c.storageLabel}</strong>{c.functionalStorageText}
                   </p>
                 </div>
 
                 {/* Analytics Cookies */}
-                <div className="border-2 border-slate-200 rounded-lg p-5">
+                <div className="border border-[#e4e8ee] rounded-[18px] p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-[#10233c] text-lg mb-2">
                         {c.analyticsTitle}
                       </h3>
                     </div>
@@ -353,28 +354,28 @@ export default function CookieBanner() {
                       type="checkbox"
                       checked={preferences.analytics}
                       onChange={(e) => setPreferences({ ...preferences, analytics: e.target.checked })}
-                      className="mt-1 w-5 h-5 accent-blue-600"
+                      className="mt-1 w-5 h-5 accent-[#2f5b94]"
                     />
                   </div>
-                  <p className="text-sm text-slate-700 mb-3">
+                  <p className="text-sm text-[#4a5669] mb-3">
                     {c.analyticsDesc}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.necessaryUseLabel}</strong>{c.analyticsUseText}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.legalLabel}</strong>{c.analyticsLegalText}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4a5669]">
                     <strong>{c.storageLabel}</strong>{c.analyticsStorageText}
                   </p>
                 </div>
 
                 {/* Marketing Cookies */}
-                <div className="border-2 border-slate-200 rounded-lg p-5">
+                <div className="border border-[#e4e8ee] rounded-[18px] p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-[#10233c] text-lg mb-2">
                         {c.marketingTitle}
                       </h3>
                     </div>
@@ -382,28 +383,28 @@ export default function CookieBanner() {
                       type="checkbox"
                       checked={preferences.marketing}
                       onChange={(e) => setPreferences({ ...preferences, marketing: e.target.checked })}
-                      className="mt-1 w-5 h-5 accent-blue-600"
+                      className="mt-1 w-5 h-5 accent-[#2f5b94]"
                     />
                   </div>
-                  <p className="text-sm text-slate-700 mb-3">
+                  <p className="text-sm text-[#4a5669] mb-3">
                     {c.marketingDesc}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.necessaryUseLabel}</strong>{c.marketingUseText}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.legalLabel}</strong>{c.marketingLegalText}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4a5669]">
                     <strong>{c.storageLabel}</strong>{c.marketingStorageText}
                   </p>
                 </div>
 
                 {/* External Content */}
-                <div className="border-2 border-slate-200 rounded-lg p-5">
+                <div className="border border-[#e4e8ee] rounded-[18px] p-5">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
-                      <h3 className="font-bold text-slate-900 text-lg mb-2">
+                      <h3 className="font-bold text-[#10233c] text-lg mb-2">
                         {c.externalTitle}
                       </h3>
                     </div>
@@ -411,22 +412,22 @@ export default function CookieBanner() {
                       type="checkbox"
                       checked={preferences.external}
                       onChange={(e) => setPreferences({ ...preferences, external: e.target.checked })}
-                      className="mt-1 w-5 h-5 accent-blue-600"
+                      className="mt-1 w-5 h-5 accent-[#2f5b94]"
                     />
                   </div>
-                  <p className="text-sm text-slate-700 mb-3">
+                  <p className="text-sm text-[#4a5669] mb-3">
                     {c.externalDesc}
                   </p>
-                  <p className="text-xs text-slate-600 mb-2">
+                  <p className="text-xs text-[#4a5669] mb-2">
                     <strong>{c.necessaryUseLabel}</strong>{c.externalUseText}
                   </p>
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-[#4a5669]">
                     <strong>{c.legalLabel}</strong>{c.externalLegalText}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 p-4 bg-blue-50 rounded-lg text-sm text-slate-700">
+              <div className="mt-6 p-4 bg-[#f3f5f8] rounded-[18px] text-sm text-[#4a5669]">
                 <p className="font-semibold mb-2">{c.revokeTitle}</p>
                 <p>
                   {c.revokeText}
@@ -437,13 +438,13 @@ export default function CookieBanner() {
                 <div className="flex flex-col sm:flex-row gap-3 mt-6">
                   <button
                     onClick={saveCustom}
-                    className="flex-1 bg-blue-600 text-white px-5 py-2.5 rounded-md font-semibold hover:bg-blue-700 transition text-sm"
+                    className="tk-btn tk-btn--primary flex-1"
                   >
                     {c.btnSave}
                   </button>
                   <button
                     onClick={() => setShowSettings(false)}
-                    className="flex-1 bg-slate-200 text-slate-800 px-5 py-2.5 rounded-md font-semibold hover:bg-slate-300 transition text-sm"
+                    className="tk-btn tk-btn--secondary flex-1"
                   >
                     {c.btnBack}
                   </button>
