@@ -977,7 +977,9 @@
   }
   .whyGrid,
   .shareCard,
-  .eCard,
+  .eCard {
+    grid-template-columns: 1fr;
+  }
   /* Handy: Karten wischbar nebeneinander statt drei hohe Fotos untereinander */
   .prGrid {
     grid-template-columns: none;
