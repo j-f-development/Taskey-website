@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import PartnerschaftenClient from "./partnerschaften-client-apple";
+import PartnerContent from "@/components/site/partner/PartnerContent";
 import { buildMetadata, pickLocale, type PageCopy } from "@/lib/i18n-metadata";
 
 const COPY: PageCopy = {
@@ -51,6 +51,6 @@ export async function generateMetadata({
   });
 }
 
-export default function PartnerschaftenPage() {
-  return <PartnerschaftenClient />;
+export default async function PartnerschaftenPage({ params }: { params: Promise<{ locale: string }> }) {
+  return <PartnerContent locale={pickLocale((await params).locale)} />;
 }

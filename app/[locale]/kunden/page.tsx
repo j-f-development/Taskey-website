@@ -10,13 +10,9 @@ import { BreadcrumbJsonLd } from "@/components/StructuredData";
 import { cases } from "@/lib/seo/cases";
 import { isIndexableCase } from "@/lib/seo/helpers";
 import { lhref, absoluteUrl } from "@/lib/seo/href";
-import {
-  ShareSection,
-  ShareHeadline,
-  ShareEyebrow,
-  ShareLede,
-} from "@/components/share/kit";
-import { BrandDot } from "@/components/BrandDot";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
+import SkyHero from "@/components/site/SkyHero";
+import s from "@/components/site/kunden/kunden.module.css";
 
 const path = "/kunden";
 
@@ -92,84 +88,52 @@ export default async function KundenIndex({
     { name: c.eyebrow, url: absoluteUrl(locale, path) },
   ];
 
+  const more = { de: "Zur Story", en: "Read the story", fr: "Lire le récit" }[locale];
+  const contact = { de: "Kontakt aufnehmen", en: "Contact us", fr: "Nous contacter" }[locale];
+
   return (
-    <>
+    <div className={s.page} data-flush-end>
       <BreadcrumbJsonLd id="ld-breadcrumb-kunden-index" crumbs={crumbs} />
 
-      <section className="ts-scope relative overflow-hidden pt-8 md:pt-16 pb-12 md:pb-20">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(85% 60% at 85% 0%, rgba(47, 91, 148, 0.08) 0%, transparent 55%), linear-gradient(180deg, #F7F9FC 0%, #ECF0F5 100%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-[50vh] -z-10 opacity-30 ts-dot-grid pointer-events-none"
-        />
-        <div className="ts-container">
-          <div className="flex flex-col gap-5 max-w-3xl">
-            <ShareEyebrow>{c.eyebrow}</ShareEyebrow>
-            <ShareHeadline level={1} size="xl" maxWidth="20ch">
-              {c.h1}
-            </ShareHeadline>
-            <ShareLede maxWidth="56ch">{c.lead}</ShareLede>
-          </div>
-        </div>
-      </section>
+      <SkyHero eyebrow={c.eyebrow} title={c.h1} text={c.lead} titleId="kunden-hero">
+        <CtaDemo position="hero" variant="white" />
+        <CtaSignup position="hero" variant="glass" />
+      </SkyHero>
 
-      {visible.length === 0 ? (
-        <ShareSection tone="tinted" size="md">
-          <div className="ts-card p-7 max-w-3xl">
-            <ShareHeadline level={2} size="md" maxWidth="24ch">
-              {c.emptyH2}
-            </ShareHeadline>
-            <p className="mt-3 text-[1rem] leading-[1.65] max-w-[60ch]" style={{ color: "var(--ts-ink-muted)" }}>
-              {c.emptyBody}
-            </p>
-            <Link
-              href={lhref(locale, "/support")}
-              className="mt-5 inline-flex items-center gap-1 text-[0.9rem] font-medium"
-              style={{ color: "var(--brand-signal-blue)" }}
-            >
-              {locale === "de" ? "Kontakt aufnehmen" : locale === "en" ? "Contact us" : "Nous contacter"}
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-                <path d="M3 6h6M6 3l3 3-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+      <section className={`tks-wrap ${s.block}`} aria-labelledby="kunden-list">
+        {visible.length === 0 ? (
+          <div className={s.empty}>
+            <h2 id="kunden-list">{c.emptyH2}</h2>
+            <p>{c.emptyBody}</p>
+            <Link href={lhref(locale, "/support")} className="tks-link-arrow">
+              {contact} <span aria-hidden="true">→</span>
             </Link>
           </div>
-        </ShareSection>
-      ) : (
-        <ShareSection tone="tinted" size="md" container="wide">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visible.map((cs) => {
-              const cp = cs.copy[locale];
-              return (
-                <Link
-                  key={cs.slug}
-                  href={lhref(locale, `${path}/${cs.slug}`)}
-                  className="ts-card ts-card-hover p-6 flex flex-col gap-3 h-full group"
-                  style={{ textDecoration: "none" }}
-                >
-                  <ShareEyebrow>{cs.clientIndustry}</ShareEyebrow>
-                  <h3 className="ts-headline" style={{ fontSize: "1.2rem", color: "var(--ts-ink)", maxWidth: "22ch" }}>
-                    {cp.h1}
-                    <BrandDot />
-                  </h3>
-                  <p className="text-[0.95rem] leading-[1.6]" style={{ color: "var(--ts-ink-muted)", maxWidth: "42ch" }}>
-                    {cp.lead}
-                  </p>
-                  <span className="mt-auto pt-2 text-[0.85rem] font-medium" style={{ color: "var(--brand-signal-blue)" }}>
-                    Zur Story →
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </ShareSection>
-      )}
-    </>
+        ) : (
+          <>
+            <h2 id="kunden-list" className="tks-sr-only">
+              {c.eyebrow}
+            </h2>
+            <ul className={s.cards}>
+              {visible.map((cs) => {
+                const cp = cs.copy[locale];
+                return (
+                  <li key={cs.slug}>
+                    <Link href={lhref(locale, `${path}/${cs.slug}`)}>
+                      <span className={s.kind}>{cs.clientIndustry}</span>
+                      <h3>{cp.h1}</h3>
+                      <p>{cp.lead}</p>
+                      <span className="tks-link-arrow">
+                        {more} <span aria-hidden="true">→</span>
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+      </section>
+    </div>
   );
 }

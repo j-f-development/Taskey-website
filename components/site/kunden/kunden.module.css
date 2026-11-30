@@ -1,0 +1,72 @@
+/* Kunden (Relaunch 2026) */
+.page {
+  background: #fff;
+  color: var(--tks-ink);
+}
+.block {
+  padding-top: clamp(72px, 8vw, 112px);
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+.empty {
+  max-width: 760px;
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--tks-r-card);
+  background: var(--tks-soft);
+}
+.empty h2 {
+  margin: 0;
+  font-family: var(--tks-font-display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  font-weight: 700;
+}
+.empty p {
+  margin: 12px 0 20px;
+  line-height: 1.6;
+  color: var(--tks-sub);
+}
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.cards a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  border-radius: var(--tks-r-card);
+  background: var(--tks-soft);
+  color: var(--tks-ink);
+}
+.cards a:focus-visible {
+  outline: 3px solid var(--tks-sky-2);
+  outline-offset: 2px;
+}
+.kind {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tks-sky-1);
+}
+.cards h3 {
+  margin: 0;
+  font-family: var(--tks-font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.cards p {
+  margin: 0 0 8px;
+  flex: 1;
+  line-height: 1.6;
+  color: var(--tks-sub);
+}
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

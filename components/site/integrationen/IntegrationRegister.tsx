@@ -1,6 +1,6 @@
 import Link from "@/components/LocaleLink";
 import {
-  INTEGRATIONS,
+  VERIFIED_INTEGRATIONS as INTEGRATIONS,
   STATUS_LABEL_DE,
   DIRECTION_LABEL_DE,
   type IntegrationRecord,

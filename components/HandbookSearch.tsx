@@ -192,8 +192,8 @@ export default function HandbookSearch() {
             Antwort im Handbuch finden.
           </h2>
           <p className="text-slate-600 text-base md:text-lg max-w-2xl mx-auto">
-            Stelle deine Frage in eigenen Worten. Die Suche durchsucht das
-            komplette Nutzerhandbuch und zeigt dir die passenden Passagen.
+            Stellen Sie Ihre Frage in eigenen Worten. Die Suche durchsucht das
+            komplette Nutzerhandbuch und zeigt Ihnen die passenden Passagen.
           </p>
         </div>
 
@@ -370,7 +370,7 @@ export default function HandbookSearch() {
                   Nichts Passendes gefunden?
                 </h3>
                 <p className="text-slate-600 text-sm md:text-base mt-1">
-                  Schreib oder ruf uns an. Wir helfen persönlich weiter.
+                  Schreiben Sie uns oder rufen Sie an. Wir helfen persönlich weiter.
                 </p>
               </div>
             </div>

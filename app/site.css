@@ -635,3 +635,12 @@ body:has(.tks-closing) .tks-foot {
 .tks-main:has(> * > [data-flush-end])::after {
   display: none;
 }
+
+/* Rechner: Tailwind-Blau auf Taskey-Farben (nur Optik, Inhalte unverändert) */
+.tks-rechner {
+  --color-blue-100: #e6eef8;
+  --color-blue-300: #9fc5e8;
+  --color-blue-500: var(--tks-sky-2);
+  --color-blue-600: var(--tks-sky-1);
+  --color-blue-700: #24497a;
+}

@@ -1,0 +1,86 @@
+/* Partnerschaften (Relaunch 2026) */
+.page {
+  background: #fff;
+  color: var(--tks-ink);
+}
+.block {
+  padding-top: clamp(72px, 8vw, 112px);
+}
+.block:last-child {
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+.cards {
+  margin: 36px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 32px;
+  border-radius: var(--tks-r-card);
+  background: var(--tks-soft);
+}
+.kind {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tks-sky-1);
+}
+.stepNo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--tks-dark);
+  color: #fff;
+  font-weight: 700;
+}
+.cards h3 {
+  margin: 0;
+  font-family: var(--tks-font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+.cards p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--tks-sub);
+}
+.closing {
+  padding: clamp(56px, 7vw, 96px) clamp(24px, 4vw, 40px);
+  border-radius: var(--tks-r-big);
+  background: var(--tks-sky);
+  color: #fff;
+  text-align: center;
+}
+.closing h2 {
+  color: #fff;
+}
+.closing p {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+.btns {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 1023px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

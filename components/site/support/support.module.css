@@ -1,0 +1,89 @@
+/* Support (Relaunch 2026) */
+.page {
+  background: #fff;
+  color: var(--tks-ink);
+}
+.block {
+  padding-top: clamp(72px, 8vw, 112px);
+}
+.block:last-child {
+  padding-bottom: clamp(72px, 8vw, 112px);
+}
+.contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.contact a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(28px, 3vw, 40px);
+  border-radius: var(--tks-r-card);
+  background: var(--tks-soft);
+  color: var(--tks-ink);
+  transition: background-color var(--motion-press) var(--ease-out);
+}
+.contact a:hover {
+  background: #e6ecf3;
+}
+.contact a:focus-visible {
+  outline: 3px solid var(--tks-sky-2);
+  outline-offset: 2px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tks-sky-1);
+}
+.contact b {
+  font-family: var(--tks-font-display);
+  font-size: clamp(24px, 2.6vw, 32px);
+  overflow-wrap: anywhere;
+}
+.contact a > span:last-child {
+  color: var(--tks-sub);
+  line-height: 1.55;
+}
+.faq {
+  margin-top: 28px;
+  max-width: 880px;
+}
+.closing {
+  padding: clamp(56px, 7vw, 96px) clamp(24px, 4vw, 40px);
+  border-radius: var(--tks-r-big);
+  background: var(--tks-sky);
+  color: #fff;
+  text-align: center;
+}
+.closing h2 {
+  color: #fff;
+}
+.closing p {
+  max-width: 560px;
+  margin: 14px auto 0;
+  font-size: 18px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.86);
+}
+.btns {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 767px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}
+.handbook {
+  padding-top: clamp(56px, 6vw, 88px);
+}

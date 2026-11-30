@@ -35,6 +35,11 @@ export type IntegrationRecord = {
   masterSystem?: string;
   lastReviewed: string;
   notes?: string;
+  /**
+   * false = im Relaunch 2026 nicht bestätigt, wird auf der Website nicht gezeigt.
+   * [PRÜFEN: SAP, Odoo, Personio, Microsoft Entra ID und Power BI bestätigen, dann true setzen]
+   */
+  verified?: boolean;
 };
 
 /**
@@ -58,6 +63,7 @@ export const INTEGRATIONS: IntegrationRecord[] = [
   },
   {
     slug: "sap",
+    verified: false,
     name: "SAP",
     vendor: "SAP SE",
     category: "erp",
@@ -74,6 +80,7 @@ export const INTEGRATIONS: IntegrationRecord[] = [
   },
   {
     slug: "odoo",
+    verified: false,
     name: "Odoo",
     vendor: "Odoo S.A.",
     category: "erp",
@@ -88,6 +95,7 @@ export const INTEGRATIONS: IntegrationRecord[] = [
   },
   {
     slug: "personio",
+    verified: false,
     name: "Personio",
     vendor: "Personio SE & Co. KG",
     category: "hcm",
@@ -102,6 +110,7 @@ export const INTEGRATIONS: IntegrationRecord[] = [
   },
   {
     slug: "entra-id",
+    verified: false,
     name: "Microsoft Entra ID",
     vendor: "Microsoft",
     category: "identity",
@@ -116,6 +125,7 @@ export const INTEGRATIONS: IntegrationRecord[] = [
   },
   {
     slug: "power-bi",
+    verified: false,
     name: "Power BI",
     vendor: "Microsoft",
     category: "bi",
@@ -128,6 +138,9 @@ export const INTEGRATIONS: IntegrationRecord[] = [
     notes: "Datenexport in tabellarischer Form; Direktkonnektor auf Roadmap.",
   },
 ];
+
+/** Nur bestätigte Integrationen (ohne verified: false). */
+export const VERIFIED_INTEGRATIONS = INTEGRATIONS.filter((i) => i.verified !== false);
 
 export function getIntegration(slug: string): IntegrationRecord | undefined {
   return INTEGRATIONS.find((i) => i.slug === slug);
