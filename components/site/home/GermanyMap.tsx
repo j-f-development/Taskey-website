@@ -2,7 +2,8 @@
    Punktkarte Deutschland mit Markierung „Server in Deutschland“.
    Bewusst nur Deutschland: Die Karte soll nicht nach europaweitem
    Hosting aussehen. Grobe Umrisslinie (Länge, Breite), von Hand gesetzt.
-   Kein Standort einer Stadt: die Markierung sitzt in der Landesmitte.
+   Die Markierung sitzt auf Berlin (Serverstandort). Die Beschriftung steht
+   links vom Punkt, damit sie nicht über den Ostrand der Karte hinausragt.
    Serverkomponente, die Punkte werden einmal beim Rendern berechnet.
    ================================================================== */
 
@@ -46,7 +47,7 @@ function dotPath(step: number, size: number) {
 }
 
 const DOTS = dotPath(0.17, 0.1);
-const [MX, MY] = project(10.4, 51.0);
+const [MX, MY] = project(13.4, 52.52); // Berlin
 
 export default function GermanyMap({
   color = "#fff",
@@ -74,8 +75,9 @@ export default function GermanyMap({
           position: "absolute",
           left: `${((MX / W) * 100).toFixed(2)}%`,
           top: `${((MY / H) * 100).toFixed(2)}%`,
-          transform: "translate(-10px, -50%)", // Punktmitte sitzt auf der Koordinate
+          transform: "translate(calc(-100% + 10px), -50%)", // Punktmitte sitzt auf der Koordinate
           display: "flex",
+          flexDirection: "row-reverse",
           alignItems: "center",
           gap: 8,
           whiteSpace: "nowrap",
