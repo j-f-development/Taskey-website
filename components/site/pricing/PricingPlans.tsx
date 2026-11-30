@@ -1,195 +1,149 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, animate, motion, useReducedMotion } from "motion/react";
-import { CLOSE_FACTOR, EASE_IN_OUT, EASE_OUT, durations } from "@/lib/motion";
-import Pill from "@/components/site/Pill";
-import Dotted from "@/components/site/Dotted";
-import {
-  ANNUAL_DISCOUNT,
-  BASE_PLANS,
-  ENTERPRISE_PLAN,
-  formatEuro,
-  pricePlan,
-  type Cadence,
-  type PricedPlan,
-} from "./plans";
+import { useRef, useState, type KeyboardEvent } from "react";
+import LocaleLink from "@/components/LocaleLink";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
+import { PRICING, fill } from "@/components/site/i18n/pricing";
+import { useLocale } from "@/components/site/useCopy";
+import { ANNUAL_SAVING_PCT, PLANS, TRIAL_DAYS, formatEuro, priceFor, type Billing } from "./plans";
 import s from "./pricing.module.css";
 
-/** Umschalter, drei Tarifkarten und Enterprise-Karte. */
-export default function PricingPlans() {
-  const [cadence, setCadence] = useState<Cadence>("monthly");
-  const plans = BASE_PLANS.map((p) => pricePlan(p, cadence));
-  const annual = cadence === "annual";
-  const discountPct = Math.round(ANNUAL_DISCOUNT * 100);
-
-  return (
-    <section className={s.plans} aria-label="Tarife">
-      <div className={s.toggleWrap}>
-        <div className={s.toggle} role="group" aria-label="Zahlungsweise">
-          <ToggleButton active={!annual} onClick={() => setCadence("monthly")}>
-            Monatlich
-          </ToggleButton>
-          <ToggleButton active={annual} onClick={() => setCadence("annual")}>
-            Jährlich · {discountPct} % sparen
-          </ToggleButton>
-        </div>
-        <div className={s.hintSlot} aria-live="polite">
-          <Reveal show={annual} id="hint">
-            <span className={s.hint}>Sie zahlen bequem monatlich, die Laufzeit beträgt 12 Monate.</span>
-          </Reveal>
-        </div>
-      </div>
-
-      <div className={s.grid}>
-        {plans.map((p) => (
-          <PlanCard key={p.id} plan={p} annual={annual} />
-        ))}
-      </div>
-
-      <div className={`${s.enterprise} tks-dots-navy`}>
-        <div className={s.enterpriseText}>
-          <span className={s.planName}>{ENTERPRISE_PLAN.name}</span>
-          <h3 className={`tks-display ${s.enterpriseTitle}`}>
-            <Dotted>{ENTERPRISE_PLAN.tagline}</Dotted>
-          </h3>
-          <p className={s.enterpriseCopy}>{ENTERPRISE_PLAN.description}</p>
-        </div>
-        <ul className={s.chips}>
-          {ENTERPRISE_PLAN.features.map((f) => (
-            <li key={f} className={s.chip}>
-              {f}
-            </li>
-          ))}
-        </ul>
-        <Pill href={ENTERPRISE_PLAN.ctaHref} variant="primary">
-          {ENTERPRISE_PLAN.ctaLabel}
-        </Pill>
-      </div>
-    </section>
-  );
-}
-
-function ToggleButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: ReactNode;
-}) {
-  const reduced = useReducedMotion();
-  return (
-    <button
-      type="button"
-      className={s.toggleBtn}
-      aria-pressed={active}
-      data-active={active || undefined}
-      onClick={onClick}
-    >
-      {/* Die Navy-Markierung gleitet zwischen den Optionen (Press). */}
-      {active && (
-        <motion.span
-          layoutId="pricing-cadence-marker"
-          className={s.toggleMarker}
-          transition={{ duration: durations(reduced).PRESS, ease: EASE_OUT }}
-          aria-hidden
-        />
-      )}
-      <span className={s.toggleLabel}>{children}</span>
-    </button>
-  );
-}
-
-/** Klappt Inhalt mit Reveal auf und schneller wieder zu. */
-function Reveal({ show, id, children }: { show: boolean; id: string; children: ReactNode }) {
-  const reduced = useReducedMotion();
-  const { REVEAL } = durations(reduced);
-  return (
-    <AnimatePresence initial={false}>
-      {show && (
-        <motion.div
-          key={id}
-          initial={{ height: 0, opacity: 0 }}
-          animate={{ height: "auto", opacity: 1, transition: { duration: REVEAL, ease: EASE_OUT } }}
-          exit={{ height: 0, opacity: 0, transition: { duration: REVEAL * CLOSE_FACTOR, ease: EASE_IN_OUT } }}
-          style={{ overflow: "hidden" }}
-        >
-          {children}
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-/** Preis zählt beim Umschalten in Reveal zum neuen Wert. */
-function CountUp({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const shown = useRef(value);
-  const [initial] = useState(value);
-  const reduced = useReducedMotion();
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || shown.current === value) return;
-    const controls = animate(shown.current, value, {
-      duration: durations(reduced).REVEAL,
-      ease: EASE_OUT,
-      onUpdate: (v) => {
-        shown.current = v;
-        el.textContent = Math.round(v).toString();
-      },
-      onComplete: () => {
-        shown.current = value;
-        el.textContent = value.toString();
-      },
-    });
-    return () => controls.stop();
-  }, [value, reduced]);
-  return <span ref={ref}>{initial}</span>;
-}
+const ORDER: Billing[] = ["monthly", "annual"];
 
 function Check() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className={s.check}>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
       <path d="M3.5 8.2l3 3L12.5 5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function PlanCard({ plan, annual }: { plan: PricedPlan; annual: boolean }) {
-  const dark = !!plan.featured;
+/** Umschalter monatlich/jährlich als Radiogruppe (Pfeiltasten wechseln). */
+export function BillingToggle({
+  value,
+  onChange,
+  label,
+  labels,
+  tone = "dark",
+}: {
+  value: Billing;
+  onChange: (b: Billing) => void;
+  label: string;
+  labels: Record<Billing, string>;
+  tone?: "dark" | "light";
+}) {
+  const refs = useRef<(HTMLButtonElement | null)[]>([]);
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>) => {
+    if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+    e.preventDefault();
+    const next = ORDER[(ORDER.indexOf(value) + 1) % 2];
+    onChange(next);
+    refs.current[ORDER.indexOf(next)]?.focus();
+  };
   return (
-    <div className={`${s.card} ${dark ? s.cardDark : ""}`} data-plan={plan.id}>
-      <div className={s.cardHead}>
-        <span className={s.planName}>{plan.name}</span>
-        {dark && <span className={s.badge}>BELIEBT</span>}
+    <div className={`${s.toggle} ${tone === "light" ? s.toggleLight : ""}`} role="radiogroup" aria-label={label}>
+      <span className={s.toggleThumb} data-pos={ORDER.indexOf(value)} aria-hidden="true" />
+      {ORDER.map((b, i) => (
+        <button
+          key={b}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+          type="button"
+          role="radio"
+          aria-checked={value === b}
+          tabIndex={value === b ? 0 : -1}
+          className={value === b ? s.toggleOn : undefined}
+          onClick={() => onChange(b)}
+          onKeyDown={onKey}
+        >
+          {labels[b]}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default function PricingPlans() {
+  const locale = useLocale();
+  const c = PRICING[locale];
+  const [billing, setBilling] = useState<Billing>("annual");
+  const v = { trial: TRIAL_DAYS, pct: ANNUAL_SAVING_PCT };
+  const labels = { monthly: c.billing.monthly, annual: fill(c.billing.annual, v) };
+
+  return (
+    <div className={s.plansIn}>
+      <BillingToggle value={billing} onChange={setBilling} label={c.billing.label} labels={labels} />
+
+      <div className={s.cards}>
+        {PLANS.map((p) => {
+          const pc = c.plans[p.id];
+          const price = priceFor(p, billing);
+          return (
+            <article key={p.id} className={`${s.plan} ${p.featured ? s.planPro : ""}`} aria-labelledby={`plan-${p.id}`}>
+              <div className={s.planTop}>
+                <h3 id={`plan-${p.id}`}>{p.name}</h3>
+                {p.featured && <span className={s.best}>{c.popular}</span>}
+              </div>
+              <p className={s.psub}>{pc.sub}</p>
+              <div className={s.price} aria-live="polite">
+                {billing === "annual" && (
+                  <s className={s.priceOld}>
+                    <span className="tks-sr-only">{c.billing.monthly}: </span>
+                    {formatEuro(p.monthly, locale)}
+                  </s>
+                )}
+                <strong>{formatEuro(price, locale)}</strong>
+                <span>{c.perMonth}</span>
+              </div>
+              <p className={s.priceNote}>{billing === "annual" ? c.annualNote : c.monthlyNote}</p>
+              <p className={s.badge}>{pc.badge}</p>
+              <ul className={s.feat}>
+                {pc.features.map((f) => (
+                  <li key={f}>
+                    <Check />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a className={s.more} href="#vergleich">
+                {c.compareLink}
+              </a>
+              <CtaSignup
+                position={`plan_${p.id}`}
+                variant={p.featured ? "white" : "glass"}
+                className={s.planCta}
+              />
+              <p className={s.trial}>{fill(c.trialRibbon, v)}</p>
+            </article>
+          );
+        })}
       </div>
-      <div className={s.priceRow}>
-        <span className={s.price} data-price>
-          €<CountUp value={plan.monthly} />
-        </span>
-        <span className={s.priceSuffix}>{plan.priceSuffix}</span>
+
+      <article className={s.enterprise} aria-labelledby="plan-enterprise">
+        <div>
+          <h3 id="plan-enterprise">
+            {c.enterprise.name} <span>{c.enterprise.price}</span>
+          </h3>
+          <p>{c.enterprise.text}</p>
+          {/* [PRÜFEN: Leistungsumfang Enterprise (z. B. SSO, API, SLA) bestätigen. Bis dahin keine Liste anzeigen.] */}
+        </div>
+        <LocaleLink href="/erstgespraech" className="tks-btn tks-btn--glass">
+          {c.enterprise.cta}
+        </LocaleLink>
+      </article>
+
+      <p className={s.guar}>
+        <strong>{fill(c.guarantee.strong, v)}</strong> {c.guarantee.text}
+      </p>
+      <div className={s.guarCta}>
+        <CtaDemo position="pricing_plans" variant="white" />
       </div>
-      <Reveal show={annual} id="annual">
-        <span className={s.annual} data-annual>
-          Jahresabo · gesamt {formatEuro(plan.yearlyTotal)} pro Jahr
-          <br />
-          <span className={s.save}>Sie sparen {formatEuro(plan.yearlySavings)} gegenüber monatlich</span>
-        </span>
-      </Reveal>
-      <p className={s.tagline}>{plan.tagline}</p>
-      <ul className={s.features}>
-        {plan.features.map((f) => (
-          <li key={f}>
-            <Check />
-            {f}
-          </li>
-        ))}
-      </ul>
-      <Pill href={plan.ctaHref} variant={dark ? "white" : "primary"} className={s.cta}>
-        {plan.ctaLabel}
-      </Pill>
+      {c.fine.map((f) => (
+        <p key={f} className={s.fine}>
+          {f}
+        </p>
+      ))}
     </div>
   );
 }

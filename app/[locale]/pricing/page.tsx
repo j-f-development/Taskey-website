@@ -1,15 +1,22 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/site/PageHero";
-import InEveryPlan from "@/components/site/InEveryPlan";
-import Faq from "@/components/site/Faq";
-import Dotted from "@/components/site/Dotted";
-import PricingClosing from "@/components/site/pricing/PricingClosing";
-import PricingPlans from "@/components/site/pricing/PricingPlans";
-import s from "@/components/site/pricing/pricing.module.css";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
-import { buildMetadata, pickLocale, canonical, type PageCopy } from "@/lib/i18n-metadata";
-
-type Locale = "de" | "en" | "fr";
+import { FaqJsonLd } from "@/components/StructuredData";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
+import Faq from "@/components/site/Faq";
+import { PRICING, fill } from "@/components/site/i18n/pricing";
+import CompareTable from "@/components/site/pricing/CompareTable";
+import PlanFinder from "@/components/site/pricing/PlanFinder";
+import PricingPlans from "@/components/site/pricing/PricingPlans";
+import {
+  ANNUAL_SAVING_PCT,
+  CURRENCY,
+  PLANS,
+  PRICE_VALID_UNTIL,
+  TRIAL_DAYS,
+  schemaPrice,
+} from "@/components/site/pricing/plans";
+import s from "@/components/site/pricing/pricing.module.css";
+import { buildMetadata, canonical, pickLocale, type Locale, type PageCopy } from "@/lib/i18n-metadata";
 
 const COPY: PageCopy = {
   de: {
@@ -42,156 +49,130 @@ export async function generateMetadata({
   });
 }
 
-const PRICE_VALID_UNTIL = "2026-12-31";
-const BRAND = { "@type": "Brand", "name": "Taskey" };
-const SELLER = { "@id": "https://www.taskeyapp.com#organization" };
+const SITE = "https://www.taskeyapp.com";
+const LANG: Record<Locale, string> = { de: "de-DE", en: "en-US", fr: "fr-FR" };
 
-const beginnerProduct = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": "https://www.taskeyapp.com/pricing#beginner",
-  "name": "Taskey Beginner",
-  "description": "Reinigungssoftware für kleine Betriebe: NFC-Zeiterfassung, Personalplanung, Einsatzplanung, Foto-Nachweise, Finanztools, Server in Deutschland, bis 50 Objekte. Ab 69 € pro Monat.",
-  "brand": BRAND,
-  "category": "Cleaning Management Software",
-  "audience": { "@type": "Audience", "audienceType": "Small cleaning businesses (1–5 employees)" },
-  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "69", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "69", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
-};
+/** Product/Offer-Schema je Tarif, beide Preise (Jahresabo und monatlich kündbar) aus plans.ts. */
+function productSchema(loc: Locale) {
+  const c = PRICING[loc].schema;
+  const url = canonical("/pricing", loc);
+  return PLANS.map((p) => {
+    const offer = (price: number, name: string, id: string) => ({
+      "@type": "Offer",
+      "@id": `${SITE}/pricing#${p.id}-${id}`,
+      name,
+      url,
+      price: schemaPrice(price),
+      priceCurrency: CURRENCY,
+      availability: "https://schema.org/InStock",
+      priceValidUntil: PRICE_VALID_UNTIL,
+      seller: { "@id": `${SITE}#organization` },
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: schemaPrice(price),
+        priceCurrency: CURRENCY,
+        valueAddedTaxIncluded: false,
+        unitText: "MONTH",
+        referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+      },
+    });
+    return {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": `${SITE}/pricing#${p.id}`,
+      name: `Taskey ${p.name}`,
+      description: c.descriptions[p.id],
+      inLanguage: LANG[loc],
+      brand: { "@type": "Brand", name: "Taskey" },
+      category: c.category,
+      offers: [offer(p.annual, c.annual, "annual"), offer(p.monthly, c.monthly, "monthly")],
+    };
+  });
+}
 
-const professionalProduct = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": "https://www.taskeyapp.com/pricing#professional",
-  "name": "Taskey Pro",
-  "description": "Reinigungssoftware mit Lohnabrechnung, Auftraggeber-Portal und Live-Margen, bis zu 100 Objekte. Ab 179 € pro Monat.",
-  "brand": BRAND,
-  "category": "Cleaning Management Software",
-  "audience": { "@type": "Audience", "audienceType": "Growing cleaning businesses (5–20 employees)" },
-  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "179", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "179", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
-};
-
-const businessProduct = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": "https://www.taskeyapp.com/pricing#business",
-  "name": "Taskey Business",
-  "description": "Reinigungssoftware ohne Limits: unbegrenzt Objekte und Standorte, DATEV-Export, erweiterte Rollen und priorisierter Support. Ab 249 € pro Monat.",
-  "brand": BRAND,
-  "category": "Cleaning Management Software",
-  "audience": { "@type": "Audience", "audienceType": "Mid-market cleaning businesses (20+ employees)" },
-  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/pricing", "price": "249", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "priceValidUntil": PRICE_VALID_UNTIL, "seller": SELLER, "priceSpecification": { "@type": "UnitPriceSpecification", "price": "249", "priceCurrency": "EUR", "unitText": "MONTH", "referenceQuantity": { "@type": "QuantitativeValue", "value": 1, "unitText": "MONTH" } } },
-};
-
-const enterpriseProduct = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "@id": "https://www.taskeyapp.com/pricing#enterprise",
-  "name": "Taskey Enterprise",
-  "description": "Individueller Enterprise-Tarif für Konzerne und Verkehrsbetriebe: SSO, API, PMS-Integrationen, dediziertes SLA, individuelle Workflows.",
-  "brand": BRAND,
-  "category": "Cleaning Management Software",
-  "audience": { "@type": "Audience", "audienceType": "Enterprise (100+ employees, multi-site operators)" },
-  "offers": { "@type": "Offer", "url": "https://www.taskeyapp.com/erstgespraech", "priceCurrency": "EUR", "availability": "https://schema.org/InStock", "seller": SELLER, "priceSpecification": { "@type": "PriceSpecification", "priceCurrency": "EUR", "description": "Individuelles Angebot" } },
-};
-
-const FAQ_BY_LOCALE: Record<Locale, { q: string; a: string }[]> = {
-  de: [
-    { q: "Kann ich das Paket wechseln?", a: "Ja, Sie können jederzeit zwischen Beginner, Pro und Business upgraden oder downgraden, wirksam zum nächsten Monat." },
-    { q: "Gibt es etwas Größeres als Business?", a: "Ja. Für größere Reinigungsunternehmen und Verkehrsbetriebe bieten wir Enterprise mit SSO, API- und PMS-Anbindungen, individueller SLA und priorisiertem Support. Sprechen Sie uns an, wir konfigurieren Enterprise passend zu Ihrer Objektstruktur." },
-    { q: "Gibt es bei Ihnen Lohnabrechnung?", a: "Ja. Lohnabrechnung ist ab Pro in allen Paketen enthalten (nicht in Beginner). Zeiterfassung, Einsatzdaten und Lohnlauf laufen damit in einem System, ohne Umweg über eine externe Lohnsoftware." },
-    { q: "Sind Updates und neue Funktionen inklusive?", a: "Ja. Alle Updates, Sicherheitsfixes und neuen Funktionen sind in jedem Tarif kostenlos enthalten und werden automatisch eingespielt." },
-    { q: "Ist die Anzahl der Mitarbeitenden begrenzt?", a: "Nein. In jedem Tarif sind unbegrenzt viele Mitarbeitende enthalten." },
-  ],
-  en: [
-    { q: "Can I switch plans?", a: "Yes, you can upgrade or downgrade between Beginner, Pro and Business at any time, effective the next month." },
-    { q: "Is there anything bigger than Business?", a: "Yes. For larger cleaning companies and transit operators we offer Enterprise with SSO, API and PMS integrations, an individual SLA and priority support. Get in touch and we will configure Enterprise to fit your site structure." },
-    { q: "Do you handle payroll?", a: "Yes. Payroll is included from Pro upwards in every plan (not in Beginner). Time tracking, scheduling and payroll run in one system, with no detour via an external payroll tool." },
-    { q: "Are updates and new features included?", a: "Yes. All updates, security fixes and new features are included in every plan at no extra cost and are rolled out automatically." },
-    { q: "Is the number of employees limited?", a: "No. Every plan includes unlimited employees." },
-  ],
-  fr: [
-    { q: "Puis-je changer de forfait ?", a: "Oui, vous pouvez passer entre Beginner, Pro et Business à tout moment, avec effet le mois suivant." },
-    { q: "Existe-t-il une offre supérieure à Business ?", a: "Oui. Pour les grandes entreprises de nettoyage et les exploitants de transport, nous proposons Enterprise avec SSO, intégrations API et PMS, un SLA individuel et un support prioritaire. Contactez-nous, nous configurons Enterprise selon votre structure de sites." },
-    { q: "Gérez-vous la paie ?", a: "Oui. La gestion de la paie est incluse à partir de Pro dans toutes les offres (pas dans Beginner). Pointage, planification et paie sont ainsi gérés dans un seul système, sans détour par un logiciel de paie externe." },
-    { q: "Les mises à jour et nouvelles fonctionnalités sont-elles incluses ?", a: "Oui. Toutes les mises à jour, correctifs de sécurité et nouvelles fonctionnalités sont inclus gratuitement dans chaque forfait et déployés automatiquement." },
-    { q: "Le nombre d'employés est-il limité ?", a: "Non. Chaque forfait inclut un nombre illimité d'employés." },
-  ],
-};
-
-/** Überschrift der FAQ (ohne Punkt, der quadratische Punkt wird angehängt). */
-const FAQ_TITLE: Record<Locale, string> = {
-  de: "Häufige Fragen",
-  en: "Frequently asked questions",
-  fr: "Questions fréquentes",
-};
-
-const CRUMB_LABELS: Record<Locale, { home: string; pricing: string }> = {
-  de: { home: "Home", pricing: "Abonnements" },
-  en: { home: "Home", pricing: "Pricing" },
-  fr: { home: "Accueil", pricing: "Tarifs" },
-};
-
-export default async function PricingPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
-  const { locale } = await params;
-  const loc = pickLocale(locale);
-  const faqItems = FAQ_BY_LOCALE[loc];
-  const faqTitle = FAQ_TITLE[loc];
-  const crumbs = CRUMB_LABELS[loc];
-
-  const pricingFaqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "inLanguage": loc === "de" ? "de-DE" : loc === "en" ? "en-US" : "fr-FR",
-    "speakable": {
-      "@type": "SpeakableSpecification",
-      "cssSelector": ["h1", "h2", ".tks-faq-q", ".tks-faq-a"],
-    },
-    "mainEntity": faqItems.map((item) => ({
-      "@type": "Question",
-      "name": item.q,
-      "acceptedAnswer": { "@type": "Answer", "text": item.a },
-    })),
-  };
+export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
+  const loc = pickLocale((await params).locale);
+  const c = PRICING[loc];
+  const v = { trial: TRIAL_DAYS, pct: ANNUAL_SAVING_PCT };
+  const faq = c.faq.map((f) => ({ q: fill(f.q, v), a: fill(f.a, v) }));
 
   return (
     <>
-      <BreadcrumbSchema crumbs={[
-        { name: crumbs.home, url: canonical("/", loc) },
-        { name: crumbs.pricing, url: canonical("/pricing", loc) },
-      ]} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(beginnerProduct) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(professionalProduct) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessProduct) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(enterpriseProduct) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }} />
-      <div className={`tks ${s.root}`}>
-        <PageHero
-          eyebrow="Abonnements"
-          title="Transparent. Pro Betrieb. Nicht pro Nutzer"
-          text="Ein fester Monatspreis. Unbegrenzt viele Mitarbeitende. Alle Updates inklusive."
-          titleId="pricing-hero-title"
-        />
-        <div className="tks-page">
-          <PricingPlans />
-        </div>
-        <div className="tks-page">
-          <InEveryPlan />
-        </div>
-        <div className="tks-page">
-          <section className="tks-section" aria-labelledby="pricing-faq-title">
-            <div className={`tks-section-head ${s.faqHead}`}>
-              <h2 id="pricing-faq-title" className="tks-display tks-h2">
-                <Dotted>{faqTitle}</Dotted>
-              </h2>
+      <BreadcrumbSchema
+        crumbs={[
+          { name: loc === "fr" ? "Accueil" : "Home", url: canonical("/", loc) },
+          { name: c.crumb, url: canonical("/pricing", loc) },
+        ]}
+      />
+      {productSchema(loc).map((p) => (
+        <script key={p["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(p) }} />
+      ))}
+      <FaqJsonLd items={faq} id="ld-pricing-faq" speakable={false} />
+
+      <div className={s.page} data-flush-end>
+        <section className={s.plans} aria-labelledby="pricing-title">
+          <div className={s.pin}>
+            <header className={s.ph}>
+              <h1 id="pricing-title" className="tks-balance">
+                {c.hero.title}
+              </h1>
+              <p>{c.hero.text}</p>
+            </header>
+            <PricingPlans />
+          </div>
+        </section>
+
+        <section className={s.pin} aria-labelledby="in-every-title">
+          <div className={s.every}>
+            <h2 id="in-every-title" className={s.wTitle}>
+              {c.inEvery.title}
+            </h2>
+            <ul>
+              {c.inEvery.items.map((it) => (
+                <li key={it.title}>
+                  <b>{it.title}</b>
+                  <span>{it.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="vergleich" className={`${s.pin} ${s.compare}`} aria-labelledby="compare-title">
+          <div className={s.compareHead}>
+            <span className={s.pill}>{c.compare.eyebrow}</span>
+            <h2 id="compare-title" className="tks-h-section">
+              {c.compare.title}
+            </h2>
+            <p>{c.compare.text}</p>
+          </div>
+          <div className={s.wcardTable}>
+            <CompareTable c={c.compare} />
+          </div>
+          <PlanFinder />
+        </section>
+
+        <section className={`${s.pin} ${s.pfaq}`} aria-labelledby="pricing-faq-title">
+          <h2 id="pricing-faq-title" className="tks-h-section">
+            {c.faqTitle}
+          </h2>
+          <div className={s.pfaqList}>
+            <Faq items={faq} />
+          </div>
+        </section>
+
+        <section className={s.pin} aria-labelledby="pricing-closing-title">
+          <div className={s.pcta}>
+            <h2 id="pricing-closing-title" className="tks-h-section tks-balance">
+              {c.closing.title}
+            </h2>
+            <p>{fill(c.closing.text, v)}</p>
+            <div className={s.pctaBtns}>
+              <CtaDemo position="closing" variant="white" />
+              <CtaSignup position="closing" variant="glass" />
             </div>
-            <Faq items={faqItems} />
-          </section>
-        </div>
-        <PricingClosing />
+          </div>
+        </section>
       </div>
     </>
   );
