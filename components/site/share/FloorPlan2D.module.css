@@ -4,37 +4,82 @@
   height: auto;
   font-family: var(--tks-font-text);
 }
-.shell {
+/* Raumflächen: erst neutral, beim Sichtbarwerden in ihren Status (Reveal) */
+.floor {
+  fill: #f6f7f9;
+  transition: fill var(--motion-reveal) var(--ease-out);
+}
+.shown .done { fill: #e5f2ea; }
+.shown .progress { fill: #fcefdb; }
+.shown .issue { fill: #fbe5e5; }
+.shown .open { fill: #f1f3f6; }
+
+/* Möbel: hell und fein, damit der Status lesbar bleibt */
+.furn rect,
+.furn circle {
   fill: #fff;
-  stroke: var(--tks-navy);
-  stroke-width: 3;
+  stroke: #b9c3d0;
+  stroke-width: 1.5;
+}
+.furn .furnInner {
+  fill: #e9edf2;
+}
+.furnLine {
+  fill: none;
+  stroke: #b9c3d0;
+  stroke-width: 2;
 }
 
-/* Räume: erst neutral, beim Sichtbarwerden in ihren Status (Reveal) */
-.room rect {
-  fill: #f3f5f8;
-  stroke: #d9dee5;
-  stroke-width: 2;
-  transition: fill var(--motion-reveal) var(--ease-out), stroke var(--motion-reveal) var(--ease-out);
+/* Wände */
+.wall {
+  fill: none;
+  stroke: var(--tks-navy);
+  stroke-width: 5;
+  stroke-linecap: square;
 }
-.room > text,
-.room > g {
+.outer {
+  fill: none;
+  stroke: var(--tks-navy);
+  stroke-width: 9;
+}
+.swing {
+  fill: none;
+  stroke: #8a95a5;
+  stroke-width: 1.3;
+  stroke-dasharray: 3 3;
+}
+.window rect {
+  fill: #fff;
+}
+.window path {
+  stroke: var(--tks-navy);
+  stroke-width: 1.5;
+}
+
+/* Beschriftung und Symbol blenden nach den Flächen ein */
+.reveal {
   opacity: 0;
-  transition: opacity var(--motion-reveal) var(--ease-out);
+  transition: opacity var(--motion-reveal) var(--ease-out) 0.15s;
 }
-.shown .room > text,
-.shown .room > g {
+.shown .reveal {
   opacity: 1;
 }
-.shown .done rect { fill: #e3f2e9; stroke: #1f7a4d; }
-.shown .progress rect { fill: #fdf0dc; stroke: #b86a00; }
-.shown .issue rect { fill: #fbe4e4; stroke: #b3383c; }
-.shown .open rect { fill: #eef1f5; stroke: #8a95a5; }
 
 .label {
   font-size: 14px;
   font-weight: 600;
   fill: var(--tks-navy);
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.labelMuted {
+  font-size: 12px;
+  font-weight: 500;
+  fill: #6b7586;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 /* Status-Symbole */
@@ -74,9 +119,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .room rect,
-  .room > text,
-  .room > g {
+  .floor,
+  .reveal {
     transition: none;
   }
 }
