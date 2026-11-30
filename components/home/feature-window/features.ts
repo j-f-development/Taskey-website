@@ -51,7 +51,7 @@ export const FEATURES: Feature[] = [
     title: "Einchecken. Mit einem Tap",
     points: [
       ["NFC-Tag pro Raum", "Check-in und Check-out ohne Papier und ohne Nachtragen."],
-      ["Live-Übersicht", "Sieh sofort, wer im Einsatz ist und seit wann."],
+      ["Live-Übersicht", "Sehen Sie sofort, wer im Einsatz ist und seit wann."],
       ["Stempelprotokoll", "Jede Buchung mit Objekt, Raum, Dauer und Kosten."],
       ["Fälschungssicher", "Gestempelt wird nur dort, wo der Tag hängt."],
     ],
@@ -63,7 +63,7 @@ export const FEATURES: Feature[] = [
     video: { kind: "iframe", src: "/videos/funktionen/2-taskey-personalplanung.html?bg=none" },
     aspect: "16 / 10",
     teaser:
-      "Die richtige Besetzung für jedes Objekt. Ausfälle siehst du sofort und planst per Drag-and-Drop um.",
+      "Die richtige Besetzung für jedes Objekt. Ausfälle sehen Sie sofort und planen per Drag-and-Drop um.",
     title: "Gemeinsam gut geplant",
     points: [
       ["Wochen-, Tages- und Monatsansicht", "Alle Mitarbeiter und Objekte auf einen Blick."],
@@ -95,7 +95,7 @@ export const FEATURES: Feature[] = [
     // Als MP4 statt als 10-MB-HTML-Seite eingebunden (gleicher Inhalt, 6,4 s Schleife, 1,15-fach)
     video: { kind: "mp4", src: "/videos/funktionen/5-taskey-share.mp4" },
     aspect: "16 / 9",
-    teaser: "Dein Kunde sieht live, was in seinem Objekt passiert. Gute Arbeit darf sichtbar sein.",
+    teaser: "Ihr Kunde sieht live, was in seinem Objekt passiert. Gute Arbeit darf sichtbar sein.",
     title: "Gute Arbeit darf sichtbar sein",
     points: [
       ["Eigener Kundenzugang", "Login mit E-Mail und Passwort, pro Objekt."],

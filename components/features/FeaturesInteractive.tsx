@@ -11,7 +11,7 @@ import fd from "./FeaturesDemo.module.css";
 /** Auto-Wechsel der Tabs: so lange bleibt jeder Tab offen, in Sekunden. Ein eigener Klick beendet den Auto-Wechsel. */
 const TAB_SECONDS = 8;
 
-type ModuleKey =
+export type ModuleKey =
   | "zeiterfassung"
   | "einsatzplanung"
   | "nachweise"
@@ -355,6 +355,18 @@ function DemoFrame({ moduleKey }: { moduleKey: ModuleKey }) {
         )}
       </div>
 
+      <FeatureDemoBody moduleKey={moduleKey} />
+    </div>
+  );
+}
+
+/**
+ * Inhalt eines Dashboard-Fensters (ohne Fensterleiste), feste Höhe.
+ * Wird auch vom neuen Rahmen der Features-Seite benutzt (components/site/features).
+ */
+export function FeatureDemoBody({ moduleKey }: { moduleKey: ModuleKey }) {
+  const shot: FeatureScreenshot = FEATURE_SCREENSHOTS[moduleKey];
+  return (
       <div className={fd.body}>
         {shot.src ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -378,7 +390,6 @@ function DemoFrame({ moduleKey }: { moduleKey: ModuleKey }) {
           </>
         )}
       </div>
-    </div>
   );
 }
 
@@ -508,7 +519,7 @@ function DemoZeiterfassung() {
               {r.obj} <small>· {r.room}</small>
             </span>
             <span className={fd.hideSm} style={{ color: C.mut }}>
-              14.11.2026 · {r.start}–
+              14.11.2026 · ab {r.start}
             </span>
             <b className={fd.r}>{r.dur}</b>
             <span>
@@ -767,7 +778,7 @@ function DemoLiveMargen() {
       <SubTabs items={FINANZ_TABS} active="Übersicht" />
       <PageHead
         title="Finanzen mit Überblick."
-        sub="Zahlen, die dir zeigen, wo dein Unternehmen steht."
+        sub="Zahlen, die Ihnen zeigen, wo Ihr Unternehmen steht."
         meta="21 Arbeitstage · 0 Feiertage · Saarland"
         actions={[{ label: "November 2026" }]}
       />
@@ -931,9 +942,9 @@ function DemoMobile() {
             </div>
           </div>
           <div style={{ textAlign: "center", fontSize: "0.72rem", color: C.mut, padding: "0 1rem 1rem", lineHeight: 1.4 }}>
-            Halte dein Handy
+            Handy an den
             <br />
-            an den NFC-Tag
+            NFC-Tag halten
           </div>
           <div className={fd.tabbar}>
             {nav.map((n) => (

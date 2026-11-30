@@ -1,0 +1,254 @@
+/* Abonnements (/pricing): Tarifkarten, Umschalter, Enterprise. Werte nach referenz/Abonnements.dc.html */
+
+.plans {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px 40px;
+}
+
+/* ---------- Umschalter ---------- */
+.toggleWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.toggle {
+  background: var(--tks-soft);
+  border-radius: 999px;
+  padding: 5px;
+  display: flex;
+  gap: 4px;
+  max-width: 100%;
+}
+.toggleBtn {
+  position: relative;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font: 500 14px var(--tks-font-text);
+  color: var(--tks-muted);
+  white-space: nowrap;
+  transition: color var(--motion-press) var(--tks-ease), transform var(--motion-press) var(--tks-ease);
+}
+.toggleBtn:hover {
+  color: var(--tks-navy);
+}
+.toggleBtn[data-active] {
+  color: #fff;
+}
+.toggleBtn:active {
+  transform: scale(0.97);
+}
+.toggleBtn:focus-visible {
+  outline: 2px solid var(--tks-blue);
+  outline-offset: 2px;
+}
+.toggleMarker {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--tks-navy);
+}
+.toggleLabel {
+  position: relative;
+}
+.hintSlot {
+  text-align: center;
+}
+.hint {
+  display: block;
+  padding-top: 10px;
+  font-size: 14px;
+  color: var(--tks-muted);
+}
+
+/* ---------- Karten ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--tks-soft);
+  color: var(--tks-navy);
+  border-radius: 32px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  --plan-accent: var(--tks-blue);
+  --plan-muted: var(--tks-muted);
+}
+.cardDark {
+  background: var(--tks-navy);
+  color: #fff;
+  --plan-accent: #7fb2f0;
+  --plan-muted: #b8c4d6;
+}
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.planName {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--plan-accent, var(--tks-blue));
+}
+.badge {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  background: rgba(127, 178, 240, 0.18);
+  color: #bfd6f5;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.price {
+  font-family: var(--tks-font-display);
+  font-weight: 800;
+  font-size: 60px;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.priceSuffix {
+  color: var(--plan-muted);
+}
+.annual {
+  display: block;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--plan-muted);
+}
+.save {
+  color: var(--plan-accent);
+}
+.tagline {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--plan-muted);
+}
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+.features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.check {
+  flex: none;
+  margin-top: 2px;
+  color: var(--plan-accent);
+}
+.cta {
+  width: 100%;
+}
+
+/* ---------- Enterprise ---------- */
+.enterprise {
+  margin-top: 16px;
+  border-radius: 32px;
+  background-color: var(--tks-soft);
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: space-between;
+  align-items: center;
+}
+.enterpriseText {
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.enterpriseTitle {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.enterpriseCopy {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--tks-muted);
+}
+.chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 420px;
+}
+.chip {
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+
+/* ---------- FAQ-Kopf ---------- */
+.faqHead {
+  text-align: center;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .plans {
+    padding: 56px 4px 24px;
+  }
+  .card {
+    padding: 28px;
+    border-radius: 28px;
+  }
+  .price {
+    font-size: 52px;
+  }
+  .enterprise {
+    padding: 28px;
+    gap: 24px;
+    border-radius: 28px;
+  }
+  .enterpriseTitle {
+    font-size: 28px;
+  }
+  .toggleBtn {
+    padding: 10px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggleBtn:active {
+    transform: none;
+  }
+}
+
+/* Seitencontainer: hält den oberen Außenabstand des Abschlusses (tks-closing) innerhalb der weißen Fläche,
+   sonst kollabiert er durch .tks-page nach außen und der graue Body-Hintergrund wird sichtbar. */
+.root {
+  display: flow-root;
+  background: #fff;
+}

@@ -220,7 +220,8 @@ type Box = { left: number; top: number; width: number; height: number; radius: n
 type Scene = { key: number; id: string; origin: Origin; src: Box; phase: "from" | "open" | "closing" };
 type ExitKind = "fade" | "instant";
 
-export default function FeatureWindow() {
+/** framed: Rahmung im neuen Stil (Fenster auf grauer Fläche, ohne Lichtschein und Schatten, Radius 22 px). */
+export default function FeatureWindow({ framed = false }: { framed?: boolean } = {}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   /** Live-Karten erscheinen erst, wenn der Abschnitt ins Bild kommt (einmalig, nacheinander). */
@@ -698,7 +699,7 @@ export default function FeatureWindow() {
   }, [current, liveIdx, liveHasCard, liveDwellMs, feed.length]);
 
   return (
-    <div ref={stageRef} className={`${s.stage} ${geist.variable}`}>
+    <div ref={stageRef} className={`${s.stage} ${framed ? s.framed : ""} ${geist.variable}`}>
       <div className={s.glow} aria-hidden="true" />
     <div ref={rootRef} className={s.fx}>
       {/* ---------- Seitenleiste ---------- */}
@@ -782,8 +783,8 @@ export default function FeatureWindow() {
             <DotTitle text="Unsere zentralen Funktionen" />
           </h3>
           <p className={s.lead}>
-            Zeiterfassung, Personalplanung, Finanzplanung und Taskey Share: vier Funktionen, ein Dashboard. Wähle
-            links einen Ordner oder klick auf eine Karte, um die Funktion in Aktion zu sehen. Das ist nur ein grober
+            Zeiterfassung, Personalplanung, Finanzplanung und Taskey Share: vier Funktionen, ein Dashboard. Wählen
+            Sie links einen Ordner oder klicken Sie auf eine Karte, um die Funktion in Aktion zu sehen. Das ist nur ein grober
             Überblick: Taskey kann noch deutlich mehr.
           </p>
           <div className={s.cards}>

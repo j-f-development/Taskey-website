@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import "./site.css";
 import { WebVitals } from "./web-vitals";
 import { GlobalStructuredData } from "@/components/StructuredData";
 import AnalyticsScript from "@/components/AnalyticsScript";
+
+/** Fließtext und UI im neuen Stil (Redesign): Inter 400/500/600. */
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.taskeyapp.com"),
@@ -90,7 +95,7 @@ export default async function RootLayout({
   const locale = h.get("x-locale") ?? "de";
 
   return (
-    <html lang={locale}>
+    <html lang={locale} className={inter.variable}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FeaturesClient from "./features-client-apple";
+import FeaturesPageContent from "@/components/site/features/FeaturesPage";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { buildMetadata, pickLocale, canonical, type PageCopy } from "@/lib/i18n-metadata";
 
@@ -97,7 +97,7 @@ export default async function FeaturesPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(featuresFaqSchema) }}
       />
-      <FeaturesClient />
+      <FeaturesPageContent />
     </>
   );
 }

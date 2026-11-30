@@ -33,12 +33,13 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  overflow-x: hidden;
+  /* clip statt hidden: schneidet seitlich ab, ohne einen Scroll-Container zu bilden (sonst greift position: sticky nicht) */
+  overflow-x: clip;
 }
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 @keyframes fadeIn {

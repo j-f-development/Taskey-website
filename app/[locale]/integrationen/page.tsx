@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   buildMetadata,
   pickLocale,
@@ -12,20 +11,14 @@ import {
   organizationSchema,
   webPageSchema,
 } from "@/lib/landing/schema";
-import {
-  INTEGRATIONS,
-  STATUS_LABEL_DE,
-  DIRECTION_LABEL_DE,
-} from "@/lib/landing/integrationStatus";
-import {
-  ShareSection,
-  ShareHeadline,
-  ShareEyebrow,
-  ShareLede,
-  ShareButton,
-  ShareStatementBand,
-} from "@/components/share/kit";
-import { BrandDot } from "@/components/BrandDot";
+import { CONTACT } from "@/lib/contact";
+import PageHero from "@/components/site/PageHero";
+import PageClosing from "@/components/site/PageClosing";
+import Pill, { DEMO_PATH } from "@/components/site/Pill";
+import Dotted from "@/components/site/Dotted";
+import IntegrationRegister from "@/components/site/integrationen/IntegrationRegister";
+import SolutionCards from "@/components/site/integrationen/SolutionCards";
+import s from "@/components/site/integrationen/integrationen.module.css";
 
 const PATH = "/integrationen";
 
@@ -73,16 +66,6 @@ export async function generateMetadata({
   });
 }
 
-const CATEGORY_DE: Record<string, string> = {
-  erp: "ERP",
-  hcm: "HR / HCM",
-  payroll: "Payroll",
-  identity: "Identity",
-  bi: "BI",
-  communication: "Kommunikation",
-  storage: "Datenhaltung",
-};
-
 export default async function IntegrationenIndex({
   params,
 }: {
@@ -93,7 +76,7 @@ export default async function IntegrationenIndex({
   const canonicalUrl = `https://www.taskeyapp.com${lang === "de" ? "" : `/${lang}`}${PATH}`;
 
   return (
-    <>
+    <div className={`tks ${s.root}`}>
       <LandingSchema
         blocks={[
           organizationSchema(),
@@ -110,175 +93,56 @@ export default async function IntegrationenIndex({
         ]}
       />
 
-      {/* Hero */}
-      <section className="ts-scope relative overflow-hidden pt-8 md:pt-16 pb-12 md:pb-20">
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(85% 60% at 85% 0%, rgba(47, 91, 148, 0.08) 0%, transparent 55%), linear-gradient(180deg, #F7F9FC 0%, #ECF0F5 100%)",
-          }}
-        />
-        <div
-          aria-hidden
-          className="absolute inset-x-0 top-0 h-[50vh] -z-10 opacity-30 ts-dot-grid pointer-events-none"
-        />
-        <div className="ts-container">
-          <div className="flex flex-col gap-5 max-w-3xl">
-            <ShareEyebrow>Integrationen</ShareEyebrow>
-            <ShareHeadline level={1} size="xl" maxWidth="20ch">
-              Taskey in Ihrer Systemlandschaft
-            </ShareHeadline>
-            <ShareLede maxWidth="56ch">
-              Klarer Statusausweis je System, keine impliziten Versprechen. Native, API, Export oder auf der Roadmap. Diese Seite ist die zentrale Referenz.
-            </ShareLede>
-            <div className="pt-2 flex flex-col sm:flex-row gap-3">
-              <ShareButton href="#kontakt" variant="primary">
-                Anbindung besprechen
-              </ShareButton>
-              <ShareButton href="/integrationen/datev" variant="ghost">
-                DATEV-Integration ansehen
-              </ShareButton>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Integrationen"
+        title="Taskey in Ihrer Systemlandschaft"
+        titleId="integrationen-hero"
+        text="Klarer Statusausweis je System, keine impliziten Versprechen. Native, API, Export oder auf der Roadmap."
+      >
+        <Pill href={DEMO_PATH} variant="white">
+          Anbindung besprechen
+        </Pill>
+        <Pill href="/integrationen/datev" variant="primary">
+          DATEV-Integration ansehen
+        </Pill>
+      </PageHero>
 
-      {/* Registry */}
-      <ShareSection tone="tinted" size="md" container="wide">
-        <div className="text-center mb-10">
-          <ShareEyebrow>Registry</ShareEyebrow>
-          <div className="mt-3 flex justify-center">
-            <ShareHeadline level={2} size="lg" maxWidth="26ch">
-              Aktuelle Integrationen und ihr Stand
-            </ShareHeadline>
-          </div>
-          <div className="mt-4 mx-auto" style={{ maxWidth: "52ch" }}>
-            <ShareLede>
+      <div className="tks-page">
+        <section className="tks-section" aria-labelledby="integrationen-register">
+          <div className="tks-section-head">
+            <h2 id="integrationen-register" className="tks-display tks-h2">
+              <Dotted>Aktuelle Integrationen und ihr Stand</Dotted>
+            </h2>
+            <p className="tks-lede" style={{ maxWidth: 620 }}>
               Jede Zeile liest aus einem zentralen Register. Widersprüchliche Aussagen entstehen so an keiner Stelle.
-            </ShareLede>
+            </p>
           </div>
-        </div>
+          <IntegrationRegister />
+        </section>
+      </div>
 
-        <div
-          className="overflow-hidden"
-          style={{
-            border: "1px solid var(--ts-line)",
-            borderRadius: "var(--ts-r-panel)",
-            background: "var(--ts-canvas-elev)",
-          }}
-        >
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse">
-              <thead>
-                <tr style={{ background: "var(--ts-canvas-tinted)" }}>
-                  <Th>System</Th>
-                  <Th>Kategorie</Th>
-                  <Th>Status</Th>
-                  <Th>Richtung</Th>
-                  <Th>Zuletzt geprüft</Th>
-                </tr>
-              </thead>
-              <tbody>
-                {INTEGRATIONS.map((r) => (
-                  <tr key={r.slug} style={{ borderTop: "1px solid var(--ts-line)" }}>
-                    <Td strong>
-                      {r.slug === "datev" ? (
-                        <Link
-                          href="/integrationen/datev"
-                          style={{ color: "var(--ts-ink)" }}
-                          className="hover:text-[color:var(--brand-signal-blue)] transition-colors"
-                        >
-                          {r.name}
-                        </Link>
-                      ) : (
-                        r.name
-                      )}
-                    </Td>
-                    <Td>{CATEGORY_DE[r.category]}</Td>
-                    <Td>{STATUS_LABEL_DE[r.status]}</Td>
-                    <Td>{DIRECTION_LABEL_DE[r.direction]}</Td>
-                    <Td mono>{r.lastReviewed}</Td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      <div className="tks-page">
+        <section className="tks-section" aria-labelledby="integrationen-loesungen">
+          <div className="tks-section-head">
+            <h2 id="integrationen-loesungen" className="tks-display tks-h2">
+              <Dotted>Lösungen rund um Integrationen</Dotted>
+            </h2>
           </div>
-        </div>
-      </ShareSection>
+          <SolutionCards />
+        </section>
+      </div>
 
-      {/* Related solutions */}
-      <ShareSection tone="canvas" size="md" container="wide">
-        <div className="mb-8">
-          <ShareHeadline level={2} size="md" maxWidth="26ch">
-            Lösungen rund um Integrationen
-          </ShareHeadline>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            { eyebrow: "Integration", title: "DATEV-Anbindung", copy: "Standardisierter Lohn- und Buchungsexport.", href: "/integrationen/datev" },
-            { eyebrow: "Prozess", title: "Lohnvorbereitung", copy: "Vom Einsatz bis zur Lohnabrechnung in einer Spur.", href: "/loesungen/lohnvorbereitung-gebaeudereinigung" },
-            { eyebrow: "Enterprise", title: "Mehrere Niederlassungen", copy: "Mandantenstruktur, Rollen und Reports pro Standort.", href: "/loesungen/gebaeudereinigung-mehrere-niederlassungen" },
-            { eyebrow: "Übersicht", title: "Alle Lösungen", copy: "Branchen-Lösungen von Unterhaltsreinigung bis FM.", href: "/loesungen" },
-          ].map((it) => (
-            <Link key={it.href} href={it.href} className="ts-card ts-card-hover p-6 flex flex-col gap-3 h-full group" style={{ textDecoration: "none" }}>
-              <ShareEyebrow>{it.eyebrow}</ShareEyebrow>
-              <h3 className="ts-headline" style={{ fontSize: "1.1rem", color: "var(--ts-ink)" }}>
-                {it.title}
-                <BrandDot />
-              </h3>
-              <p className="text-[0.92rem] leading-[1.55]" style={{ color: "var(--ts-ink-muted)" }}>
-                {it.copy}
-              </p>
-              <span className="mt-auto pt-2 text-[0.82rem] font-medium" style={{ color: "var(--brand-signal-blue)" }}>
-                Mehr →
-              </span>
-            </Link>
-          ))}
-        </div>
-      </ShareSection>
-
-      {/* Contact CTA */}
-      <ShareStatementBand
-        eyebrow="Kontakt · Integrationen"
-        title="Integrationen konkret besprechen"
-        body="Für ein präzises Gespräch reichen Zielsystem, Datenrichtung und Freigabeanforderung."
-        primaryHref="/erstgespraech"
-        primaryLabel="Beratung anfragen"
-        secondaryHref="mailto:info@taskeyapp.com"
-        secondaryLabel="info@taskeyapp.com"
-      />
-    </>
-  );
-}
-
-function Th({ children }: { children: React.ReactNode }) {
-  return (
-    <th
-      className="text-left px-5 py-3.5 text-[0.7rem] font-semibold uppercase"
-      style={{ color: "var(--ts-ink-muted)", letterSpacing: "0.14em" }}
-    >
-      {children}
-    </th>
-  );
-}
-
-function Td({
-  children,
-  strong,
-  mono,
-}: {
-  children: React.ReactNode;
-  strong?: boolean;
-  mono?: boolean;
-}) {
-  return (
-    <td
-      className={`px-5 py-3.5 align-top text-[0.9rem] ${strong ? "font-medium" : ""} ${mono ? "font-mono text-[0.78rem]" : ""}`}
-      style={{ color: strong ? "var(--ts-ink)" : "var(--ts-ink-soft)" }}
-    >
-      {children}
-    </td>
+      <PageClosing
+        title="Integrationen konkret besprechen."
+        text="Für ein präzises Gespräch reichen Zielsystem, Datenrichtung und Freigabeanforderung."
+      >
+        <Pill href={DEMO_PATH} variant="white">
+          Beratung anfragen
+        </Pill>
+        <Pill href={`mailto:${CONTACT.email}`} variant="primary">
+          {CONTACT.email}
+        </Pill>
+      </PageClosing>
+    </div>
   );
 }

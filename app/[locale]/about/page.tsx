@@ -1,4 +1,4 @@
-import AboutClient from "./about-client-apple";
+import AboutContent from "@/components/site/about/AboutContent";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { pickLocale, canonical } from "@/lib/i18n-metadata";
 
@@ -96,7 +96,7 @@ export default async function AboutPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderFynn) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderJulian) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(founderYukio) }} />
-      <AboutClient />
+      <AboutContent />
     </>
   );
 }

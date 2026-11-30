@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import HomeShellShare from "@/components/home/share/HomeShellShare";
+import HomePage from "@/components/site/home/HomePage";
 import { buildMetadata, pickLocale, type PageCopy } from "@/lib/i18n-metadata";
 
 const HOME_COPY: PageCopy = {
@@ -33,6 +33,6 @@ export async function generateMetadata({
   });
 }
 
-export default async function HomePage() {
-  return <HomeShellShare />;
+export default async function Home() {
+  return <HomePage />;
 }

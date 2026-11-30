@@ -577,6 +577,19 @@
   filter: blur(80px);
   pointer-events: none;
 }
+/* Rahmung im neuen Stil (Redesign): Fenster weiß, Rahmen #D9DEE5, Radius 22 px, kein Lichtschein */
+.framed {
+  max-width: none;
+}
+.framed .glow {
+  display: none;
+}
+.framed .fx {
+  max-width: none;
+  border-radius: 22px;
+  box-shadow: none;
+}
+
 /* Live-Benachrichtigung: unten rechts am Video, ragt 32 px rechts und 24 px unten darüber hinaus */
 .videoWrap {
   position: relative;

@@ -1,5 +1,5 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
 import CookieConsent from "@/components/CookieConsent";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { notFound } from "next/navigation";
@@ -26,9 +26,9 @@ export default async function LocaleLayout({
 
   return (
     <LanguageProvider initialLanguage={locale as SupportedLocale}>
-      <Header />
-      <main style={{ paddingTop: 80 }}>{children}</main>
-      <Footer />
+      <SiteHeader />
+      <main>{children}</main>
+      <SiteFooter />
       <CookieConsent />
     </LanguageProvider>
   );

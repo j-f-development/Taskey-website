@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
-import { FaqAccordion } from "@/components/FaqAccordion";
-import PricingClient from "./pricing-client-apple";
+import PageHero from "@/components/site/PageHero";
+import InEveryPlan from "@/components/site/InEveryPlan";
+import Faq from "@/components/site/Faq";
+import Dotted from "@/components/site/Dotted";
+import PricingClosing from "@/components/site/pricing/PricingClosing";
+import PricingPlans from "@/components/site/pricing/PricingPlans";
+import s from "@/components/site/pricing/pricing.module.css";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import { buildMetadata, pickLocale, canonical, type PageCopy } from "@/lib/i18n-metadata";
 
@@ -91,21 +96,21 @@ const enterpriseProduct = {
 
 const FAQ_BY_LOCALE: Record<Locale, { q: string; a: string }[]> = {
   de: [
-    { q: "Kann ich das Paket wechseln?", a: "Ja, Sie können jederzeit zwischen Beginner, Pro und Business upgraden oder downgraden – wirksam zum nächsten Monat." },
+    { q: "Kann ich das Paket wechseln?", a: "Ja, Sie können jederzeit zwischen Beginner, Pro und Business upgraden oder downgraden, wirksam zum nächsten Monat." },
     { q: "Gibt es etwas Größeres als Business?", a: "Ja. Für größere Reinigungsunternehmen und Verkehrsbetriebe bieten wir Enterprise mit SSO, API- und PMS-Anbindungen, individueller SLA und priorisiertem Support. Sprechen Sie uns an, wir konfigurieren Enterprise passend zu Ihrer Objektstruktur." },
-    { q: "Gibt es bei euch Lohnabrechnung?", a: "Ja. Lohnabrechnung ist ab Pro in allen Paketen enthalten (nicht in Beginner). Zeiterfassung, Einsatzdaten und Lohnlauf laufen damit in einem System, ohne Umweg über eine externe Lohnsoftware." },
+    { q: "Gibt es bei Ihnen Lohnabrechnung?", a: "Ja. Lohnabrechnung ist ab Pro in allen Paketen enthalten (nicht in Beginner). Zeiterfassung, Einsatzdaten und Lohnlauf laufen damit in einem System, ohne Umweg über eine externe Lohnsoftware." },
     { q: "Sind Updates und neue Funktionen inklusive?", a: "Ja. Alle Updates, Sicherheitsfixes und neuen Funktionen sind in jedem Tarif kostenlos enthalten und werden automatisch eingespielt." },
     { q: "Ist die Anzahl der Mitarbeitenden begrenzt?", a: "Nein. In jedem Tarif sind unbegrenzt viele Mitarbeitende enthalten." },
   ],
   en: [
-    { q: "Can I switch plans?", a: "Yes, you can upgrade or downgrade between Beginner, Pro and Business at any time – effective the next month." },
+    { q: "Can I switch plans?", a: "Yes, you can upgrade or downgrade between Beginner, Pro and Business at any time, effective the next month." },
     { q: "Is there anything bigger than Business?", a: "Yes. For larger cleaning companies and transit operators we offer Enterprise with SSO, API and PMS integrations, an individual SLA and priority support. Get in touch and we will configure Enterprise to fit your site structure." },
     { q: "Do you handle payroll?", a: "Yes. Payroll is included from Pro upwards in every plan (not in Beginner). Time tracking, scheduling and payroll run in one system, with no detour via an external payroll tool." },
     { q: "Are updates and new features included?", a: "Yes. All updates, security fixes and new features are included in every plan at no extra cost and are rolled out automatically." },
     { q: "Is the number of employees limited?", a: "No. Every plan includes unlimited employees." },
   ],
   fr: [
-    { q: "Puis-je changer de forfait ?", a: "Oui, vous pouvez passer entre Beginner, Pro et Business à tout moment – avec effet le mois suivant." },
+    { q: "Puis-je changer de forfait ?", a: "Oui, vous pouvez passer entre Beginner, Pro et Business à tout moment, avec effet le mois suivant." },
     { q: "Existe-t-il une offre supérieure à Business ?", a: "Oui. Pour les grandes entreprises de nettoyage et les exploitants de transport, nous proposons Enterprise avec SSO, intégrations API et PMS, un SLA individuel et un support prioritaire. Contactez-nous, nous configurons Enterprise selon votre structure de sites." },
     { q: "Gérez-vous la paie ?", a: "Oui. La gestion de la paie est incluse à partir de Pro dans toutes les offres (pas dans Beginner). Pointage, planification et paie sont ainsi gérés dans un seul système, sans détour par un logiciel de paie externe." },
     { q: "Les mises à jour et nouvelles fonctionnalités sont-elles incluses ?", a: "Oui. Toutes les mises à jour, correctifs de sécurité et nouvelles fonctionnalités sont inclus gratuitement dans chaque forfait et déployés automatiquement." },
@@ -113,10 +118,11 @@ const FAQ_BY_LOCALE: Record<Locale, { q: string; a: string }[]> = {
   ],
 };
 
-const FAQ_SECTION_LABELS: Record<Locale, { kicker: string; title: string }> = {
-  de: { kicker: "Häufige Fragen zu den Abonnements", title: "Was Sie zu den Abonnements wissen sollten" },
-  en: { kicker: "Frequently asked questions about pricing", title: "What you should know about the plans." },
-  fr: { kicker: "Questions fréquentes sur les tarifs", title: "Ce qu'il faut savoir sur les forfaits." },
+/** Überschrift der FAQ (ohne Punkt, der quadratische Punkt wird angehängt). */
+const FAQ_TITLE: Record<Locale, string> = {
+  de: "Häufige Fragen",
+  en: "Frequently asked questions",
+  fr: "Questions fréquentes",
 };
 
 const CRUMB_LABELS: Record<Locale, { home: string; pricing: string }> = {
@@ -133,7 +139,7 @@ export default async function PricingPage({
   const { locale } = await params;
   const loc = pickLocale(locale);
   const faqItems = FAQ_BY_LOCALE[loc];
-  const labels = FAQ_SECTION_LABELS[loc];
+  const faqTitle = FAQ_TITLE[loc];
   const crumbs = CRUMB_LABELS[loc];
 
   const pricingFaqSchema = {
@@ -142,7 +148,7 @@ export default async function PricingPage({
     "inLanguage": loc === "de" ? "de-DE" : loc === "en" ? "en-US" : "fr-FR",
     "speakable": {
       "@type": "SpeakableSpecification",
-      "cssSelector": ["h1", "h2", ".faq-question", ".faq-answer"],
+      "cssSelector": ["h1", "h2", ".tks-faq-q", ".tks-faq-a"],
     },
     "mainEntity": faqItems.map((item) => ({
       "@type": "Question",
@@ -162,32 +168,31 @@ export default async function PricingPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(businessProduct) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(enterpriseProduct) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingFaqSchema) }} />
-      <PricingClient />
-      <PricingFaqSection items={faqItems} kicker={labels.kicker} title={labels.title} />
-    </>
-  );
-}
-
-function PricingFaqSection({
-  items,
-  kicker,
-  title,
-}: {
-  items: { q: string; a: string }[];
-  kicker: string;
-  title: string;
-}) {
-  return (
-    <section className="apl-surface-soft apl-section-sm apl-hairline-top">
-      <div className="apl-container">
-        <p className="apl-eyebrow mb-2">{kicker}</p>
-        <h2 className="apl-display apl-display-lg max-w-[22ch]">{title}</h2>
-        <div className="mt-8 flex flex-col divide-y divide-[color:var(--apl-hairline-soft)]">
-          <FaqAccordion
-            items={items.map((faq) => ({ q: faq.q, a: faq.a }))}
-          />
+      <div className={`tks ${s.root}`}>
+        <PageHero
+          eyebrow="Abonnements"
+          title="Transparent. Pro Betrieb. Nicht pro Nutzer"
+          text="Ein fester Monatspreis. Unbegrenzt viele Mitarbeitende. Alle Updates inklusive."
+          titleId="pricing-hero-title"
+        />
+        <div className="tks-page">
+          <PricingPlans />
         </div>
+        <div className="tks-page">
+          <InEveryPlan />
+        </div>
+        <div className="tks-page">
+          <section className="tks-section" aria-labelledby="pricing-faq-title">
+            <div className={`tks-section-head ${s.faqHead}`}>
+              <h2 id="pricing-faq-title" className="tks-display tks-h2">
+                <Dotted>{faqTitle}</Dotted>
+              </h2>
+            </div>
+            <Faq items={faqItems} />
+          </section>
+        </div>
+        <PricingClosing />
       </div>
-    </section>
+    </>
   );
 }
