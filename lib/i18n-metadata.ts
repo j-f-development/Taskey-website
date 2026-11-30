@@ -51,6 +51,11 @@ type Copy = {
 
 export type PageCopy = Record<Locale, Copy>;
 
+/** Entfernt ein abschließendes „| Taskey“ (auch „– Taskey“, „· Taskey“), weil das Titel-Template es anhängt. */
+export function stripBrand(title: string): string {
+  return title.replace(/\s*[|–·-]\s*Taskey\s*$/, "");
+}
+
 export function buildMetadata({
   copyByLocale,
   locale,
@@ -73,7 +78,8 @@ export function buildMetadata({
   const ogLocale = locale === "de" ? "de_DE" : locale === "en" ? "en_US" : "fr_FR";
 
   const meta: Metadata = {
-    title: copy.title,
+    // Das Layout hängt „| Taskey“ per Template an. Steht es schon im Titel, nicht doppeln.
+    title: stripBrand(copy.title),
     description: copy.description,
     alternates: deOnly ? alternatesDeOnly(path) : alternates(path),
     openGraph: {

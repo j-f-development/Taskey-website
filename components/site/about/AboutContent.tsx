@@ -7,26 +7,21 @@ import s from "./about2026.module.css";
 
 type Founder = {
   name: string;
-  /** Rolle wie in den Strukturdaten (app/[locale]/about/page.tsx) */
-  role: Record<Locale, string>;
   photo: { src: string; position: string; zoom?: number };
 };
 
 const FOUNDERS: Founder[] = [
   {
     name: "Fynn-Luca Schulz",
-    role: { de: "CEO", en: "CEO", fr: "CEO" },
     // Foto ist bereits rund freigestellt: leicht vergrößert, damit der graue Rand verschwindet
     photo: { src: "/ACCD988C-E7FD-4CAE-9A87-E4452122FD80_1_201_a.jpeg", position: "50% 45%", zoom: 1.08 },
   },
   {
     name: "Julian Stosse",
-    role: { de: "CTO", en: "CTO", fr: "CTO" },
     photo: { src: "/team-julian.png", position: "50% 52%" },
   },
   {
     name: "Yukio Sato",
-    role: { de: "Finanzen & Akquise", en: "Finance & sales", fr: "Finances & prospection" },
     photo: { src: "/team-yukio.jpg", position: "50% 40%" },
   },
 ];
@@ -166,7 +161,6 @@ export default function AboutContent({ locale = "de" }: { locale?: Locale }) {
               </div>
               <span className={s.kicker}>{c.founders.kicker}</span>
               <h3>{f.name}</h3>
-              <span className={s.role}>{f.role[locale]}</span>
             </li>
           ))}
         </ul>

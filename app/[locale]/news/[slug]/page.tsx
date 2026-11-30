@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Image from "next/image";
 import { posts, getCategoryLabel, type PostCategory, type Locale } from "../posts";
 import { getLocalizedPost, isBodyFallback } from "../i18n";
-import { pickLocale, alternates } from "@/lib/i18n-metadata";
+import { pickLocale, alternates, stripBrand } from "@/lib/i18n-metadata";
 import Button from "@/components/ui/Button";
 
 export const dynamicParams = false;
@@ -23,7 +23,7 @@ export async function generateMetadata(
   const l = getLocalizedPost(post, loc);
   const ogLocale = loc === "de" ? "de_DE" : loc === "en" ? "en_US" : "fr_FR";
   return {
-    title: l.metaTitle ?? l.title,
+    title: stripBrand(l.metaTitle ?? l.title),
     description: l.metaDescription ?? l.summary,
     alternates: alternates(`/news/${slug}`),
     openGraph: {
