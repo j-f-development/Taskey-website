@@ -29,7 +29,7 @@ const sizeMin: Record<Size, string> = {
 };
 
 function isCtaObject(x: unknown): x is { label: string; href: string } {
-  return !!x && typeof x === "object" && "href" in (x as any) && "label" in (x as any);
+  return !!x && typeof x === "object" && "href" in x && "label" in x;
 }
 
 export function AppleTile({

@@ -3,6 +3,9 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Self-contained build for Docker (.next/standalone has its own minimal server).
   output: 'standalone',
+  // Metadaten (Titel, Beschreibung, Canonical, hreflang) immer direkt im <head> ausliefern,
+  // nicht nachträglich streamen: sicher für alle Crawler, AI-Bots und Lighthouse.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ['image/webp'],
     qualities: [80],
@@ -151,6 +154,16 @@ const nextConfig: NextConfig = {
         ['/funktionen', '/features'],
         ['/preise', '/pricing'],
         ['/demo', '/erstgespraech'],
+        // Interne Links aus Ratgeber- und Problem-Seiten zeigten auf nie vorhandene Unterseiten (404)
+        ['/features/leistungsnachweis', '/features#zeiterfassung'],
+        ['/features/nfc-zeiterfassung', '/features#zeiterfassung'],
+        ['/features/einsatzplanung', '/features#personalplanung'],
+        ['/features/live-margen', '/features#finanzen'],
+        ['/features/kalkulation', '/features#finanzen'],
+        ['/features/rechnungsprogramm', '/features#finanzen'],
+        ['/features/taskey-share', '/features#taskey-share'],
+        ['/features/datev-export', '/integrationen/datev'],
+        ['/enterprise', '/erstgespraech'],
       ].flatMap(([from, to]) => [
         { source: from, destination: to, statusCode: 301 as const },
         { source: `/:locale(en|fr)${from}`, destination: `/:locale${to}`, statusCode: 301 as const },

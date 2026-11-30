@@ -15,7 +15,9 @@ function Value({ v, c }: { v: Cell; c: PricingCopy["compare"] }) {
   if (v === false)
     return (
       <span className={s.cNo}>
-        <span aria-hidden="true">–</span>
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M3.5 7h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        </svg>
         <span className="tks-sr-only">{c.no}</span>
       </span>
     );

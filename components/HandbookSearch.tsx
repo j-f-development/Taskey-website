@@ -96,8 +96,12 @@ export default function HandbookSearch() {
   const [debounced, setDebounced] = useState("");
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const inputRef = useRef<HTMLInputElement | null>(null);
+  // Das Handbuch (rund 120 KB) erst laden, wenn jemand die Suche benutzt, nicht beim Seitenaufruf.
+  const [wanted, setWanted] = useState(false);
+  const want = () => setWanted(true);
 
   useEffect(() => {
+    if (!wanted) return;
     let cancelled = false;
     fetch("/handbook.json", { cache: "force-cache" })
       .then((r) => {
@@ -113,7 +117,7 @@ export default function HandbookSearch() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [wanted]);
 
   useEffect(() => {
     const t = setTimeout(() => setDebounced(query), 140);
@@ -220,7 +224,12 @@ export default function HandbookSearch() {
               autoComplete="off"
               spellCheck={false}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onFocus={want}
+              onPointerEnter={want}
+              onChange={(e) => {
+                want();
+                setQuery(e.target.value);
+              }}
               placeholder="z. B. „Wie erstelle ich eine Rechnung?“"
               className="w-full bg-transparent pl-14 pr-14 py-4 md:py-5 text-base md:text-lg text-slate-900 placeholder:text-slate-400 focus:outline-none rounded-2xl"
               aria-label="Handbuch durchsuchen"
@@ -273,6 +282,7 @@ export default function HandbookSearch() {
                   key={s.label}
                   type="button"
                   onClick={() => {
+                    want();
                     setQuery(s.q);
                     inputRef.current?.focus();
                   }}

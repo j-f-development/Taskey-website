@@ -2,9 +2,6 @@
 
 import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from "react";
 import { useRouter, usePathname, useParams } from "next/navigation";
-import de from "./translations/de";
-import en from "./translations/en";
-import fr from "./translations/fr";
 
 export type Language = "de" | "en" | "fr";
 
@@ -30,11 +27,12 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
-type Translations = Record<string, string>;
-
-// All bundles statically imported so server-side rendering picks the right
-// strings on the very first render (no async hydration flash).
-const BUNDLES: Record<Language, Translations> = { de, en, fr };
+/*
+ * Relaunch 2026: Die alten Übersetzungsdateien (./translations/de|en|fr, rund 60 KB
+ * komprimiert) werden nicht mehr auf jeder Seite mitgeladen. Alle aktiven Seiten nutzen
+ * eigene Texte (components/site/i18n). t() wird nur noch von nicht mehr eingebundenen
+ * Altkomponenten aufgerufen und gibt den Schlüssel zurück. Die Dateien bleiben erhalten.
+ */
 
 /**
  * Strip a leading locale segment from a pathname.
@@ -89,15 +87,17 @@ export function LanguageProvider({
     (initialLanguage && SUPPORTED.includes(initialLanguage) ? initialLanguage : DEFAULT_LOCALE);
 
   const [language, setLanguageState] = useState<Language>(seedLanguage);
-  const translations = BUNDLES[language];
 
   // Keep context in sync if the URL locale changes between renders
   // (e.g. user navigates via LanguageSwitcher).
-  useEffect(() => {
+  // Ohne Effect: Zustand während des Renderns angleichen, wenn sich der URL-Parameter ändert.
+  const [prevParamLocale, setPrevParamLocale] = useState(paramLocale);
+  if (paramLocale !== prevParamLocale) {
+    setPrevParamLocale(paramLocale);
     if (paramLocale && SUPPORTED.includes(paramLocale) && paramLocale !== language) {
       setLanguageState(paramLocale);
     }
-  }, [paramLocale, language]);
+  }
 
   // Mirror language to <html lang> on the client side as a defence-in-depth
   // measure (root layout already sets it from x-locale header on SSR).
@@ -139,10 +139,7 @@ export function LanguageProvider({
     [language, pathname, router]
   );
 
-  const t = useCallback(
-    (key: string): string => translations[key] ?? BUNDLES.de[key] ?? key,
-    [translations]
-  );
+  const t = useCallback((key: string): string => key, []);
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>

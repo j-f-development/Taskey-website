@@ -456,6 +456,13 @@ export default function TargetAudiences({
   const { language } = useLanguage();
   const c = CONTENT[language];
   const audiences = c.audiences;
+  // Auto-rotation für Split-Layout (Hooks vor dem frühen Return, damit die Reihenfolge stabil bleibt)
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    if (variant === "compact") return;
+    const id = setInterval(() => setActive((i) => (i + 1) % audiences.length), 4500);
+    return () => clearInterval(id);
+  }, [variant, audiences.length]);
   if (variant === "compact") {
     return (
       <section id="zielgruppen" className="bg-white py-16 sm:py-20 border-y border-slate-100">
@@ -489,12 +496,6 @@ export default function TargetAudiences({
     );
   }
 
-  // Auto-rotation für Split-Layout
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % audiences.length), 4500);
-    return () => clearInterval(id);
-  }, []);
   const current = audiences[active];
 
   return (
