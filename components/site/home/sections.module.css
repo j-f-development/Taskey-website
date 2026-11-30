@@ -1052,3 +1052,95 @@
     border-radius: 32px;
   }
 }
+
+/* ---------- Säulen: dezente Bewegung im Panel (startet bei jedem Wechsel neu) ---------- */
+/* Fair: Linien zeichnen sich, Beschriftungen blenden ein */
+.fairDraw,
+.fairDrawSlow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fairDraw var(--motion-reveal) var(--ease-out) 0.15s forwards;
+}
+.fairDrawSlow {
+  animation-duration: var(--motion-scene);
+  animation-delay: 0.05s;
+}
+@keyframes fairDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.fairFade,
+.fairFadeLate {
+  opacity: 0;
+  animation: softIn var(--motion-reveal) var(--ease-out) 0.5s forwards;
+}
+.fairFadeLate {
+  animation-delay: 0.9s;
+}
+@keyframes softIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sicher: Markierung pulsiert leise, Beschriftung schwebt um wenige Pixel */
+.mapPulse {
+  animation: mapPulse var(--motion-scene) var(--ease-in-out) infinite alternate;
+}
+@keyframes mapPulse {
+  from {
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3);
+  }
+  to {
+    box-shadow: 0 0 0 9px rgba(255, 255, 255, 0.12);
+  }
+}
+.mapFloat {
+  animation: mapFloat var(--motion-scene) var(--ease-in-out) infinite alternate;
+}
+@keyframes mapFloat {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-3px);
+  }
+}
+
+/* Belegbar: Karte gleitet hoch, Haken zeichnet sich, Chips folgen versetzt */
+.proofIn {
+  animation: softIn var(--motion-reveal) var(--ease-out) 0.1s both;
+}
+.proofCheck {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fairDraw var(--motion-reveal) var(--ease-out) 0.45s forwards;
+}
+.chipIn {
+  animation: softIn var(--motion-reveal) var(--ease-out) both;
+  animation-delay: calc(0.55s + var(--k, 0) * 40ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fairDraw,
+  .fairDrawSlow,
+  .proofCheck {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .fairFade,
+  .fairFadeLate,
+  .proofIn,
+  .chipIn,
+  .mapPulse,
+  .mapFloat {
+    animation: none;
+    opacity: 1;
+  }
+}

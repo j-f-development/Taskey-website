@@ -7,6 +7,8 @@
    Serverkomponente, die Punkte werden einmal beim Rendern berechnet.
    ================================================================== */
 
+import s from "./sections.module.css";
+
 const OUTLINE: [number, number][] = [
   [7.0, 53.6], [8.0, 53.55], [8.6, 53.9], [8.9, 54.1], [8.6, 54.5], [8.6, 54.9], [9.4, 54.85], [10.0, 54.7],
   [10.2, 54.4], [10.9, 54.05], [11.5, 54.1], [12.3, 54.3], [13.0, 54.45], [13.4, 54.6], [13.7, 54.3], [14.2, 53.95],
@@ -55,6 +57,7 @@ export default function GermanyMap({
   label,
   ring = "rgba(255,255,255,0.3)",
   className,
+  animate = false,
 }: {
   color?: string;
   /** Ring um die Markierung, muss sich vom Hintergrund abheben */
@@ -63,6 +66,8 @@ export default function GermanyMap({
   /** Text der Markierung, z. B. „Server in Deutschland“; ohne Text keine Beschriftung */
   label?: string;
   className?: string;
+  /** Dezente Bewegung: Markierung pulsiert, Beschriftung schwebt leicht */
+  animate?: boolean;
 }) {
   return (
     <div className={className} style={{ position: "relative", aspectRatio: `${W} / ${H}` }}>
@@ -84,6 +89,7 @@ export default function GermanyMap({
         }}
       >
         <span
+          className={animate ? s.mapPulse : undefined}
           style={{
             width: 20,
             height: 20,
@@ -96,6 +102,7 @@ export default function GermanyMap({
         />
         {label && (
           <span
+            className={animate ? s.mapFloat : undefined}
             style={{
               padding: "5px 10px",
               borderRadius: 999,

@@ -277,7 +277,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </h2>
         <PillarTabs
           copy={c.pillars}
-          map={<GermanyMap color="#fff" opacity={0.92} label={c.pillars.items[0].mapLabel} />}
+          map={<GermanyMap color="#fff" opacity={0.92} label={c.pillars.items[0].mapLabel} animate />}
         />
       </section>
 

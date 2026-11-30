@@ -80,10 +80,12 @@ function Race({ p }: { p: Pillars["items"][1] }) {
 function Proof({ p }: { p: Pillars["items"][2] }) {
   return (
     <div className={s.proofVis}>
-      <div className={s.proofCard}>
+      <div className={`${s.proofCard} ${s.proofIn}`}>
         <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="19" fill="#e3f2e9" stroke="#1f7a4d" strokeWidth="2" />
           <path
+            className={s.proofCheck}
+            pathLength={1}
             d="M12 20.5l5.5 5.5L28.5 15"
             fill="none"
             stroke="#1f7a4d"
@@ -95,8 +97,10 @@ function Proof({ p }: { p: Pillars["items"][2] }) {
         <span>{p.proof}</span>
       </div>
       <ul className={s.chips}>
-        {p.chips?.map((c) => (
-          <li key={c}>{c}</li>
+        {p.chips?.map((c, i) => (
+          <li key={c} className={s.chipIn} style={{ ["--k" as string]: i }}>
+            {c}
+          </li>
         ))}
       </ul>
     </div>
@@ -116,12 +120,14 @@ function Fair({ p }: { p: Pillars["items"][3] }) {
           stroke="#8a95a5"
           strokeWidth="4"
           strokeLinejoin="round"
+          pathLength={1}
+          className={s.fairDrawSlow}
         />
-        <path d="M40 150 H390" fill="none" stroke="#2f5b94" strokeWidth="5" strokeLinecap="round" />
-        <text x="390" y="56" textAnchor="end" className={s.fairLabelMuted}>
+        <path d="M40 150 H390" fill="none" stroke="#2f5b94" strokeWidth="5" strokeLinecap="round" pathLength={1} className={s.fairDraw} />
+        <text x="390" y="56" textAnchor="end" className={`${s.fairLabelMuted} ${s.fairFadeLate}`}>
           {p.perHead}
         </text>
-        <text x="390" y="140" textAnchor="end" className={s.fairLabel}>
+        <text x="390" y="140" textAnchor="end" className={`${s.fairLabel} ${s.fairFade}`}>
           {p.flat}
         </text>
         <text x="390" y="232" textAnchor="end" className={s.fairAxis}>
