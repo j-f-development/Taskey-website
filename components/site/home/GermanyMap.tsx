@@ -51,6 +51,30 @@ function dotPath(step: number, size: number) {
 const DOTS = dotPath(0.17, 0.1);
 const [MX, MY] = project(13.4, 52.52); // Berlin
 
+/* Für die Animation: dieselben Punkte, aufgeteilt in Ringe nach Abstand zu Berlin.
+   Ring 0 liegt an Berlin, der letzte Ring am weitesten weg. So reichen wenige
+   animierte Pfade statt hunderter einzelner Pixel. */
+const BANDS = 14;
+function dotBands(step: number, size: number) {
+  const pts: [number, number, number][] = [];
+  let max = 0;
+  for (let y = step / 2; y < H; y += step) {
+    for (let x = step / 2; x < W; x += step) {
+      if (!inside(x, y)) continue;
+      const d = Math.hypot(x - MX, y - MY);
+      max = Math.max(max, d);
+      pts.push([x, y, d]);
+    }
+  }
+  const out = Array.from({ length: BANDS }, () => "");
+  for (const [x, y, d] of pts) {
+    const b = Math.min(BANDS - 1, Math.floor((d / max) * BANDS));
+    out[b] += `M${(x - size / 2).toFixed(3)} ${(y - size / 2).toFixed(3)}h${size}v${size}h-${size}z`;
+  }
+  return out;
+}
+const DOT_BANDS = dotBands(0.17, 0.1);
+
 export default function GermanyMap({
   color = "#fff",
   opacity = 0.9,
@@ -66,13 +90,32 @@ export default function GermanyMap({
   /** Text der Markierung, z. B. „Server in Deutschland“; ohne Text keine Beschriftung */
   label?: string;
   className?: string;
-  /** Dezente Bewegung: Markierung pulsiert, Beschriftung schwebt leicht */
+  /** Bewegung: Pixel sammeln sich in einer Welle Richtung Berlin, Markierung pulsiert, Beschriftung schwebt */
   animate?: boolean;
 }) {
   return (
     <div className={className} style={{ position: "relative", aspectRatio: `${W} / ${H}` }}>
       <svg viewBox={`0 0 ${W.toFixed(3)} ${H.toFixed(3)}`} width="100%" height="100%" aria-hidden="true" style={{ display: "block" }}>
-        <path d={DOTS} fill={color} fillOpacity={opacity} />
+        {animate ? (
+          <g
+            fill={color}
+            fillOpacity={opacity}
+            style={{ ["--ox" as string]: `${MX.toFixed(3)}px`, ["--oy" as string]: `${MY.toFixed(3)}px` }}
+          >
+            {DOT_BANDS.map((d, b) =>
+              d ? (
+                <path
+                  key={b}
+                  d={d}
+                  className={s.mapBand}
+                  style={{ ["--b" as string]: b, ["--r" as string]: BANDS - 1 - b }}
+                />
+              ) : null,
+            )}
+          </g>
+        ) : (
+          <path d={DOTS} fill={color} fillOpacity={opacity} />
+        )}
       </svg>
       <span
         aria-hidden="true"
