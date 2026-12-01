@@ -15,7 +15,7 @@ Stand: 30.11.2026.
 | Variable | Wofür | Status |
 |---|---|---|
 | `SMTP_PASSWORD` | Gmail-App-Passwort von finolino9@gmail.com. Wird von Rechner-Mail und dem **neuen Erstgespräch-Formular** genutzt. | vermutlich schon gesetzt (Rechner nutzt sie bereits) |
-| `ERSTGESPRAECH_MAIL_TO` | Wer die Erstgespräch-Anfragen bekommt | optional. Ohne Wert geht die Mail an fynnschulzonline@gmail.com |
+| `ERSTGESPRAECH_MAIL_TO` | Wer die Erstgespräch-Anfragen bekommt | **nicht setzen** (oder auf info@taskeyapp.com). Ohne Wert geht die Mail an info@taskeyapp.com |
 | `ERSTGESPRAECH_MAIL_FROM` | Absender | optional. Ohne Wert gilt finolino9@gmail.com |
 | `INDEXNOW_SECRET`, `INDEXNOW_KEY` | IndexNow-Ping | unverändert |
 

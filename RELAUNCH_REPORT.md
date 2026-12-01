@@ -83,7 +83,7 @@ Nicht bestätigt oder falsch, daher entfernt:
 
 | Punkt | Datei |
 |---|---|
-| Empfänger der Erstgespräch-Anfragen. Standard wie Partneranfragen (`fynnschulzonline@gmail.com`), änderbar per `ERSTGESPRAECH_MAIL_TO`. Echter Versand braucht `SMTP_PASSWORD` auf dem Server, lokal nicht getestet. | `app/api/erstgespraech/route.ts` |
+| Empfänger der Erstgespräch-Anfragen: info@taskeyapp.com (bestätigt 01.12.2026), änderbar per `ERSTGESPRAECH_MAIL_TO`. Echter Versand braucht `SMTP_PASSWORD` auf dem Server, lokal nicht getestet. | `app/api/erstgespraech/route.ts` |
 | Dauer des Erstgesprächs | `components/site/i18n/erstgespraech.ts` |
 | Dauer je Schritt „So starten Sie“ | `components/site/home/HomePage.tsx` |
 | FAQ: Wer stellt die NFC-Tags, was kosten sie? | `components/site/i18n/home.ts` |

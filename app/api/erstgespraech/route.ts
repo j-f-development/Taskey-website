@@ -4,13 +4,12 @@ import nodemailer from "nodemailer";
 /* ==================================================================
    Anfrage „Erstgespräch buchen“ von /erstgespraech.
    Versand wie bei /api/send-partner-request (Gmail, SMTP_PASSWORD).
+   Empfänger: info@taskeyapp.com (bestätigt 01.12.2026).
    Absender und Empfänger per Umgebungsvariable überschreibbar.
-   [PRÜFEN: Empfänger der Anfragen bestätigen (ERSTGESPRAECH_MAIL_TO);
-   Standard ist derselbe wie bei Partneranfragen]
    ================================================================== */
 
 const MAIL_FROM = process.env.ERSTGESPRAECH_MAIL_FROM || "finolino9@gmail.com";
-const MAIL_TO = process.env.ERSTGESPRAECH_MAIL_TO || "fynnschulzonline@gmail.com";
+const MAIL_TO = process.env.ERSTGESPRAECH_MAIL_TO || "info@taskeyapp.com";
 
 const SIZES = new Set([
   "unter 20", "20 bis 49", "50 bis 120", "mehr als 120",
