@@ -7,6 +7,7 @@ import { formatEuro, planById, TRIAL_DAYS } from "@/components/site/pricing/plan
 import type { Locale } from "@/lib/i18n-metadata";
 import GermanyMap from "./GermanyMap";
 import HomeHero from "./HomeHero";
+import HomeKiApps from "./HomeKiApps";
 import { LazyFeatureWindow, LazyFloorPlan } from "./LazyDemos";
 import PillarTabs from "./PillarTabs";
 import s from "./sections.module.css";
@@ -283,6 +284,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
 
       <Why c={c.why} />
       <Dashboard c={c.dashboard} />
+      <HomeKiApps locale={locale} />
       <Share c={c.share} />
       <Hosted c={c.hosted} />
       <Proofs c={c.proofs} />
