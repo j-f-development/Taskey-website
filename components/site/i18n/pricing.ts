@@ -38,7 +38,13 @@ const de = {
     business: {
       sub: "Ohne Grenzen, für mehrere Standorte.",
       badge: "Unbegrenzt Objekte und Standorte",
-      features: ["Alles aus Pro", "DATEV-Export", "Erweiterte Rollen und Rechte", "Priorisierter Support"],
+      features: [
+        "Alles aus Pro",
+        "KI-Konnektoren zu ChatGPT und Claude",
+        "DATEV-Export",
+        "Erweiterte Rollen und Rechte",
+        "Priorisierter Support",
+      ],
     },
   } satisfies Record<PlanId, { sub: string; badge: string; features: string[] }>,
   compareLink: "Alle Funktionen vergleichen",
@@ -201,7 +207,13 @@ const en: PricingCopy = {
     business: {
       sub: "No limits, for multiple locations.",
       badge: "Unlimited sites and locations",
-      features: ["Everything in Pro", "DATEV export", "Advanced roles and permissions", "Priority support"],
+      features: [
+        "Everything in Pro",
+        "AI connectors to ChatGPT and Claude",
+        "DATEV export",
+        "Advanced roles and permissions",
+        "Priority support",
+      ],
     },
   },
   compareLink: "Compare all features",
