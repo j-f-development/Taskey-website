@@ -173,9 +173,7 @@ export default async function AGBPage({
 
           {/* 1 — Endkunden */}
           <a
-            href="/legal/agb-share.html"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/rechtliches/nutzung_share"
             className="group relative bg-white rounded-2xl border-2 border-slate-200 hover:border-blue-400 p-8 transition-all duration-[var(--motion-press)] hover:shadow-xl hover:-translate-y-1"
           >
             <div className="w-14 h-14 rounded-2xl bg-blue-50 flex items-center justify-center mb-6 group-hover:bg-blue-100 transition-colors">
@@ -212,9 +210,7 @@ export default async function AGBPage({
             </p>
             <div className="space-y-3">
               <a
-                href="/legal/agb-b2b.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/rechtliches/agb"
                 className="group/link flex items-center justify-between bg-slate-50 hover:bg-white rounded-xl px-4 py-3 transition-all duration-[var(--motion-press)] border border-slate-200 hover:border-slate-400"
               >
                 <div>
@@ -224,9 +220,7 @@ export default async function AGBPage({
                 <svg className="w-4 h-4 text-slate-500 group-hover/link:text-slate-900 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
               </a>
               <a
-                href="/legal/sla.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/rechtliches/sla"
                 className="group/link flex items-center justify-between bg-slate-50 hover:bg-white rounded-xl px-4 py-3 transition-all duration-[var(--motion-press)] border border-slate-200 hover:border-slate-400"
               >
                 <div>
@@ -236,9 +230,7 @@ export default async function AGBPage({
                 <svg className="w-4 h-4 text-slate-500 group-hover/link:text-slate-900 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
               </a>
               <a
-                href="/legal/avv.html"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/rechtliches/avv"
                 className="group/link flex items-center justify-between bg-slate-50 hover:bg-white rounded-xl px-4 py-3 transition-all duration-[var(--motion-press)] border border-slate-200 hover:border-slate-400"
               >
                 <div>
@@ -247,14 +239,22 @@ export default async function AGBPage({
                 </div>
                 <svg className="w-4 h-4 text-slate-500 group-hover/link:text-slate-900 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
               </a>
+              <a
+                href="/rechtliches/vertrag"
+                className="group/link flex items-center justify-between bg-slate-50 hover:bg-white rounded-xl px-4 py-3 transition-all duration-[var(--motion-press)] border border-slate-200 hover:border-slate-400"
+              >
+                <div>
+                  <span className="text-sm font-bold text-slate-900 group-hover/link:text-slate-900 transition-colors">Leistungsbeschreibung</span>
+                  <span className="block text-xs text-slate-500 group-hover/link:text-slate-500 transition-colors">Leistungsumfang und Preisliste</span>
+                </div>
+                <svg className="w-4 h-4 text-slate-500 group-hover/link:text-slate-900 transition-colors flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
+              </a>
             </div>
           </div>
 
           {/* 3 — Mitarbeitende */}
           <a
-            href="/legal/agb-mitarbeiter.html"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/rechtliches/nutzung_mitarbeiter"
             className="group relative bg-white rounded-2xl border-2 border-slate-200 hover:border-purple-400 p-8 transition-all duration-[var(--motion-press)] hover:shadow-xl hover:-translate-y-1"
           >
             <div className="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center mb-6 group-hover:bg-purple-100 transition-colors">

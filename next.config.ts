@@ -127,11 +127,16 @@ const nextConfig: NextConfig = {
     ]);
 
     return [
-      { source: '/compliance/client/germany/AGB.html',    destination: '/legal/agb-share.html',       permanent: true },
-      { source: '/compliance/companies/germany/AGB.html', destination: '/legal/agb-b2b.html',         permanent: true },
-      { source: '/compliance/companies/germany/SLA.html', destination: '/legal/sla.html',             permanent: true },
-      { source: '/compliance/companies/germany/AVV.html', destination: '/legal/avv.html',             permanent: true },
-      { source: '/compliance/employees/germany/AGB.html', destination: '/legal/agb-mitarbeiter.html', permanent: true },
+      // Alte /compliance/*-Pfade zeigen jetzt direkt auf die dynamischen /rechtliches/*-Seiten.
+      // /legal/*.html → /rechtliches/* wird NICHT hinzugefügt, weil /rechtliches/* bei
+      // Ausfall der zentralen Schnittstelle auf /legal/*.html zurückfällt (Punkt 5 der Spec).
+      // Erst wenn die Schnittstelle zuverlässig läuft und der Fallback entfernt ist,
+      // können diese Redirects aktiviert werden.
+      { source: '/compliance/client/germany/AGB.html',    destination: '/rechtliches/nutzung_share',       permanent: true },
+      { source: '/compliance/companies/germany/AGB.html', destination: '/rechtliches/agb',                 permanent: true },
+      { source: '/compliance/companies/germany/SLA.html', destination: '/rechtliches/sla',                 permanent: true },
+      { source: '/compliance/companies/germany/AVV.html', destination: '/rechtliches/avv',                 permanent: true },
+      { source: '/compliance/employees/germany/AGB.html', destination: '/rechtliches/nutzung_mitarbeiter', permanent: true },
 
       // Entfernte Branchen-Hub und Detail-Seiten
       { source: '/loesungen', destination: '/', permanent: true },

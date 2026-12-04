@@ -79,6 +79,14 @@ const STATIC_ENTRIES: Entry[] = [
   { path: "/datenschutz", changeFrequency: "yearly", priority: 0.3 },
   { path: "/datenschutz-app", changeFrequency: "yearly", priority: 0.3 },
   { path: "/agb", changeFrequency: "yearly", priority: 0.3 },
+  // Zentrale, dynamisch gepflegte Rechtstexte aus internal-control.
+  // Nur aktuelle Fassungen, keine /rechtliches/{art}/{version}-URLs.
+  { path: "/rechtliches/agb", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/rechtliches/vertrag", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/rechtliches/sla", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/rechtliches/avv", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/rechtliches/nutzung_share", changeFrequency: "monthly", priority: 0.3 },
+  { path: "/rechtliches/nutzung_mitarbeiter", changeFrequency: "monthly", priority: 0.3 },
 
   // News-Index
   { path: "/news", changeFrequency: "weekly", priority: 0.8 },

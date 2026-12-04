@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata, pickLocale, type PageCopy } from "@/lib/i18n-metadata";
+import Rechtstext from "@/components/Rechtstext";
+import { ladeRechtstext } from "@/lib/rechtstexte";
 
 const META: PageCopy = {
   de: {
@@ -834,6 +836,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 300;
+
 export default async function DatenschutzAppPage({
   params,
 }: {
@@ -841,6 +845,13 @@ export default async function DatenschutzAppPage({
 }) {
   const { locale } = await params;
   const l = pickLocale(locale);
+
+  // Primär: zentral gepflegter Datenschutztext der Mitarbeiter-App.
+  // Rückfall: der statische Text weiter unten, bis internal-control eine
+  // Fassung von `datenschutz_app` veröffentlicht hat.
+  const doc = await ladeRechtstext("datenschutz_app");
+  if (doc) return <Rechtstext doc={doc} kind="datenschutz_app" locale={l} />;
+
   const c = CONTENT[l];
 
   const deletionAnchor =

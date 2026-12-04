@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata, pickLocale, type PageCopy } from "@/lib/i18n-metadata";
+import Rechtstext from "@/components/Rechtstext";
+import { ladeRechtstext } from "@/lib/rechtstexte";
 
 const META: PageCopy = {
   de: {
@@ -562,6 +564,8 @@ export async function generateMetadata({
   });
 }
 
+export const revalidate = 300;
+
 export default async function DatenschutzPage({
   params,
 }: {
@@ -569,6 +573,13 @@ export default async function DatenschutzPage({
 }) {
   const { locale } = await params;
   const l = pickLocale(locale);
+
+  // Primär: zentral gepflegte Datenschutzerklärung aus internal-control.
+  // Rückfall: der vorhandene statische Text weiter unten, falls die Quelle
+  // nicht erreichbar ist.
+  const doc = await ladeRechtstext("datenschutz");
+  if (doc) return <Rechtstext doc={doc} kind="datenschutz" locale={l} />;
+
   const c = CONTENT[l];
 
   return (
