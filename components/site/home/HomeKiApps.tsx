@@ -175,7 +175,7 @@ export default function HomeKiApps({ locale }: { locale: Locale }) {
             <div className={s.btns}>
               <a
                 className={`${s.btn} ${s.btnWhite}`}
-                href="https://claude.ai/directory/taskey"
+                href="https://dashboard.taskeyapp.com/settings?section=ki-apps"
                 target="_blank"
                 rel="noopener noreferrer"
               >
