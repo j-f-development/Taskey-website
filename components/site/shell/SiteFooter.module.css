@@ -96,14 +96,49 @@
   font-size: 13px;
 }
 
-/* Großer Schriftzug aus der echten Wortmarke, nach unten ausgeblendet */
+/* Großer Schriftzug aus der echten Wortmarke, nach unten ausgeblendet.
+   Metallic-Glanz: ein helles Band läuft alle 8s hin und zurück.
+   Zwei Hintergrundlayer: oben der bewegte Highlight-Streifen, darunter der
+   dezente Vertikal-Verlauf wie zuvor. */
 .word {
   max-width: calc(var(--tks-wrap) - 2 * var(--tks-wrap-x));
   aspect-ratio: 846 / 232;
   margin: clamp(24px, 4vw, 48px) auto calc(-1 * clamp(40px, 8vw, 110px));
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 75%);
+  background-image:
+    linear-gradient(
+      105deg,
+      transparent 20%,
+      rgba(255, 255, 255, 0.0) 35%,
+      rgba(255, 255, 255, 0.55) 46%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(255, 255, 255, 0.55) 54%,
+      rgba(255, 255, 255, 0.0) 65%,
+      transparent 80%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.06) 75%);
+  background-size: 260% 100%, 100% 100%;
+  background-position: -60% 0, 50% 50%;
+  background-repeat: no-repeat;
   -webkit-mask: url("/brand/wordmark/taskey-wortmarke-navy.svg") center top / 100% auto no-repeat;
   mask: url("/brand/wordmark/taskey-wortmarke-navy.svg") center top / 100% auto no-repeat;
+  animation: taskeyShine 8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: background-position;
+}
+
+@keyframes taskeyShine {
+  0%,
+  100% {
+    background-position: -60% 0, 50% 50%;
+  }
+  50% {
+    background-position: 160% 0, 50% 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
 }
 
 @media (max-width: 1023px) {

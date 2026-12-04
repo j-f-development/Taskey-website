@@ -111,6 +111,12 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     rows: [{ id: "share", values: { beginner: "option", pro: "option", business: "option" } }],
   },
   {
+    id: "ai",
+    rows: [
+      { id: "aiConnectors", values: { beginner: false, pro: true, business: true } },
+    ],
+  },
+  {
     id: "scope",
     rows: [
       { id: "objectCount", values: { beginner: "upTo50", pro: "upTo100", business: "unlimited" } },
