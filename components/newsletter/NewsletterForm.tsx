@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
 
-const ENDPOINT = "https://internal.taskeyapp.com/newsletter/subscribe";
+const ENDPOINT = "/api/newsletter/subscribe";
 
 export type NewsletterLabels = {
   heading: string;
