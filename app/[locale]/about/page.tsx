@@ -48,6 +48,7 @@ const founderFynn = {
   "url": "https://www.taskeyapp.com/about",
   "email": "info@taskeyapp.com",
   "nationality": "DE",
+  "sameAs": ["https://www.linkedin.com/in/fynn-luca-schulz-85a029360/"],
 };
 
 const founderJulian = {
@@ -59,6 +60,7 @@ const founderJulian = {
   "knowsAbout": ["Softwarearchitektur", "iOS- & Android-Entwicklung", "DSGVO-konforme Cloud-Infrastruktur", "Reinigungssoftware"],
   "url": "https://www.taskeyapp.com/about",
   "nationality": "DE",
+  "sameAs": ["https://www.linkedin.com/in/julian-stosse-792aa6303/"],
 };
 
 const founderYukio = {
@@ -69,6 +71,7 @@ const founderYukio = {
   "worksFor": { "@type": "Organization", "name": "Taskey", "url": "https://www.taskeyapp.com" },
   "knowsAbout": ["Unternehmensfinanzen", "Vertrieb und Akquise", "B2B-Pipelines", "Verhandlungsführung"],
   "url": "https://www.taskeyapp.com/about",
+  "sameAs": ["https://www.linkedin.com/in/yukio-sato-075382307/"],
 };
 
 const CRUMB_LABELS: Record<"de" | "en" | "fr", { home: string; about: string }> = {

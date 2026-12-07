@@ -8,6 +8,7 @@ import s from "./about2026.module.css";
 type Founder = {
   name: string;
   photo: { src: string; position: string; zoom?: number };
+  linkedin: string;
 };
 
 const FOUNDERS: Founder[] = [
@@ -15,14 +16,17 @@ const FOUNDERS: Founder[] = [
     name: "Fynn-Luca Schulz",
     // Foto ist bereits rund freigestellt: leicht vergrößert, damit der graue Rand verschwindet
     photo: { src: "/ACCD988C-E7FD-4CAE-9A87-E4452122FD80_1_201_a.jpeg", position: "50% 45%", zoom: 1.08 },
+    linkedin: "https://www.linkedin.com/in/fynn-luca-schulz-85a029360/",
   },
   {
     name: "Julian Stosse",
     photo: { src: "/team-julian.png", position: "50% 52%" },
+    linkedin: "https://www.linkedin.com/in/julian-stosse-792aa6303/",
   },
   {
     name: "Yukio Sato",
     photo: { src: "/team-yukio.jpg", position: "50% 40%" },
+    linkedin: "https://www.linkedin.com/in/yukio-sato-075382307/",
   },
 ];
 
@@ -161,6 +165,20 @@ export default function AboutContent({ locale = "de" }: { locale?: Locale }) {
               </div>
               <span className={s.kicker}>{c.founders.kicker}</span>
               <h3>{f.name}</h3>
+              <a
+                className={s.linkedin}
+                href={f.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`LinkedIn: ${f.name}`}
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                  <path
+                    fill="currentColor"
+                    d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"
+                  />
+                </svg>
+              </a>
             </li>
           ))}
         </ul>
