@@ -150,6 +150,7 @@ export default function PricingPlans() {
       </p>
       <div className={s.guarCta}>
         <CtaDemo position="pricing_plans" variant="white" />
+        <CtaSignup position="pricing_plans" variant="glass" />
       </div>
       {c.fine.map((f) => (
         <p key={f} className={s.fine}>

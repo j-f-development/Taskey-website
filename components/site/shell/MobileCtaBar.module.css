@@ -25,4 +25,7 @@
   .cta {
     width: 100%;
   }
+  .cta + .cta {
+    margin-top: 8px;
+  }
 }

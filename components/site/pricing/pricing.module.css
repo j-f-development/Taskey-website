@@ -288,6 +288,10 @@
 }
 .guarCta {
   margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 .fine {
   margin: 12px 0 0;

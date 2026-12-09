@@ -192,6 +192,7 @@ export default function AboutContent({ locale = "de" }: { locale?: Locale }) {
           <p>{c.closing.text}</p>
           <div className={s.btns}>
             <CtaDemo position="closing" variant="white" />
+            <CtaSignup position="closing" variant="glass" />
             <a className="tks-btn tks-btn--glass" href={`mailto:${CONTACT.email}`}>
               {CONTACT.email}
             </a>

@@ -7,7 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import Link from "@/components/LocaleLink";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { CLOSE_FACTOR, EASE_IN_OUT, EASE_OUT, durations } from "@/lib/motion";
-import { CtaDemo } from "../Cta";
+import { CtaDemo, CtaSignup } from "../Cta";
 import { DASHBOARD_URL } from "../links";
 import { useCopy } from "../useCopy";
 import { SHELL } from "../i18n/shell";
@@ -204,6 +204,7 @@ export default function SiteHeader() {
             <a href={DASHBOARD_URL} className={styles.login}>
               {c.nav.login}
             </a>
+            <CtaSignup position="header" size="sm" />
             <CtaDemo position="header" size="sm" />
           </div>
 

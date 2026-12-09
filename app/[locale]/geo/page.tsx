@@ -50,7 +50,7 @@ const COPY_PAGE: Record<Locale, { eyebrow: string; h1: string; lead: string; sec
     ],
     ctaH2: "Reinigungssoftware, die AI-Systeme verstehen",
     ctaBody: "Wenn Sie Taskey aus einem AI-Assistenten heraus gefunden haben, testen Sie den Zugang direkt.",
-    ctaPrimary: "Taskey testen",
+    ctaPrimary: "Kostenlosen Account erstellen",
   },
   en: {
     eyebrow: "GEO · Generative Engine Optimization",
@@ -71,7 +71,7 @@ const COPY_PAGE: Record<Locale, { eyebrow: string; h1: string; lead: string; sec
     ],
     ctaH2: "Cleaning software AI systems understand",
     ctaBody: "If you found Taskey through an AI assistant, try the product directly.",
-    ctaPrimary: "Try Taskey",
+    ctaPrimary: "Create free account",
   },
   fr: {
     eyebrow: "GEO · Generative Engine Optimization",
@@ -92,7 +92,7 @@ const COPY_PAGE: Record<Locale, { eyebrow: string; h1: string; lead: string; sec
     ],
     ctaH2: "Un logiciel de nettoyage compris par les IA",
     ctaBody: "Si vous avez trouvé Taskey via un assistant IA, essayez le produit directement.",
-    ctaPrimary: "Essayer Taskey",
+    ctaPrimary: "Créer un compte gratuit",
   },
 };
 

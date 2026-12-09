@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CtaDemo } from "../Cta";
+import { CtaDemo, CtaSignup } from "../Cta";
 import { DEMO_PATH } from "../links";
 import styles from "./MobileCtaBar.module.css";
 
@@ -66,6 +66,7 @@ export default function MobileCtaBar() {
 
   return (
     <div className={`${styles.bar} ${visible ? styles.visible : ""}`} aria-hidden={!visible} inert={!visible}>
+      <CtaSignup position="mobile_bar" className={styles.cta} />
       <CtaDemo position="mobile_bar" className={styles.cta} arrow />
     </div>
   );

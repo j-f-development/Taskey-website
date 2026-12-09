@@ -1,4 +1,4 @@
-import { CtaDemo } from "@/components/site/Cta";
+import { CtaDemo, CtaSignup } from "@/components/site/Cta";
 import SkyHero from "@/components/site/SkyHero";
 import type { Locale } from "@/lib/i18n-metadata";
 import s from "./partner.module.css";
@@ -149,6 +149,7 @@ export default function PartnerContent({ locale }: { locale: Locale }) {
               {PARTNER_MAIL}
             </a>
             <CtaDemo position="closing" variant="glass" />
+            <CtaSignup position="closing" variant="glass" />
           </div>
         </div>
       </section>

@@ -9,7 +9,7 @@ import type { Locale } from "@/lib/i18n-metadata";
 const de = {
   cta: {
     demo: "Erstgespräch buchen",
-    signup: "Kostenlos starten",
+    signup: "Kostenlosen Account erstellen",
     trial: "14 Tage kostenlos testen",
   },
   nav: {
@@ -113,7 +113,7 @@ export type ShellCopy = typeof de;
 const en: ShellCopy = {
   cta: {
     demo: "Book an intro call",
-    signup: "Start for free",
+    signup: "Create free account",
     trial: "Free for 14 days",
   },
   nav: {
@@ -215,7 +215,7 @@ const en: ShellCopy = {
 const fr: ShellCopy = {
   cta: {
     demo: "Réserver un premier échange",
-    signup: "Commencer gratuitement",
+    signup: "Créer un compte gratuit",
     trial: "14 jours d’essai gratuit",
   },
   nav: {

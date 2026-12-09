@@ -3,7 +3,7 @@
   position: sticky;
   top: 0;
   z-index: 60;
-  padding: 12px var(--tks-wrap-x) 0;
+  padding: 12px 20px 0;
   pointer-events: none;
   font-family: var(--tks-font-text);
 }
@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   gap: 20px;
-  max-width: calc(var(--tks-wrap) - 2 * var(--tks-wrap-x));
+  max-width: 1440px;
   height: 64px;
   margin: 0 auto;
   padding: 0 10px 0 22px;
@@ -50,6 +50,7 @@
 }
 .link {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   height: 40px;
@@ -96,6 +97,7 @@
 }
 .login {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   height: 40px;
   padding: 0 14px;
@@ -266,7 +268,16 @@
   top: 12px;
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1599px) {
+  .bar {
+    gap: 12px;
+  }
+  .link,
+  .login {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 1379px) {
   .nav,
   .right {
     display: none;
