@@ -41,6 +41,7 @@ const BODY: Record<
   {
     home: string;
     hero: { eyebrow: string; title: string; text: string };
+    helpCenter: { eyebrow: string; title: string; desc: string; cta: string };
     email: { label: string; text: string };
     phone: { label: string; text: string };
     faqTitle: string;
@@ -55,10 +56,20 @@ const BODY: Record<
       title: "Persönlicher Support für Reinigungsbetriebe.",
       text: "Direkter Draht zum Team in Völklingen. Keine Warteschlange, keine Hotline aus dem Ausland. Sie schreiben oder rufen an, wir antworten.",
     },
+    helpCenter: {
+      eyebrow: "Hilfe-Center",
+      title: "Antworten im Taskey Hilfe-Center.",
+      desc: "Durchsuchbare Anleitungen, Schritt-für-Schritt-Hilfen und Antworten auf häufige Fragen. Bei jeder Frage zuerst dort nachschauen, fast alles ist erklärt.",
+      cta: "Zum Hilfe-Center",
+    },
     email: { label: "E-Mail", text: "Schreiben Sie uns Ihre Frage, gern mit Screenshot." },
     phone: { label: "Telefon", text: "Lieber direkt sprechen? Rufen Sie uns an." },
     faqTitle: "Häufige Fragen zum Support",
     faq: [
+      {
+        q: "Wo finde ich Anleitungen und das Handbuch?",
+        a: "Im Taskey Hilfe-Center unter help.taskeyapp.com/hilfe. Dort finden Sie durchsuchbare Anleitungen zu allen Funktionen. Bei jeder Frage lohnt sich dort zuerst der Blick.",
+      },
       {
         q: "Wie erreiche ich den Taskey-Support?",
         a: `Per E-Mail an ${CONTACT.email} oder telefonisch unter ${CONTACT.phoneDisplay}. Sie sprechen direkt mit dem Team, das Taskey entwickelt.`,
@@ -79,10 +90,20 @@ const BODY: Record<
       title: "Personal support for cleaning businesses.",
       text: "A direct line to the team in Völklingen. No queue, no overseas hotline. You write or call, we answer.",
     },
+    helpCenter: {
+      eyebrow: "Help Center",
+      title: "Find answers in the Taskey Help Center.",
+      desc: "Searchable guides, step-by-step walkthroughs and answers to common questions. Check here first for any question — most things are explained.",
+      cta: "Open the Help Center",
+    },
     email: { label: "Email", text: "Send us your question, a screenshot helps." },
     phone: { label: "Phone", text: "Prefer to talk? Give us a call." },
     faqTitle: "Frequently asked support questions",
     faq: [
+      {
+        q: "Where can I find guides and the handbook?",
+        a: "In the Taskey Help Center at help.taskeyapp.com/hilfe. You'll find searchable guides to every feature. For any question, start there.",
+      },
       {
         q: "How do I reach Taskey support?",
         a: `By email at ${CONTACT.email} or by phone at ${CONTACT.phoneIntl}. You talk directly to the team that builds Taskey.`,
@@ -100,10 +121,20 @@ const BODY: Record<
       title: "Un support humain pour les entreprises de propreté.",
       text: "Ligne directe avec l’équipe à Völklingen. Pas de file d’attente, pas de hotline à l’étranger. Vous écrivez ou appelez, nous répondons.",
     },
+    helpCenter: {
+      eyebrow: "Centre d'aide",
+      title: "Trouvez vos réponses dans le centre d'aide Taskey.",
+      desc: "Guides consultables, tutoriels pas à pas et réponses aux questions courantes. Commencez toujours par là — l'essentiel y est expliqué.",
+      cta: "Ouvrir le centre d'aide",
+    },
     email: { label: "E-mail", text: "Écrivez-nous votre question, une capture d’écran aide." },
     phone: { label: "Téléphone", text: "Vous préférez parler ? Appelez-nous." },
     faqTitle: "Questions fréquentes sur le support",
     faq: [
+      {
+        q: "Où trouver les guides et le manuel ?",
+        a: "Dans le centre d'aide Taskey à help.taskeyapp.com/hilfe. Des guides consultables couvrent toutes les fonctionnalités. Commencez toujours par là.",
+      },
       {
         q: "Comment joindre le support Taskey ?",
         a: `Par e-mail à ${CONTACT.email} ou par téléphone au ${CONTACT.phoneIntl}. Vous parlez directement à l’équipe qui développe Taskey.`,
@@ -140,6 +171,29 @@ export default async function SupportPage({ params }: { params: Promise<{ locale
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
       <SkyHero eyebrow={c.hero.eyebrow} title={c.hero.title} text={c.hero.text} titleId="support-hero" />
+
+      <section className={`tks-wrap ${s.helpCenter}`} aria-labelledby="support-help-center">
+        <div className={s.helpCard}>
+          <div className={s.helpText}>
+            <span className={s.helpEyebrow}>{c.helpCenter.eyebrow}</span>
+            <h2 id="support-help-center" className={s.helpTitle}>
+              {c.helpCenter.title}
+            </h2>
+            <p className={s.helpDesc}>{c.helpCenter.desc}</p>
+          </div>
+          <a
+            className={s.helpBtn}
+            href="https://help.taskeyapp.com/hilfe"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {c.helpCenter.cta}
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden>
+              <path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
 
       {loc === "de" && (
         <div className={s.handbook}>

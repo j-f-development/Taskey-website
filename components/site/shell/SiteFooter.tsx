@@ -54,6 +54,15 @@ export default function SiteFooter() {
               <li><Link href="/partnerschaften">{L.partners}</Link></li>
               <li><Link href="/kunden">{L.customers}</Link></li>
               <li><Link href="/support">{L.support}</Link></li>
+              <li>
+                <a
+                  href="https://help.taskeyapp.com/hilfe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {L.help}
+                </a>
+              </li>
             </ul>
           </div>
           <div>
