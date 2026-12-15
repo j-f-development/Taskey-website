@@ -1,8 +1,10 @@
+import { Suspense } from "react";
 import SiteHeader from "@/components/site/shell/SiteHeader";
 import SiteFooter from "@/components/site/shell/SiteFooter";
 import MobileCtaBar from "@/components/site/shell/MobileCtaBar";
 import ContactTracker from "@/components/site/shell/ContactTracker";
 import CookieConsent from "@/components/CookieConsent";
+import RouteChangeOverlay from "@/components/RouteChangeOverlay";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { notFound } from "next/navigation";
 
@@ -28,6 +30,9 @@ export default async function LocaleLayout({
 
   return (
     <LanguageProvider initialLanguage={locale as SupportedLocale}>
+      <Suspense fallback={null}>
+        <RouteChangeOverlay />
+      </Suspense>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="tks-main">
         {children}
