@@ -31,7 +31,7 @@ export type Plan = {
 
 export const PLANS: Plan[] = [
   { id: "beginner", name: "Beginner", monthly: 74.52, annual: 69, objects: 50 },
-  { id: "pro", name: "Pro", monthly: 193.32, annual: 179, objects: 100, featured: true },
+  { id: "pro", name: "Pro", monthly: 193.32, annual: 179, objects: 65, featured: true },
   { id: "business", name: "Business", monthly: 268.92, annual: 249, objects: null },
 ];
 
@@ -76,7 +76,7 @@ export const schemaPrice = (n: number) => n.toFixed(2).replace(/\.00$/, "");
    true = enthalten, false = nicht enthalten, "addon" = zubuchbar (kommt bald), "option" = als Add-on zubuchbar,
    string-Werte werden über i18n übersetzt (z. B. "upTo50").
    ------------------------------------------------------------------ */
-export type Cell = boolean | "addon" | "option" | "upTo50" | "upTo100" | "unlimited";
+export type Cell = boolean | "addon" | "option" | "upTo50" | "upTo65" | "unlimited";
 
 export type FeatureRow = { id: string; values: Record<PlanId, Cell> };
 export type FeatureGroup = { id: string; rows: FeatureRow[] };
@@ -119,7 +119,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: "scope",
     rows: [
-      { id: "objectCount", values: { beginner: "upTo50", pro: "upTo100", business: "unlimited" } },
+      { id: "objectCount", values: { beginner: "upTo50", pro: "upTo65", business: "unlimited" } },
       { id: "locations", values: { beginner: false, pro: false, business: "unlimited" } },
       { id: "employees", values: { beginner: "unlimited", pro: "unlimited", business: "unlimited" } },
     ],
@@ -146,19 +146,19 @@ export type FinderNeeds = {
   locations: boolean;
 };
 
-export type FinderReason = "over100" | "over50" | "datev" | "locations" | "planning" | "margins";
+export type FinderReason = "over65" | "over50" | "datev" | "locations" | "planning" | "margins";
 
 export function recommend(needs: FinderNeeds): { plan: Plan; reasons: FinderReason[] } {
   const n = Math.max(1, Math.floor(needs.objects || 1));
   const reasons: FinderReason[] = [];
   let id: PlanId = "beginner";
-  if (n > 100) reasons.push("over100");
+  if (n > 65) reasons.push("over65");
   else if (n > 50) reasons.push("over50");
   if (needs.datev) reasons.push("datev");
   if (needs.locations) reasons.push("locations");
   if (needs.planning) reasons.push("planning");
   if (needs.margins) reasons.push("margins");
   if (n > 50 || needs.planning || needs.margins) id = "pro";
-  if (n > 100 || needs.datev || needs.locations) id = "business";
+  if (n > 65 || needs.datev || needs.locations) id = "business";
   return { plan: planById(id), reasons };
 }

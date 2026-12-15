@@ -26,7 +26,7 @@ const de = {
     },
     pro: {
       sub: "Mit Personalplanung und Live-Margen.",
-      badge: "Bis 100 Objekte",
+      badge: "Bis 65 Objekte",
       features: [
         "Alles aus Beginner",
         "Personal- und Einsatzplanung",
@@ -86,7 +86,7 @@ const de = {
     no: "Nicht enthalten",
     addon: "Zubuchbar, kommt bald",
     option: "Add-on, zubuchbar",
-    values: { upTo50: "bis 50", upTo100: "bis 100", unlimited: "unbegrenzt" },
+    values: { upTo50: "bis 50", upTo65: "bis 65", unlimited: "unbegrenzt" },
     groups: {
       capture: "Erfassung",
       planning: "Planung",
@@ -138,7 +138,7 @@ const de = {
     staffNote: "ohne Aufpreis, unbegrenzt",
     because: "Ausschlaggebend",
     reasons: {
-      over100: "mehr als 100 Objekte",
+      over65: "mehr als 65 Objekte",
       over50: "mehr als 50 Objekte",
       datev: "DATEV-Export",
       locations: "mehrere Standorte",
@@ -165,7 +165,7 @@ const de = {
     category: "Software für Gebäudereinigung",
     descriptions: {
       beginner: "Software für Gebäudereinigung: NFC-Zeiterfassung, Foto-Nachweise, Kalkulation, Angebote und Rechnungen, bis 50 Objekte, unbegrenzt Mitarbeitende.",
-      pro: "Software für Gebäudereinigung mit Personal- und Einsatzplanung und Live-Margen, bis 100 Objekte, unbegrenzt Mitarbeitende.",
+      pro: "Software für Gebäudereinigung mit Personal- und Einsatzplanung und Live-Margen, bis 65 Objekte, unbegrenzt Mitarbeitende.",
       business: "Software für Gebäudereinigung ohne Grenzen: unbegrenzt Objekte und Standorte, DATEV-Export, erweiterte Rollen und priorisierter Support.",
     } satisfies Record<PlanId, string>,
     annual: "Jahresabo (12 Monate), monatlich abgebucht",
@@ -195,7 +195,7 @@ const en: PricingCopy = {
     },
     pro: {
       sub: "With staff scheduling and live margins.",
-      badge: "Up to 100 sites",
+      badge: "Up to 65 sites",
       features: [
         "Everything in Beginner",
         "Staff and job scheduling",
@@ -255,7 +255,7 @@ const en: PricingCopy = {
     no: "Not included",
     addon: "Add-on, coming soon",
     option: "Add-on, available",
-    values: { upTo50: "up to 50", upTo100: "up to 100", unlimited: "unlimited" },
+    values: { upTo50: "up to 50", upTo65: "up to 65", unlimited: "unlimited" },
     groups: { capture: "Capture", planning: "Planning", finance: "Finance", clients: "Clients", ai: "AI", scope: "Scope", service: "Service" },
     rows: {
       nfc: "NFC time tracking",
@@ -299,7 +299,7 @@ const en: PricingCopy = {
     staffNote: "unlimited, no extra charge",
     because: "Deciding factors",
     reasons: {
-      over100: "more than 100 sites",
+      over65: "more than 65 sites",
       over50: "more than 50 sites",
       datev: "DATEV export",
       locations: "multiple locations",
@@ -326,7 +326,7 @@ const en: PricingCopy = {
     category: "Commercial cleaning software",
     descriptions: {
       beginner: "Commercial cleaning software: NFC time tracking, photo proof, costing, quotes and invoices, up to 50 sites, unlimited employees.",
-      pro: "Commercial cleaning software with staff and job scheduling and live margins, up to 100 sites, unlimited employees.",
+      pro: "Commercial cleaning software with staff and job scheduling and live margins, up to 65 sites, unlimited employees.",
       business: "Commercial cleaning software without limits: unlimited sites and locations, DATEV export, advanced roles and priority support.",
     },
     annual: "Annual plan (12 months), billed monthly",
@@ -354,7 +354,7 @@ const fr: PricingCopy = {
     },
     pro: {
       sub: "Avec planning du personnel et marges en direct.",
-      badge: "Jusqu’à 100 sites",
+      badge: "Jusqu’à 65 sites",
       features: [
         "Tout Beginner",
         "Planning du personnel et des interventions",
@@ -407,7 +407,7 @@ const fr: PricingCopy = {
     no: "Non inclus",
     addon: "En option, bientôt",
     option: "Option disponible",
-    values: { upTo50: "jusqu’à 50", upTo100: "jusqu’à 100", unlimited: "illimité" },
+    values: { upTo50: "jusqu’à 50", upTo65: "jusqu’à 65", unlimited: "illimité" },
     groups: { capture: "Saisie", planning: "Planning", finance: "Finances", clients: "Clients", scope: "Volume", service: "Service" },
     rows: {
       nfc: "Pointage NFC",
@@ -450,7 +450,7 @@ const fr: PricingCopy = {
     staffNote: "illimités, sans supplément",
     because: "Critères décisifs",
     reasons: {
-      over100: "plus de 100 sites",
+      over65: "plus de 65 sites",
       over50: "plus de 50 sites",
       datev: "export DATEV",
       locations: "plusieurs implantations",
@@ -477,7 +477,7 @@ const fr: PricingCopy = {
     category: "Logiciel pour entreprises de propreté",
     descriptions: {
       beginner: "Logiciel pour entreprises de propreté : pointage NFC, preuves photo, chiffrage, devis et factures, jusqu’à 50 sites, salariés illimités.",
-      pro: "Logiciel pour entreprises de propreté avec planning du personnel et marges en direct, jusqu’à 100 sites, salariés illimités.",
+      pro: "Logiciel pour entreprises de propreté avec planning du personnel et marges en direct, jusqu’à 65 sites, salariés illimités.",
       business: "Logiciel pour entreprises de propreté sans limites : sites et implantations illimités, export DATEV, rôles avancés et support prioritaire.",
     },
     annual: "Abonnement annuel (12 mois), prélevé chaque mois",
