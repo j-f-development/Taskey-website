@@ -60,7 +60,7 @@ const CONTENT: ComparisonContent = {
   overviewH2: "Beide Produkte auf einen Blick",
   overviewLeftTitle: "Taskey",
   overviewLeftBody:
-    "Gebäudereinigungssoftware Made in Germany, Fokus auf NFC-Zeiterfassung, Live-Margen pro Objekt, Einsatzplanung und Auftraggeber-Portal ohne Login. Betrieben von Schulz & Stosse GbR, Saarland. Hosting und Support in Deutschland. Preise ab 79,35 € pro Monat für Beginner, 205,85 € für Professional, 286,35 € für Business, Enterprise auf Anfrage.",
+    "Gebäudereinigungssoftware Made in Germany, Fokus auf NFC-Zeiterfassung, Live-Margen pro Objekt, Einsatzplanung und Auftraggeber-Portal ohne Login. Betrieben von Schulz & Stosse GbR, Saarland. Hosting und Support in Deutschland. Preise ab 79,35 € pro Monat für Beginner, 174,97 € für Pro, 286,35 € für Business, Enterprise auf Anfrage.",
   overviewRightTitle: "Blink",
   overviewRightBody:
     "Blink ist eine der bekannteren Cleaning-Suites im DACH-Raum. Fokus auf Zeiterfassung, Objektmanagement und Kommunikation zwischen Reinigungsleitung und Team über eine Mitarbeiter-App. Angeboten wird eine breite Modul-Palette bis in den Enterprise-Bereich.",

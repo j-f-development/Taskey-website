@@ -31,7 +31,7 @@ export type Plan = {
 
 export const PLANS: Plan[] = [
   { id: "beginner", name: "Beginner", monthly: 85.7, annual: 79.35, objects: 25 },
-  { id: "pro", name: "Pro", monthly: 222.32, annual: 205.85, objects: 65, featured: true },
+  { id: "pro", name: "Pro", monthly: 188.97, annual: 174.97, objects: 65, featured: true },
   { id: "business", name: "Business", monthly: 309.26, annual: 286.35, objects: null },
 ];
 
