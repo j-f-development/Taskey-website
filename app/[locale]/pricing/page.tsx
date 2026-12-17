@@ -20,19 +20,19 @@ import { buildMetadata, canonical, pickLocale, type Locale, type PageCopy } from
 
 const COPY: PageCopy = {
   de: {
-    title: "Preise Gebäudereinigungssoftware | Ab 69€/Monat | Taskey",
+    title: "Preise Gebäudereinigungssoftware | Ab 79,35€/Monat | Taskey",
     description:
-      "Transparente Preise für Reinigungssoftware: Beginner ab 69€, Pro ab 179€, Business ab 249€/Monat. Unbegrenzte Mitarbeiter. Jahresvertrag oder monatlich kündbar.",
+      "Transparente Preise für Reinigungssoftware: Beginner ab 79,35€, Pro ab 205,85€, Business ab 286,35€/Monat. Unbegrenzte Mitarbeiter. Jahresvertrag oder monatlich kündbar.",
   },
   en: {
-    title: "Cleaning software pricing | From €69/month | Taskey",
+    title: "Cleaning software pricing | From €79.35/month | Taskey",
     description:
-      "Transparent pricing for cleaning software: Beginner from €69, Pro from €179, Business from €249/month. Unlimited employees. Annual contract or monthly rolling.",
+      "Transparent pricing for cleaning software: Beginner from €79.35, Pro from €205.85, Business from €286.35/month. Unlimited employees. Annual contract or monthly rolling.",
   },
   fr: {
-    title: "Tarifs logiciel de nettoyage | À partir de 69 €/mois | Taskey",
+    title: "Tarifs logiciel de nettoyage | À partir de 79,35 €/mois | Taskey",
     description:
-      "Tarifs transparents pour logiciel de nettoyage : Beginner dès 69 €, Pro dès 179 €, Business dès 249 €/mois. Employés illimités. Contrat annuel ou résiliation mensuelle.",
+      "Tarifs transparents pour logiciel de nettoyage : Beginner dès 79,35 €, Pro dès 205,85 €, Business dès 286,35 €/mois. Employés illimités. Contrat annuel ou résiliation mensuelle.",
   },
 };
 

@@ -30,12 +30,12 @@ export type Plan = {
 };
 
 export const PLANS: Plan[] = [
-  { id: "beginner", name: "Beginner", monthly: 74.52, annual: 69, objects: 25 },
-  { id: "pro", name: "Pro", monthly: 193.32, annual: 179, objects: 65, featured: true },
-  { id: "business", name: "Business", monthly: 268.92, annual: 249, objects: null },
+  { id: "beginner", name: "Beginner", monthly: 85.7, annual: 79.35, objects: 25 },
+  { id: "pro", name: "Pro", monthly: 222.32, annual: 205.85, objects: 65, featured: true },
+  { id: "business", name: "Business", monthly: 309.26, annual: 286.35, objects: null },
 ];
 
-/** Hinweis am Umschalter „Jährlich −7 %“ (69 statt 74,52 € = 7,4 % günstiger, wie auf der Live-Seite). */
+/** Hinweis am Umschalter „Jährlich −7 %“ (annual-Preis rund 7 % günstiger als monthly). */
 export const ANNUAL_SAVING_PCT = 7;
 
 /** Einstiegspreis „ab …“ (günstigster Monatspreis im Jahresabo). */
