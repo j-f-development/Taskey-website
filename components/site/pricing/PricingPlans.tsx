@@ -1,14 +1,30 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import LocaleLink from "@/components/LocaleLink";
 import { CtaDemo, CtaSignup } from "@/components/site/Cta";
 import { PRICING, fill } from "@/components/site/i18n/pricing";
 import { useLocale } from "@/components/site/useCopy";
-import { ANNUAL_SAVING_PCT, PLANS, TRIAL_DAYS, formatEuro, priceFor, type Billing } from "./plans";
+import {
+  ANNUAL_SAVING_PCT,
+  PLANS,
+  PROMO,
+  TRIAL_DAYS,
+  formatEuro,
+  isPromoActive,
+  priceFor,
+  promoPrice,
+  type Billing,
+} from "./plans";
 import s from "./pricing.module.css";
 
 const ORDER: Billing[] = ["monthly", "annual"];
+
+const noopSubscribe = () => () => {};
+/** Server rendert die Aktion, der Browser prüft danach das echte Datum. */
+function usePromoActive() {
+  return useSyncExternalStore(noopSubscribe, () => isPromoActive(), () => true);
+}
 
 function Check() {
   return (
@@ -70,9 +86,18 @@ export default function PricingPlans() {
   const [billing, setBilling] = useState<Billing>("annual");
   const v = { trial: TRIAL_DAYS, pct: ANNUAL_SAVING_PCT };
   const labels = { monthly: c.billing.monthly, annual: fill(c.billing.annual, v) };
+  const promo = usePromoActive();
+  const pv = { pct: PROMO.pct, months: PROMO.months, end: c.promo.end };
 
   return (
     <div className={s.plansIn}>
+      {promo && (
+        <aside className={s.promo} aria-label={c.promo.eyebrow}>
+          <span className={s.promoEyebrow}>{c.promo.eyebrow}</span>
+          <p className={s.promoTitle}>{fill(c.promo.title, pv)}</p>
+          <p className={s.promoText}>{fill(c.promo.text, pv)}</p>
+        </aside>
+      )}
       <BillingToggle value={billing} onChange={setBilling} label={c.billing.label} labels={labels} />
 
       <div className={s.cards}>
@@ -87,16 +112,27 @@ export default function PricingPlans() {
               </div>
               <p className={s.psub}>{pc.sub}</p>
               <div className={s.price} aria-live="polite">
-                {billing === "annual" && (
+                {promo ? (
                   <s className={s.priceOld}>
-                    <span className="tks-sr-only">{c.billing.monthly}: </span>
-                    {formatEuro(p.monthly, locale)}
+                    <span className="tks-sr-only">{c.promo.regular}: </span>
+                    {formatEuro(price, locale)}
                   </s>
+                ) : (
+                  billing === "annual" && (
+                    <s className={s.priceOld}>
+                      <span className="tks-sr-only">{c.billing.monthly}: </span>
+                      {formatEuro(p.monthly, locale)}
+                    </s>
+                  )
                 )}
-                <strong>{formatEuro(price, locale)}</strong>
+                <strong>{formatEuro(promo ? promoPrice(price) : price, locale)}</strong>
                 <span>{c.perMonth}</span>
+                {promo && <em className={s.promoTag}>{fill(c.promo.tag, pv)}</em>}
               </div>
-              <p className={s.priceNote}>{billing === "annual" ? c.annualNote : c.monthlyNote}</p>
+              <p className={s.priceNote}>
+                {promo && `${fill(c.promo.then, { ...pv, regular: formatEuro(price, locale) })} `}
+                {billing === "annual" ? c.annualNote : c.monthlyNote}
+              </p>
               <p className={s.badge}>{pc.badge}</p>
               <ul className={s.feat}>
                 {pc.features.map((f) => (
@@ -152,6 +188,7 @@ export default function PricingPlans() {
         <CtaDemo position="pricing_plans" variant="white" />
         <CtaSignup position="pricing_plans" variant="glass" />
       </div>
+      {promo && <p className={s.fine}>{fill(c.promo.fine, pv)}</p>}
       {c.fine.map((f) => (
         <p key={f} className={s.fine}>
           {f}

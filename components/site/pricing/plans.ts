@@ -49,6 +49,25 @@ export const CURRENCY = "EUR";
 /** Gültigkeit für strukturierte Daten (Offer.priceValidUntil). */
 export const PRICE_VALID_UNTIL = "2027-12-31";
 
+/* ------------------------------------------------------------------
+   Weihnachtsaktion 2026: {pct} % Rabatt auf die ersten {months} Monate.
+   Nur Anzeige auf der Website. Der Rabatt muss im Abrechnungssystem
+   (Stripe) separat hinterlegt sein. Nach endsAt blendet sich alles aus.
+   ------------------------------------------------------------------ */
+export const PROMO = {
+  pct: 30,
+  months: 2,
+  /** Letzter Tag für Abschlüsse, 23:59 Uhr deutscher Zeit */
+  endsAt: "2026-12-31T23:59:59+01:00",
+} as const;
+
+export function isPromoActive(now: Date = new Date()) {
+  return now.getTime() <= new Date(PROMO.endsAt).getTime();
+}
+
+/** Aktionspreis pro Monat, auf Cent gerundet. */
+export const promoPrice = (n: number) => Math.round(n * (100 - PROMO.pct)) / 100;
+
 export const planById = (id: PlanId) => PLANS.find((p) => p.id === id)!;
 
 export function priceFor(plan: Plan, billing: Billing) {

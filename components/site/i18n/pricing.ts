@@ -52,6 +52,16 @@ const de = {
     strong: "{trial} Tage kostenlos testen.",
     text: "Danach monatlich kündbar oder im Jahresabo. Im Erstgespräch zeigen wir Ihnen Taskey an Ihren Objekten.",
   },
+  promo: {
+    eyebrow: "Weihnachtsaktion",
+    title: "{pct} % Rabatt auf die ersten {months} Monate",
+    text: "Für jeden Tarif, im Jahresabo und monatlich kündbar. Für Neukunden mit Abschluss bis {end}.",
+    end: "31.\u00a0Dezember 2026",
+    tag: "−{pct} %",
+    regular: "Regulärer Preis",
+    then: "Erste {months} Monate, danach {regular}",
+    fine: "Weihnachtsaktion: {pct} % Rabatt auf die ersten {months} Monate für Neukunden mit Vertragsabschluss bis {end}. Danach gilt der reguläre Tarifpreis. Nicht mit anderen Rabatten kombinierbar.",
+  },
   fine: [
     "Alle Preise netto pro Betrieb und Monat, zzgl. USt.",
     "Jährlich = 12 Monate Laufzeit, monatlich abgebucht. Monatlich = jederzeit zum Monatsende kündbar.",
@@ -221,6 +231,16 @@ const en: PricingCopy = {
     strong: "Try it free for {trial} days.",
     text: "Then cancel monthly or choose an annual plan. In an intro call we show you Taskey on your own sites.",
   },
+  promo: {
+    eyebrow: "Holiday offer",
+    title: "{pct}% off your first {months} months",
+    text: "On every plan, annual or monthly. For new customers who sign up by {end}.",
+    end: "31\u00a0December 2026",
+    tag: "−{pct}%",
+    regular: "Regular price",
+    then: "First {months} months, then {regular}",
+    fine: "Holiday offer: {pct}% off the first {months} months for new customers signing up by {end}. The regular plan price applies afterwards. Cannot be combined with other discounts.",
+  },
   fine: [
     "All prices per company and month, excluding VAT.",
     "Annual = 12-month term, billed monthly. Monthly = cancel at the end of any month.",
@@ -372,6 +392,16 @@ const fr: PricingCopy = {
   guarantee: {
     strong: "{trial} jours d’essai gratuit.",
     text: "Ensuite sans engagement ou en abonnement annuel. Lors d’un premier échange, nous vous montrons Taskey sur vos propres sites.",
+  },
+  promo: {
+    eyebrow: "Offre de Noël",
+    title: "{pct} % de remise sur les {months} premiers mois",
+    text: "Sur tous les forfaits, annuel ou mensuel. Pour les nouveaux clients qui s'abonnent avant le {end}.",
+    end: "31\u00a0décembre 2026",
+    tag: "−{pct} %",
+    regular: "Prix normal",
+    then: "{months} premiers mois, puis {regular}",
+    fine: "Offre de Noël : {pct} % de remise sur les {months} premiers mois pour les nouveaux clients abonnés avant le {end}. Le prix normal s'applique ensuite. Non cumulable avec d'autres remises.",
   },
   fine: [
     "Tous les prix par entreprise et par mois, hors TVA.",
