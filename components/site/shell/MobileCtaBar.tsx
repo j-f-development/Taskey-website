@@ -3,17 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { CtaDemo, CtaSignup } from "../Cta";
+import { CONSENT_EVENT, readConsent } from "@/lib/consent";
 import { DEMO_PATH } from "../links";
 import styles from "./MobileCtaBar.module.css";
 
-const CONSENT_KEY = "taskey-cookie-consent";
-
 function consentGiven() {
-  try {
-    return localStorage.getItem(CONSENT_KEY) !== null;
-  } catch {
-    return true;
-  }
+  return readConsent() !== null;
 }
 
 /**
@@ -31,10 +26,10 @@ export default function MobileCtaBar() {
   useEffect(() => {
     const sync = () => setCookieOpen(!consentGiven());
     sync();
-    window.addEventListener("taskey-cookie-consent-changed", sync);
+    window.addEventListener(CONSENT_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener("taskey-cookie-consent-changed", sync);
+      window.removeEventListener(CONSENT_EVENT, sync);
       window.removeEventListener("storage", sync);
     };
   }, []);

@@ -2,10 +2,13 @@
    Klick- und Formular-Events
    ------------------------------------------------------------------
    Sendet nur, wenn im Cookie-Banner „Statistik“ erlaubt wurde
-   (localStorage "taskey-cookie-consent" → analytics: true) und das
-   Analytics-Skript geladen ist (components/AnalyticsScript.tsx).
-   Ziel heute: Umami. Eigener Tracker siehe relaunch/AUFGABE-tracking.md.
+   (siehe lib/consent.ts) und das Analytics-Skript geladen ist
+   (components/AnalyticsScript.tsx).
+   Ziele: Umami, Google Analytics und Microsoft Clarity.
+   Eigener Tracker siehe relaunch/AUFGABE-tracking.md.
    ================================================================== */
+
+import { hasAnalyticsConsent } from "@/lib/consent";
 
 export type TrackEvent =
   | "cta_erstgespraech_click"
@@ -22,25 +25,20 @@ export type TrackData = {
   [key: string]: string | number | undefined;
 };
 
-type Umami = { track: (event: string, data?: Record<string, unknown>) => void };
-
-const CONSENT_KEY = "taskey-cookie-consent";
-
-export function hasAnalyticsConsent(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const prefs = JSON.parse(window.localStorage.getItem(CONSENT_KEY) ?? "null");
-    return Boolean(prefs?.analytics);
-  } catch {
-    return false;
-  }
-}
+type AnalyticsWindow = {
+  umami?: { track: (event: string, data?: Record<string, unknown>) => void };
+  gtag?: (command: "event", event: string, data?: Record<string, unknown>) => void;
+  clarity?: (command: "event", event: string) => void;
+};
 
 export function track(event: TrackEvent, data: TrackData): void {
   if (!hasAnalyticsConsent()) return;
   const payload = { ...data, page: data.page ?? window.location.pathname };
   try {
-    (window as unknown as { umami?: Umami }).umami?.track(event, payload);
+    const w = window as unknown as AnalyticsWindow;
+    w.umami?.track(event, payload);
+    w.gtag?.("event", event, payload);
+    w.clarity?.("event", event);
   } catch {
     // Tracking darf nie die Bedienung stören.
   }

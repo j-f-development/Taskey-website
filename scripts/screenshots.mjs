@@ -72,7 +72,7 @@ for (const t of targets) {
   await loaded;
   if (!action.includes("cookie")) {
     await send("Runtime.evaluate", {
-      expression: `localStorage.setItem("taskey-cookie-consent", JSON.stringify({necessary:true,functional:false,analytics:false,marketing:false,external:false})); localStorage.setItem("taskey-cookie-consent-date", new Date().toISOString());`,
+      expression: `localStorage.setItem("taskey-cookie-consent", JSON.stringify({necessary:true,functional:false,analytics:false,marketing:false,external:false,version:2})); localStorage.setItem("taskey-cookie-consent-date", new Date().toISOString());`,
     });
     const again = waitFor("Page.loadEventFired");
     await send("Page.reload");

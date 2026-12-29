@@ -3,14 +3,7 @@
 import { useEffect, useState } from 'react';
 import LocaleLink from "@/components/LocaleLink";
 import { useLanguage } from '@/context/LanguageContext';
-
-type CookiePreferences = {
-  necessary: boolean;
-  functional: boolean;
-  analytics: boolean;
-  marketing: boolean;
-  external: boolean;
-};
+import { CONSENT_EVENT, CONSENT_KEY, CONSENT_VERSION, readConsent, type CookiePreferences } from '@/lib/consent';
 
 const CONTENT = {
   de: {
@@ -39,10 +32,10 @@ const CONTENT = {
     storageLabel: 'Speicherdauer:',
     functionalStorageText: ' Bis zu 12 Monate',
     analyticsTitle: 'Analyse- und Statistik-Cookies',
-    analyticsDesc: 'Wir setzen ausschließlich das selbst gehostete Web-Analyse-Werkzeug Umami ein (Instanz auf unserer eigenen Infrastruktur unter mission-control.vars-development.com). Umami zählt Seitenaufrufe pseudonym, ohne Cross-Site-Tracking und ohne dauerhafte Cookies. Ohne Ihre Einwilligung wird das Umami-Skript nicht geladen.',
-    analyticsUseText: ' Messung von Seitenaufrufen, Analyse von Nutzerströmen, Optimierung von Ladezeiten und Inhalten, Fehleranalyse (Umami)',
+    analyticsDesc: 'Mit Ihrer Einwilligung werten wir die Nutzung der Website mit vier Werkzeugen aus: Google Analytics 4 (Google Ireland Ltd.), Microsoft Clarity (Microsoft Ireland Operations Ltd.), Umami und einer eigenen Auswertung auf unserer eigenen Infrastruktur. Microsoft Clarity zeichnet Mausbewegungen, Klicks und Scrollen auf und erstellt daraus Heatmaps und Sitzungsaufzeichnungen; Eingaben in Formulare werden dabei maskiert. Google und Microsoft können Daten auch in den USA verarbeiten. Ohne Ihre Einwilligung wird keines dieser Skripte geladen.',
+    analyticsUseText: ' Messung von Seitenaufrufen, Analyse von Nutzerströmen, Heatmaps und Sitzungsaufzeichnungen, Optimierung von Ladezeiten und Inhalten, Fehleranalyse',
     analyticsLegalText: ' Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TTDSG',
-    analyticsStorageText: ' Umami setzt keine dauerhaften Cookies; die serverseitige Aggregation erfolgt für höchstens 14 Monate',
+    analyticsStorageText: ' Google Analytics (_ga, _ga_*): bis zu 14 Monate; Microsoft Clarity (_clck, _clsk): bis zu 12 Monate; Umami und die eigene Auswertung setzen keine dauerhaften Cookies',
     marketingTitle: 'Marketing- und Tracking-Cookies',
     marketingDesc: 'Marketing-Cookies werden verwendet, um Besuchern relevante Inhalte und Angebote anzuzeigen. Sie können auch dazu dienen, die Wirksamkeit von Marketingmaßnahmen zu messen und personalisierte Werbung auszuspielen. Dabei können Informationen über Ihr Nutzungsverhalten auch über verschiedene Websites hinweg verarbeitet werden.',
     marketingUseText: ' Erfolgsmessung von Kampagnen, Anzeige relevanter Inhalte, Wiederansprache (Remarketing)',
@@ -83,10 +76,10 @@ const CONTENT = {
     storageLabel: 'Storage period:',
     functionalStorageText: ' Up to 12 months',
     analyticsTitle: 'Analytics and statistics cookies',
-    analyticsDesc: 'We use exclusively the self-hosted web analytics tool Umami (running on our own infrastructure at mission-control.vars-development.com). Umami counts page views pseudonymously, without cross-site tracking and without persistent cookies. Without your consent the Umami script is not loaded.',
-    analyticsUseText: ' Measuring page views, analysing user flows, optimising loading times and content, error analysis (Umami)',
+    analyticsDesc: 'With your consent we analyse how the website is used with four tools: Google Analytics 4 (Google Ireland Ltd.), Microsoft Clarity (Microsoft Ireland Operations Ltd.), Umami and our own analytics on our own infrastructure. Microsoft Clarity records mouse movements, clicks and scrolling and turns them into heatmaps and session recordings; form entries are masked. Google and Microsoft may also process data in the USA. Without your consent none of these scripts is loaded.',
+    analyticsUseText: ' Measuring page views, analysing user flows, heatmaps and session recordings, optimising loading times and content, error analysis',
     analyticsLegalText: ' Art. 6 (1) lit. a GDPR, Section 25 (1) TTDSG',
-    analyticsStorageText: ' Umami does not set persistent cookies; server-side aggregation for at most 14 months',
+    analyticsStorageText: ' Google Analytics (_ga, _ga_*): up to 14 months; Microsoft Clarity (_clck, _clsk): up to 12 months; Umami and our own analytics do not set persistent cookies',
     marketingTitle: 'Marketing and tracking cookies',
     marketingDesc: 'Marketing cookies are used to display relevant content and offers to visitors. They can also be used to measure the effectiveness of marketing campaigns and deliver personalised advertising. Information about your usage behaviour may also be processed across different websites.',
     marketingUseText: ' Campaign performance measurement, display of relevant content, retargeting (remarketing)',
@@ -127,10 +120,10 @@ const CONTENT = {
     storageLabel: 'Durée de conservation :',
     functionalStorageText: ' jusqu’à 12 mois',
     analyticsTitle: 'Cookies d’analyse et de statistiques',
-    analyticsDesc: 'Nous utilisons exclusivement l’outil d’analyse web auto-hébergé Umami (instance sur notre propre infrastructure à mission-control.vars-development.com). Umami compte les pages vues de manière pseudonyme, sans suivi inter-sites ni cookies persistants. Sans votre consentement, le script Umami n’est pas chargé.',
-    analyticsUseText: ' mesure des pages vues, analyse des flux d’utilisateurs, optimisation des temps de chargement et des contenus, analyse des erreurs (Umami)',
+    analyticsDesc: 'Avec votre consentement, nous analysons l’utilisation du site avec quatre outils : Google Analytics 4 (Google Ireland Ltd.), Microsoft Clarity (Microsoft Ireland Operations Ltd.), Umami et notre propre outil d’analyse, hébergé sur notre infrastructure. Microsoft Clarity enregistre les mouvements de souris, les clics et le défilement pour créer des cartes de chaleur et des enregistrements de session ; les saisies dans les formulaires sont masquées. Google et Microsoft peuvent aussi traiter des données aux États-Unis. Sans votre consentement, aucun de ces scripts n’est chargé.',
+    analyticsUseText: ' mesure des pages vues, analyse des flux d’utilisateurs, cartes de chaleur et enregistrements de session, optimisation des temps de chargement et des contenus, analyse des erreurs',
     analyticsLegalText: ' Art. 6 §1 a) RGPD, § 25 al. 1 TTDSG',
-    analyticsStorageText: ' Umami ne dépose pas de cookies persistants ; agrégation côté serveur pendant 14 mois au maximum',
+    analyticsStorageText: ' Google Analytics (_ga, _ga_*) : jusqu’à 14 mois ; Microsoft Clarity (_clck, _clsk) : jusqu’à 12 mois ; Umami et notre propre outil ne déposent pas de cookies persistants',
     marketingTitle: 'Cookies marketing et de suivi',
     marketingDesc: 'Les cookies marketing sont utilisés pour afficher aux visiteurs des contenus et offres pertinents. Ils peuvent aussi servir à mesurer l’efficacité des actions marketing et à diffuser de la publicité personnalisée. Des informations sur votre comportement de navigation peuvent être traitées sur plusieurs sites.',
     marketingUseText: ' mesure du succès des campagnes, affichage de contenus pertinents, reciblage (remarketing)',
@@ -158,7 +151,7 @@ export default function CookieBanner() {
     // Bewusst nach dem Mount: localStorage gibt es erst im Browser.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
-    setShowBanner(!localStorage.getItem('taskey-cookie-consent'));
+    setShowBanner(!readConsent());
   }, []);
   const [showSettings, setShowSettings] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
@@ -170,11 +163,11 @@ export default function CookieBanner() {
   });
 
   const savePreferences = (prefs: CookiePreferences) => {
-    localStorage.setItem('taskey-cookie-consent', JSON.stringify(prefs));
+    localStorage.setItem(CONSENT_KEY, JSON.stringify({ ...prefs, version: CONSENT_VERSION }));
     localStorage.setItem('taskey-cookie-consent-date', new Date().toISOString());
     // Sofort-Signal an consent-gated Scripts (AnalyticsScript etc.), damit die
     // Entscheidung ohne Reload greift.
-    window.dispatchEvent(new CustomEvent('taskey-cookie-consent-changed'));
+    window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
     setShowBanner(false);
     setShowSettings(false);
   };
