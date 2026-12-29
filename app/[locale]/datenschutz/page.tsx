@@ -141,19 +141,20 @@ const CONTENT = {
 
     sec7Title: "7. Analyse- und Tracking-Tools",
     sec7P1:
-      "Wir setzen ausschließlich das selbst gehostete Web-Analyse-Werkzeug Umami ein. Die Umami-Instanz läuft auf unserer eigenen Infrastruktur unter mission-control.vars-development.com. Umami erhebt Seitenaufrufe pseudonym, ohne dauerhafte Cookies und ohne seitenübergreifendes Tracking. Andere Analyse- oder Tracking-Tools (z. B. Google Analytics, Meta Pixel, TikTok Pixel) setzen wir nicht ein. Das Umami-Skript wird ausschließlich nach Ihrer Einwilligung im Cookie-Banner geladen.",
+      "Mit Ihrer Einwilligung im Cookie-Banner werten wir die Nutzung unserer Website mit den folgenden Werkzeugen aus. Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) misst Seitenaufrufe, Klicks und Herkunft der Besucher; Werbefunktionen und Google-Signale sind abgeschaltet. Microsoft Clarity (Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irland) erstellt Heatmaps und Sitzungsaufzeichnungen aus Mausbewegungen, Klicks und Scrollen; Eingaben in Formulare werden maskiert. Microsoft kann dabei auch Cookies auf eigenen Domains setzen (z. B. MUID), die Microsoft auch für Werbung nutzt. Umami und unsere eigene Auswertung laufen auf unserer eigenen Infrastruktur (mission-control.vars-development.com und analytics.taskeyapp.com) und setzen keine dauerhaften Cookies. Google und Microsoft können Daten auch in den USA verarbeiten; beide sind nach dem EU-US Data Privacy Framework zertifiziert. Keines dieser Skripte wird ohne Ihre Einwilligung geladen. Meta Pixel und TikTok Pixel setzen wir nicht ein. Wenn Sie Ihre Einwilligung widerrufen, werden die Skripte nicht mehr geladen und die Cookies von Google Analytics und Clarity gelöscht.",
     sec7ListIntro: "Verarbeitete Daten:",
     sec7List: [
-      "IP-Adresse (nur serverseitig zur Sitzungszählung, nicht dauerhaft gespeichert)",
-      "Seitenaufrufe und Verweildauer",
-      "Herkunftsseite (Referrer) und ungefährer Standort auf Länderebene",
+      "IP-Adresse (zur Übertragung und für den ungefähren Standort; Google Analytics speichert sie nicht)",
+      "Seitenaufrufe, Klicks, Mausbewegungen, Scrollen und Verweildauer",
+      "Herkunftsseite (Referrer) und ungefährer Standort",
       "User-Agent (Browser- und Gerätetyp)",
+      "Cookie-Kennungen: _ga, _ga_* (Google Analytics, bis zu 14 Monate), _clck, _clsk (Clarity, bis zu 12 Monate)",
     ],
     sec7LegalLabel: "Rechtsgrundlage:",
     sec7LegalValue: "Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TTDSG (Einwilligung)",
 
     sec8Title: "8. Hosting und eingesetzte Dienstleister",
-    sec8P1: "Die Marketing-Website taskeyapp.com wird bei Vercel Inc. (USA) in der Region Frankfurt (fra1) betrieben. Bei jedem Aufruf werden serverseitig Standard-Log-Daten verarbeitet (IP-Adresse, aufgerufene URL, Zeitpunkt, Referrer, User-Agent). Für Terminbuchungen auf der Website wird nach ausdrücklicher Einwilligung Calendly (Calendly LLC, USA) eingebunden. Nach ausdrücklicher Einwilligung wird zusätzlich das selbst gehostete Web-Analyse-Werkzeug Umami auf mission-control.vars-development.com geladen. Vorschaubilder und Verlinkungen zu YouTube-Videos werden ebenfalls nur nach Einwilligung geladen. Eine vollständige Liste aller im Betrieb der Taskey-Plattform (Dashboard, mobile Apps, Kundenportal) eingesetzten Auftragsverarbeiter finden Geschäftskunden in der Anlage 2 zum Auftragsverarbeitungsvertrag unter taskeyapp.com/legal/avv.html.",
+    sec8P1: "Die Marketing-Website taskeyapp.com wird bei Vercel Inc. (USA) in der Region Frankfurt (fra1) betrieben. Bei jedem Aufruf werden serverseitig Standard-Log-Daten verarbeitet (IP-Adresse, aufgerufene URL, Zeitpunkt, Referrer, User-Agent). Für Terminbuchungen auf der Website wird nach ausdrücklicher Einwilligung Calendly (Calendly LLC, USA) eingebunden. Nach ausdrücklicher Einwilligung werden zusätzlich die in Abschnitt 7 genannten Analyse-Werkzeuge geladen. Vorschaubilder und Verlinkungen zu YouTube-Videos werden ebenfalls nur nach Einwilligung geladen. Eine vollständige Liste aller im Betrieb der Taskey-Plattform (Dashboard, mobile Apps, Kundenportal) eingesetzten Auftragsverarbeiter finden Geschäftskunden in der Anlage 2 zum Auftragsverarbeitungsvertrag unter taskeyapp.com/legal/avv.html.",
     sec8DataLabel: "Verarbeitete Daten:",
     sec8DataValue: "alle im Rahmen des Websitebetriebs anfallenden Daten.",
     sec8LegalLabel: "Rechtsgrundlage:",
@@ -317,18 +318,20 @@ const CONTENT = {
 
     sec7Title: "7. Analytics and tracking tools",
     sec7P1:
-      "If analytics tools (e.g. Google Analytics, Plausible, etc.) are used, this is done only with your consent.",
+      "With your consent in the cookie banner we analyse how our website is used with the following tools. Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) measures page views, clicks and where visitors come from; advertising features and Google signals are switched off. Microsoft Clarity (Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Ireland) creates heatmaps and session recordings from mouse movements, clicks and scrolling; form entries are masked. Microsoft may also set cookies on its own domains (e.g. MUID), which Microsoft also uses for advertising. Umami and our own analytics run on our own infrastructure (mission-control.vars-development.com and analytics.taskeyapp.com) and do not set persistent cookies. Google and Microsoft may also process data in the USA; both are certified under the EU-US Data Privacy Framework. None of these scripts is loaded without your consent. If you withdraw your consent, the scripts are no longer loaded and the Google Analytics and Clarity cookies are deleted.",
     sec7ListIntro: "Processed data may include:",
     sec7List: [
-      "IP address (truncated/anonymised)",
-      "Usage behaviour",
-      "Page views",
+      "IP address (for transmission and approximate location; Google Analytics does not store it)",
+      "Page views, clicks, mouse movements, scrolling and time on page",
+      "Referring page (referrer) and approximate location",
+      "User agent (browser and device type)",
+      "Cookie identifiers: _ga, _ga_* (Google Analytics, up to 14 months), _clck, _clsk (Clarity, up to 12 months)",
     ],
     sec7LegalLabel: "Legal basis:",
     sec7LegalValue: "Art. 6 Abs. 1 lit. a DSGVO",
 
     sec8Title: "8. Hosting and processors",
-    sec8P1: "The marketing website taskeyapp.com is hosted by Vercel Inc. (USA), region Frankfurt (fra1). Standard server logs are processed on every request (IP address, requested URL, timestamp, referrer, user agent). Appointment booking uses Calendly (Calendly LLC, USA) after explicit consent. After explicit consent the self-hosted web analytics tool Umami is loaded from mission-control.vars-development.com. YouTube preview images and links are also only loaded after consent. A complete list of processors used in the operation of the Taskey platform (dashboard, mobile apps, customer portal) is available to business customers in Annex 2 of the Data Processing Agreement at taskeyapp.com/legal/avv.html.",
+    sec8P1: "The marketing website taskeyapp.com is hosted by Vercel Inc. (USA), region Frankfurt (fra1). Standard server logs are processed on every request (IP address, requested URL, timestamp, referrer, user agent). Appointment booking uses Calendly (Calendly LLC, USA) after explicit consent. After explicit consent the analytics tools listed in section 7 are also loaded. YouTube preview images and links are also only loaded after consent. A complete list of processors used in the operation of the Taskey platform (dashboard, mobile apps, customer portal) is available to business customers in Annex 2 of the Data Processing Agreement at taskeyapp.com/legal/avv.html.",
     sec8DataLabel: "Processed data:",
     sec8DataValue: "all data arising in connection with the operation of the website.",
     sec8LegalLabel: "Legal basis:",
@@ -493,18 +496,20 @@ const CONTENT = {
 
     sec7Title: "7. Outils d'analyse et de suivi",
     sec7P1:
-      "Si des outils d'analyse (par ex. Google Analytics, Plausible, etc.) sont utilisés, cela n'a lieu qu'avec votre consentement.",
+      "Avec votre consentement dans le bandeau de cookies, nous analysons l'utilisation de notre site avec les outils suivants. Google Analytics 4 (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande) mesure les pages vues, les clics et l'origine des visiteurs ; les fonctions publicitaires et les signaux Google sont désactivés. Microsoft Clarity (Microsoft Ireland Operations Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18, Irlande) crée des cartes de chaleur et des enregistrements de session à partir des mouvements de souris, des clics et du défilement ; les saisies dans les formulaires sont masquées. Microsoft peut aussi déposer des cookies sur ses propres domaines (par ex. MUID), que Microsoft utilise également pour la publicité. Umami et notre propre outil d'analyse fonctionnent sur notre infrastructure (mission-control.vars-development.com et analytics.taskeyapp.com) et ne déposent pas de cookies persistants. Google et Microsoft peuvent aussi traiter des données aux États-Unis ; les deux sont certifiés au titre du Data Privacy Framework UE-US. Aucun de ces scripts n'est chargé sans votre consentement. Si vous retirez votre consentement, les scripts ne sont plus chargés et les cookies de Google Analytics et de Clarity sont supprimés.",
     sec7ListIntro: "Les données traitées peuvent inclure :",
     sec7List: [
-      "Adresse IP (tronquée/anonymisée)",
-      "Comportement d'utilisation",
-      "Pages consultées",
+      "Adresse IP (pour la transmission et la localisation approximative ; Google Analytics ne la conserve pas)",
+      "Pages consultées, clics, mouvements de souris, défilement et durée de visite",
+      "Page d'origine (referrer) et localisation approximative",
+      "User-agent (type de navigateur et d'appareil)",
+      "Identifiants de cookies : _ga, _ga_* (Google Analytics, jusqu'à 14 mois), _clck, _clsk (Clarity, jusqu'à 12 mois)",
     ],
     sec7LegalLabel: "Base juridique :",
     sec7LegalValue: "Art. 6 Abs. 1 lit. a DSGVO",
 
     sec8Title: "8. Hébergement et sous-traitants",
-    sec8P1: "Le site marketing taskeyapp.com est hébergé par Vercel Inc. (États-Unis), région Francfort (fra1). Des journaux serveurs standard sont traités à chaque appel (adresse IP, URL demandée, horodatage, referrer, user-agent). La prise de rendez-vous utilise Calendly (Calendly LLC, États-Unis) après consentement explicite. Après consentement explicite, l'outil d'analyse web auto-hébergé Umami est chargé depuis mission-control.vars-development.com. Les vignettes et liens vers YouTube ne sont chargés qu'après consentement. La liste complète des sous-traitants utilisés pour l'exploitation de la plateforme Taskey (tableau de bord, applications mobiles, portail client) est disponible pour les clients professionnels dans l'Annexe 2 du contrat de sous-traitance sur taskeyapp.com/legal/avv.html.",
+    sec8P1: "Le site marketing taskeyapp.com est hébergé par Vercel Inc. (États-Unis), région Francfort (fra1). Des journaux serveurs standard sont traités à chaque appel (adresse IP, URL demandée, horodatage, referrer, user-agent). La prise de rendez-vous utilise Calendly (Calendly LLC, États-Unis) après consentement explicite. Après consentement explicite, les outils d'analyse mentionnés à la section 7 sont également chargés. Les vignettes et liens vers YouTube ne sont chargés qu'après consentement. La liste complète des sous-traitants utilisés pour l'exploitation de la plateforme Taskey (tableau de bord, applications mobiles, portail client) est disponible pour les clients professionnels dans l'Annexe 2 du contrat de sous-traitance sur taskeyapp.com/legal/avv.html.",
     sec8DataLabel: "Données traitées :",
     sec8DataValue: "toutes les données liées à l'exploitation du site.",
     sec8LegalLabel: "Base juridique :",
